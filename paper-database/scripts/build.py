@@ -119,7 +119,12 @@ def load_taxa():
                          + ", ".join(str(p) for p in SPECIES_JS_CANDIDATES))
     text = path.read_text(encoding="utf-8")
     start, end = text.index("{"), text.rindex("}") + 1
-    data = json.loads(text[start:end])
+    # species.js is a JavaScript file, so it may contain whole-line "//"
+    # comments (section markers) that are not valid JSON. Drop only lines that
+    # START with "//", so "//" inside string values (e.g. https:// links) is safe.
+    body = "\n".join(l for l in text[start:end].split("\n")
+                     if not l.lstrip().startswith("//"))
+    data = json.loads(body)
     taxa = {}
     for rec in data["names"]:
         if rec["id"] in taxa:
