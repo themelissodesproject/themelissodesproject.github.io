@@ -119,7 +119,7 @@
       "behavior"
     ],
     "species": [
-      "melissodes-menuachus"
+      "melissodes-mixeae"
     ],
     "associated_organisms": [
       {
@@ -139,7 +139,7 @@
       "Melissodes menuachus Boulder County Colorado",
       "Melissodes mixeae Boulder County Colorado"
     ],
-    "overview": "Reports timed field observations of a Melissodes menuachus (as M. mixeae in the paper) ground nest near Boulder, Colorado, tracking pollen-provisioning visits, alongside two separate instances in which a female Triepeolus occidentalis Cresson (a cleptoparasitic bee) entered the nest entrance while the host bee was provisioning. The author considers this evidence for a parasite-host relationship between the two species."
+    "overview": "Reports timed field observations of a Melissodes menuachus (referred to as M. mixeae) ground nest near Boulder, Colorado, tracking pollen-provisioning visits, alongside two separate instances in which a female Triepeolus occidentalis Cresson (a cleptoparasitic bee) entered the nest entrance while the host bee was provisioning. The author considers this evidence for a parasite-host relationship between the two species."
   },
   {
     "id": "cilla-2012",
@@ -1463,5 +1463,390 @@
     "Melissodes nigrosignata comparison with Melissodes confusiformis"
   ],
   "overview": "Describes Melissodes baileyi, Melissodes communis communis (referred to as Melissodes xanthopteralis and Melissodes hortivagans), Melissodes megacerata, Melissodes pimella, Melissodes agilis semiagilis, Melissodes petulciformis, Melissodes helenae and Melissodes confusiformis, mostly from Fedor, Texas, each separated from similar species by detailed comparative diagnoses. Provides a key to the Melissodes humilior group covering Melissodes helenae, Melissodes humilior (referred to as Melissodes intermediella), Melissodes lupinus (referred to as Melissodes humilior catalinensis and Melissodes intermediella catalinensis), Melissodes pecosella and Melissodes pecosella verbesinarum, with a Las Cruces, New Mexico, record of Melissodes pecosella verbesinarum at flowers of Isocoma wrightii. Also gives Fedor, Texas, notes on Melissodes suffusa, Melissodes grandissima, Melissodes agilis subagilis and Melissodes wheeleri, including a partial gynandromorph of Melissodes communis communis."
+},
+{
+  "id": "lutz-1920",
+  "title": "Notes on the Distribution and Bibliography of North American Bees of the Families, Apidae, Meliponidae, Bombidae, Euglossidae, and Anthophoridae",
+  "authors": [
+    "Lutz, F. E.",
+    "Cockerell, T. D. A."
+  ],
+  "year": 1920,
+  "journal": "Bulletin of the American Museum of Natural History",
+  "volume": "XLII, Art. XV",
+  "pages": "491-641",
+  "doi": "",
+  "citation": "Lutz, F. E., & Cockerell, T. D. A. (1920). Notes on the Distribution and Bibliography of North American Bees of the Families, Apidae, Meliponidae, Bombidae, Euglossidae, and Anthophoridae. Bulletin of the American Museum of Natural History, XLII, Art. XV, 491–641.",
+  "legal_url": "",
+  "source_type": "publisher",
+  "added_date": "",
+  "topics": [
+    "taxonomy",
+    "distribution",
+    "pollination"
+  ],
+  "species": [
+    "macrocera-americana",
+    "macrocera-bimaculata",
+    "macrocera-binotata",
+    "macrocera-cajennensis",
+    "macrocera-lanierii",
+    "macrocera-nigra",
+    "macrocera-obliqua",
+    "macrocera-pennsylvanica",
+    "macrocera-philadelphica",
+    "macrocera-rustica",
+    "melissodes-acomanche",
+    "melissodes-actuosa",
+    "melissodes-afflicta",
+    "melissodes-agilis",
+    "melissodes-agilis-aurigenia",
+    "melissodes-agilis-semiagilis",
+    "melissodes-agilis-snowii",
+    "melissodes-agilis-subagilis",
+    "melissodes-albocincta",
+    "melissodes-albocollaris",
+    "melissodes-ambigua",
+    "melissodes-americana",
+    "melissodes-apacha",
+    "melissodes-apicata",
+    "melissodes-assimilis",
+    "melissodes-asteris",
+    "melissodes-atrata",
+    "melissodes-atrifera",
+    "melissodes-atrifera-sandiarum",
+    "melissodes-atripes",
+    "melissodes-atripes-acomanche",
+    "melissodes-aurigenia",
+    "melissodes-australis",
+    "melissodes-autumnalis",
+    "melissodes-baileyi",
+    "melissodes-bidentis",
+    "melissodes-bimaculata",
+    "melissodes-bimaculata-morrilli",
+    "melissodes-bishoppi",
+    "melissodes-bituberculata",
+    "melissodes-blakei",
+    "melissodes-boltonis",
+    "melissodes-bombiformis",
+    "melissodes-brevicornis",
+    "melissodes-bruesi",
+    "melissodes-cajennensis",
+    "melissodes-californica",
+    "melissodes-caliginosa",
+    "melissodes-carolinensis",
+    "melissodes-chrysothamni",
+    "melissodes-civica",
+    "melissodes-cnici",
+    "melissodes-colliciata",
+    "melissodes-coloradensis",
+    "melissodes-comanche",
+    "melissodes-communis",
+    "melissodes-compta",
+    "melissodes-comptoides",
+    "melissodes-condigna",
+    "melissodes-confusa",
+    "melissodes-confusiformis",
+    "melissodes-coreopsis",
+    "melissodes-crenulaticornis",
+    "melissodes-crenulaticornis-maculata",
+    "melissodes-dagosa",
+    "melissodes-densa",
+    "melissodes-denticulata",
+    "melissodes-dentiventris",
+    "melissodes-desponsa",
+    "melissodes-desponsiformis",
+    "melissodes-diminuta",
+    "melissodes-dubitata",
+    "melissodes-duplocincta",
+    "melissodes-enavata",
+    "melissodes-epicharina",
+    "melissodes-exquisita",
+    "melissodes-festonata",
+    "melissodes-fimbriata",
+    "melissodes-floris",
+    "melissodes-fonscolombei",
+    "melissodes-foxi",
+    "melissodes-fremontii",
+    "melissodes-galvestonensis",
+    "melissodes-georgica",
+    "melissodes-gilensis",
+    "melissodes-glenwoodensis",
+    "melissodes-grandissima",
+    "melissodes-grindelia",
+    "melissodes-helenae",
+    "melissodes-helianthelli",
+    "melissodes-helianthophila",
+    "melissodes-herricki",
+    "melissodes-hewetti",
+    "melissodes-hexacantha",
+    "melissodes-hirsuta",
+    "melissodes-hitei",
+    "melissodes-honesta",
+    "melissodes-hortivagans",
+    "melissodes-humilior",
+    "melissodes-humilior-catalinensis",
+    "melissodes-hymenoxidis",
+    "melissodes-illata",
+    "melissodes-illinoensis",
+    "melissodes-insularis",
+    "melissodes-intermedia",
+    "melissodes-intermediella",
+    "melissodes-intermediella-catalinensis",
+    "melissodes-intorta",
+    "melissodes-kallstroemiae",
+    "melissodes-kallstroemiae-phenacoides",
+    "melissodes-kelloggi",
+    "melissodes-labiatarum",
+    "melissodes-lanierii",
+    "melissodes-lena",
+    "melissodes-lupina",
+    "melissodes-lupina-composita",
+    "melissodes-luteicornis",
+    "melissodes-luteicornus",
+    "melissodes-machoerantherae",
+    "melissodes-manipularis",
+    "melissodes-martini",
+    "melissodes-martini-hitei",
+    "melissodes-martinicensis",
+    "melissodes-masuca",
+    "melissodes-maura",
+    "melissodes-megacerata",
+    "melissodes-melanderi",
+    "melissodes-melanosoma",
+    "melissodes-menuacha",
+    "melissodes-menuacha-semilupina",
+    "melissodes-menuacha-submenuacha",
+    "melissodes-menuacha-vernonensis",
+    "melissodes-menuachus",
+    "melissodes-microsticta",
+    "melissodes-mimica",
+    "melissodes-mimicus",
+    "melissodes-mizeae",
+    "melissodes-montana",
+    "melissodes-morosa",
+    "melissodes-myops",
+    "melissodes-nevadensis",
+    "melissodes-nigra",
+    "melissodes-nigrifrons",
+    "melissodes-nigripes",
+    "melissodes-nigrocaerulea",
+    "melissodes-nigrosignata",
+    "melissodes-nigrosignata-pallidisignata",
+    "melissodes-nivea",
+    "melissodes-obliqua",
+    "melissodes-olivacea",
+    "melissodes-opuntiella",
+    "melissodes-otomita",
+    "melissodes-pallida",
+    "melissodes-pallidicincta",
+    "melissodes-palustris",
+    "melissodes-paroselae",
+    "melissodes-pecosella",
+    "melissodes-pecosella-verbesinarum",
+    "melissodes-pennsylvanica",
+    "melissodes-pernigra",
+    "melissodes-perplexa",
+    "melissodes-personatella",
+    "melissodes-petalostemonis",
+    "melissodes-petulca",
+    "melissodes-petulca-suffusa",
+    "melissodes-petulciformis",
+    "melissodes-philadelphica",
+    "melissodes-pimella",
+    "melissodes-pinguis",
+    "melissodes-pinguis-velutinella",
+    "melissodes-praelauta",
+    "melissodes-pruinosa",
+    "melissodes-pullata",
+    "melissodes-pygmaea",
+    "melissodes-raphaelis",
+    "melissodes-rivalis",
+    "melissodes-robustior",
+    "melissodes-rufodentata",
+    "melissodes-ruidosensis",
+    "melissodes-rustica",
+    "melissodes-saponellus",
+    "melissodes-semiagilis",
+    "melissodes-semitristis",
+    "melissodes-senilis",
+    "melissodes-simillima",
+    "melissodes-smithii",
+    "melissodes-snowii",
+    "melissodes-speciosa",
+    "melissodes-sphoeralceae",
+    "melissodes-spissa",
+    "melissodes-stearnsi",
+    "melissodes-strenua",
+    "melissodes-suavis",
+    "melissodes-suffusa",
+    "melissodes-sumichrasti",
+    "melissodes-tenuitarsis",
+    "melissodes-tepaneca",
+    "melissodes-tepaneca-aschenborniana",
+    "melissodes-tepida",
+    "melissodes-texana",
+    "melissodes-texana-flaveriae",
+    "melissodes-thelypodii",
+    "melissodes-thurberiae",
+    "melissodes-toluca",
+    "melissodes-townsendi",
+    "melissodes-trifasciata",
+    "melissodes-trifasciatella",
+    "melissodes-trinodis",
+    "melissodes-tristis",
+    "melissodes-tristis-malvina",
+    "melissodes-tuckeri",
+    "melissodes-ursina",
+    "melissodes-variabilis",
+    "melissodes-vernoniae",
+    "melissodes-vernoniana",
+    "melissodes-wheeleri",
+    "melissodes-wickhami",
+    "melissodes-xanthopteralis"
+  ],
+  "associated_organisms": [
+    {
+      "name": "Helianthus annuus (common sunflower)",
+      "relationship": "forage plant"
+    },
+    {
+      "name": "Helianthus (sunflower)",
+      "relationship": "forage plant"
+    },
+    {
+      "name": "Grindelia (gumweed)",
+      "relationship": "forage plant"
+    },
+    {
+      "name": "Cleome serrulata (Rocky Mountain beeplant)",
+      "relationship": "forage plant"
+    },
+    {
+      "name": "Silphium perfoliatum (cup plant)",
+      "relationship": "forage plant"
+    },
+    {
+      "name": "Vernonia (ironweed)",
+      "relationship": "forage plant"
+    },
+    {
+      "name": "Ipomoea (morning glory)",
+      "relationship": "forage plant"
+    },
+    {
+      "name": "Rudbeckia laciniata (cutleaf coneflower)",
+      "relationship": "forage plant"
+    },
+    {
+      "name": "Verbesina encelioides (golden crownbeard)",
+      "relationship": "forage plant"
+    },
+    {
+      "name": "Sphoeralcea fendleri (Fendler's globemallow)",
+      "relationship": "forage plant"
+    },
+    {
+      "name": "Sphoeralcea angustifolia (narrowleaf globemallow)",
+      "relationship": "forage plant"
+    },
+    {
+      "name": "Pontederia cordata (pickerelweed)",
+      "relationship": "forage plant"
+    },
+    {
+      "name": "Solidago (goldenrod)",
+      "relationship": "forage plant"
+    },
+    {
+      "name": "Cucurbita (squash)",
+      "relationship": "forage plant"
+    },
+    {
+      "name": "Cucurbita palmata (coyote gourd)",
+      "relationship": "forage plant"
+    },
+    {
+      "name": "Medicago sativa (alfalfa)",
+      "relationship": "forage plant"
+    },
+    {
+      "name": "Monarda fistulosa (wild bergamot)",
+      "relationship": "forage plant"
+    },
+    {
+      "name": "Opuntia lindheimeri (Texas prickly pear)",
+      "relationship": "forage plant"
+    },
+    {
+      "name": "Oenothera biennis (common evening primrose)",
+      "relationship": "forage plant"
+    },
+    {
+      "name": "Hymenoxys liguliflora",
+      "relationship": "forage plant"
+    },
+    {
+      "name": "Flaveria angustifolia",
+      "relationship": "forage plant"
+    },
+    {
+      "name": "Thurberia thespesioides",
+      "relationship": "forage plant"
+    },
+    {
+      "name": "Thelypodium linearifolium",
+      "relationship": "forage plant"
+    },
+    {
+      "name": "Geranium fremontii",
+      "relationship": "forage plant"
+    },
+    {
+      "name": "Prosopis juliflora glandulosa (honey mesquite)",
+      "relationship": "forage plant"
+    },
+    {
+      "name": "Argemone platyceras (crested prickly poppy)",
+      "relationship": "sleeping site (closed flowers)"
+    }
+  ],
+  "author_keywords": [],
+  "search_keywords": [
+    "melissodes north american distribution records by locality, collector and month",
+    "melissodes synonymy and replacement names",
+    "melissodes subgenera anthedon cemolobus epimelissodes florilegus martinella",
+    "melissodes rustica cited as type of melissodes by patton 1879",
+    "melissodes helianthus (sunflower) floral records",
+    "melissodes grindelia (gumweed) floral records",
+    "melissodes cleome serrulata (rocky mountain beeplant) floral records",
+    "melissodes ipomoea (morning glory) floral records",
+    "melissodes pontederia cordata (pickerelweed) floral records",
+    "melissodes silphium perfoliatum (cup plant) floral records",
+    "melissodes sphoeralcea (globemallow) floral and nest records",
+    "melissodes sleeping in closed flowers of argemone platyceras (crested prickly poppy)",
+    "melissodes agilis aurigenia synonymy robertson 1897",
+    "melissodes aurigenia synonym of melissodes agilis",
+    "melissodes desponsus nigripes cnici desponsa synonymy",
+    "melissodes desponsa",
+    "melissodes cnici replacement name for male of melissodes nigripes",
+    "melissodes nigripes",
+    "melissodes confusus ruidosensis synonymy",
+    "melissodes confusa",
+    "melissodes ruidosensis",
+    "melissodes druriellus rustica simillima synonymy",
+    "melissodes rustica",
+    "melissodes simillima",
+    "melissodes communis communis hortivagans variabilis synonymy",
+    "melissodes hortivagans",
+    "melissodes variabilis",
+    "melissodes trinodis replacement name for melissodes pennsylvanica robertson",
+    "melissodes carolinensis replacement name for tetralonia atrifrons",
+    "melissodes smithii replacement name for melissodes californica smith",
+    "melissodes dubitata valid species cockerell",
+    "melissodes albocincta xenoglossodes",
+    "melissodes saponellus xenoglossodes"
+  ],
+  "overview": "Lutz and Cockerell's 1920 checklist and bibliography of North American bees lists Melissodes in its Eucerinae section as an alphabetical run of roughly 160 species- and subspecies-level entries (including names then placed in Macrocera, with cross-references to names assigned to Diadasia, Tetralonia, Xenoglossa, Thygater and other genera) and notes the subgenus-level names Anthedon, Cemolobus, Epimelissodes, Florilegus and Martinella. Each entry gives the original citation, type locality (marked with an asterisk), collectors, capture months and flowers visited, so the paper doubles as a distribution and floral-record source for the genus, with records at Helianthus (sunflower), Grindelia (gumweed), Cleome serrulata (Rocky Mountain beeplant), Silphium perfoliatum (cup plant), Ipomoea (morning glory), Pontederia cordata (pickerelweed) and many other plants, plus notes on sleeping in closed flowers of Argemone platyceras (crested prickly poppy) and a nest record at Sphoeralcea fendleri (Fendler's globemallow). Synonymies and taxonomic acts it records include Robertson's (1897) treatment of aurigenia as a synonym of Melissodes agilis (referred to as Melissodes aurigenia and Melissodes agilis aurigenia); Robertson's (1901) cnici as a new name for the male (not the female) of nigripes Smith, together with Dalla Torre's (1896) treatment of nigripes and desponsa as synonyms of each other, all bearing on Melissodes desponsus (referred to as Melissodes desponsa, Melissodes cnici and Melissodes nigripes); Robertson's (1897) treatment of male ruidosensis as a synonym of Melissodes confusus (referred to as Melissodes confusa and Melissodes ruidosensis); Viereck's (1916) treatment of simillima as a synonym of Melissodes druriellus (referred to as Melissodes rustica and Melissodes simillima); Cockerell's (1906) treatment of variabilis as a synonym of hortivagans, i.e. of Melissodes communis communis (referred to as Melissodes hortivagans and Melissodes variabilis); and Robertson's (1901) replacement name Melissodes trinodis for his own pennsylvanica of 1897. It also lists Dalla Torre's (1896) replacement names Melissodes carolinensis (for Tetralonia atrifrons Smith, 1854) and Melissodes smithii (for Melissodes californica Smith, 1879, not Cresson), Cockerell's (1911, 1912) statement that Melissodes dubitata is a valid species rather than a synonym of Tetralonia atriventris, Patton's (1879) citation of rustica as the type of Melissodes, Cockerell's (1912) discussion of the authorship of Melissodes (usually credited to Latreille, but defined by F. Smith in 1854, with an earlier use by Romand in 1841), and Cockerell's suggestions that Melissodes albocincta and Melissodes saponellus may belong in Xenoglossodes."
 }
 ]
