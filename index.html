@@ -79,7 +79,7 @@
 
     
     <section class="stats">
-  <div><b><span id="species-count">129</span> valid</b><small>species cataloged</small></div>
+  <div><b><span id="species-count">&ndash;</span> valid</b><small>species cataloged</small></div>
   <div><b>Species with images</b><small>High-quality ID photos</small></div>
   <div><b>Figures and Diagrams</b><small>Detailed Diagnostic diagrams</small></div>
 </section>
@@ -233,7 +233,10 @@
   }
 
   try { await loadTaxonomy(); } catch (e) { console.error('Could not load species data', e); return; }
-  document.getElementById('species-count').textContent = validSpecies().filter(n => n.rank === 'species').length;
+  // Count only accepted species of the project genus; accepted names in other genera
+  // (e.g. Eucera atriventris) are excluded, matching the Species Index.
+  document.getElementById('species-count').textContent =
+    validSpecies().filter(n => n.rank === 'species' && n.genus === data.genus.name).length;
   input.addEventListener('input', render);
   render();
 })();
