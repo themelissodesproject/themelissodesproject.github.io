@@ -795,7 +795,54 @@
       font-size: 0.85rem;
       color: #555;
     }
-  </style>
+  
+  /* ---- Close X for the record pop-up: bold white X in the dark area, top right.
+     Short AND narrow screens (under 980px tall, under 650px wide): inside the pop-up, top left, dark gray. ---- */
+  .modal-close,
+  .modal-close:hover,
+  .modal-close:focus,
+  .modal-close:focus-visible,
+  .modal-close:active { outline: none; box-shadow: none; }
+  .modal-close {
+    position: fixed;
+    top: 12px;
+    right: 16px;
+    z-index: 1002;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    margin: 0;
+    font-size: 0;
+    line-height: 0;
+    color: transparent;
+    background: none;
+    border: none;
+    border-radius: 0;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .modal-close:hover { opacity: 0.8; }
+  .modal-close::before,
+  .modal-close::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 22px;
+    height: 3px;
+    margin: -1.5px 0 0 -11px;
+    background: #fff;
+  }
+  .modal-close::before { transform: rotate(45deg); }
+  .modal-close::after { transform: rotate(-45deg); }
+  /* the bottom button row held only the Close button: hide it when nothing else is in it */
+  .m-actions-bottom:not(:has(> :not(.modal-close))) { display: none; }
+  @media (max-height: 979px) and (max-width: 649px) {
+    .modal { position: relative; padding-top: 2.6rem; }
+    .modal-close { position: absolute; top: 8px; left: 8px; right: auto; }
+    .modal-close::before, .modal-close::after { background: #333; }
+  }
+</style>
 </head>
 <body>
   <div class="container">
@@ -895,6 +942,19 @@
     </div>
   </div>
 
+<script>
+  /* Lock page scrolling while the record pop-up is open */
+  (function () {
+    function sync() {
+      var m = document.querySelector('.modal-overlay');
+      var open = !!m && !m.hidden && getComputedStyle(m).display !== 'none';
+      document.documentElement.style.overflow = open ? 'hidden' : '';
+      document.body.style.overflow = open ? 'hidden' : '';
+    }
+    new MutationObserver(sync).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'style', 'hidden'] });
+    sync();
+  })();
+</script>
 <script type="module" src="paper-database/js/app.js"></script>
 </body>
 </html>
