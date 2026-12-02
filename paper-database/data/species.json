@@ -20,9 +20,19 @@
     "color": "hsl(357, 46%, 38%)"
   },
   {
+    "id": "melissodes-bidentis",
+    "name": "Melissodes bidentis",
+    "color": "hsl(332, 46%, 38%)"
+  },
+  {
     "id": "melissodes-bimaculatus",
     "name": "Melissodes bimaculatus",
     "color": "hsl(178, 46%, 38%)"
+  },
+  {
+    "id": "melissodes-colliciatus",
+    "name": "Melissodes colliciatus",
+    "color": "hsl(144, 46%, 38%)"
   },
   {
     "id": "melissodes-coloradensis",
@@ -35,6 +45,11 @@
     "color": "hsl(291, 46%, 38%)"
   },
   {
+    "id": "melissodes-compositus",
+    "name": "Melissodes compositus",
+    "color": "hsl(348, 46%, 38%)"
+  },
+  {
     "id": "melissodes-comptoides",
     "name": "Melissodes comptoides",
     "color": "hsl(349, 46%, 38%)"
@@ -45,9 +60,34 @@
     "color": "hsl(327, 46%, 38%)"
   },
   {
+    "id": "melissodes-coreopsis",
+    "name": "Melissodes coreopsis",
+    "color": "hsl(232, 46%, 38%)"
+  },
+  {
+    "id": "melissodes-dagosus",
+    "name": "Melissodes dagosus",
+    "color": "hsl(7, 46%, 38%)"
+  },
+  {
+    "id": "melissodes-dentiventris",
+    "name": "Melissodes dentiventris",
+    "color": "hsl(211, 46%, 38%)"
+  },
+  {
     "id": "melissodes-desponsus",
     "name": "Melissodes desponsus",
     "color": "hsl(46, 46%, 38%)"
+  },
+  {
+    "id": "melissodes-druriellus",
+    "name": "Melissodes druriellus",
+    "color": "hsl(124, 46%, 38%)"
+  },
+  {
+    "id": "melissodes-fimbriatus",
+    "name": "Melissodes fimbriatus",
+    "color": "hsl(120, 46%, 38%)"
   },
   {
     "id": "melissodes-floris",
@@ -55,9 +95,19 @@
     "color": "hsl(261, 46%, 38%)"
   },
   {
+    "id": "melissodes-foxi",
+    "name": "Melissodes foxi",
+    "color": "hsl(68, 46%, 38%)"
+  },
+  {
     "id": "melissodes-gilensis",
     "name": "Melissodes gilensis",
     "color": "hsl(309, 46%, 38%)"
+  },
+  {
+    "id": "melissodes-glenwoodensis",
+    "name": "Melissodes glenwoodensis",
+    "color": "hsl(253, 46%, 38%)"
   },
   {
     "id": "melissodes-grindeliae",
@@ -80,6 +130,21 @@
     "color": "hsl(256, 46%, 38%)"
   },
   {
+    "id": "melissodes-intortus",
+    "name": "Melissodes intortus",
+    "color": "hsl(3, 46%, 38%)"
+  },
+  {
+    "id": "melissodes-labiatarum",
+    "name": "Melissodes labiatarum",
+    "color": "hsl(30, 46%, 38%)"
+  },
+  {
+    "id": "melissodes-leprieuri",
+    "name": "Melissodes leprieuri",
+    "color": "hsl(131, 46%, 38%)"
+  },
+  {
     "id": "melissodes-lupinus",
     "name": "Melissodes lupinus",
     "color": "hsl(213, 46%, 38%)"
@@ -90,14 +155,94 @@
     "color": "hsl(286, 46%, 38%)"
   },
   {
+    "id": "melissodes-martinicensis",
+    "name": "Melissodes martinicensis",
+    "color": "hsl(167, 46%, 38%)"
+  },
+  {
     "id": "melissodes-menuachus",
     "name": "Melissodes menuachus",
     "color": "hsl(296, 46%, 38%)"
   },
   {
+    "id": "melissodes-microstictus",
+    "name": "Melissodes microstictus",
+    "color": "hsl(117, 46%, 38%)"
+  },
+  {
+    "id": "melissodes-mimicus",
+    "name": "Melissodes mimicus",
+    "color": "hsl(88, 46%, 38%)"
+  },
+  {
+    "id": "melissodes-mitchelli",
+    "name": "Melissodes mitchelli",
+    "color": "hsl(257, 46%, 38%)"
+  },
+  {
+    "id": "melissodes-montanus",
+    "name": "Melissodes montanus",
+    "color": "hsl(210, 46%, 38%)"
+  },
+  {
+    "id": "melissodes-niveus",
+    "name": "Melissodes niveus",
+    "color": "hsl(73, 46%, 38%)"
+  },
+  {
+    "id": "melissodes-opuntiellus",
+    "name": "Melissodes opuntiellus",
+    "color": "hsl(280, 46%, 38%)"
+  },
+  {
+    "id": "melissodes-pallidisignatus",
+    "name": "Melissodes pallidisignatus",
+    "color": "hsl(28, 46%, 38%)"
+  },
+  {
+    "id": "melissodes-paroselae",
+    "name": "Melissodes paroselae",
+    "color": "hsl(132, 46%, 38%)"
+  },
+  {
+    "id": "melissodes-personatellus",
+    "name": "Melissodes personatellus",
+    "color": "hsl(298, 46%, 38%)"
+  },
+  {
+    "id": "melissodes-pullatus",
+    "name": "Melissodes pullatus",
+    "color": "hsl(31, 46%, 38%)"
+  },
+  {
+    "id": "melissodes-raphaelis",
+    "name": "Melissodes raphaelis",
+    "color": "hsl(64, 46%, 38%)"
+  },
+  {
     "id": "melissodes-rivalis",
     "name": "Melissodes rivalis",
     "color": "hsl(132, 46%, 38%)"
+  },
+  {
+    "id": "melissodes-robustior",
+    "name": "Melissodes robustior",
+    "color": "hsl(9, 46%, 38%)"
+  },
+  {
+    "id": "melissodes-rufodentatus",
+    "name": "Melissodes rufodentatus",
+    "color": "hsl(305, 46%, 38%)"
+  },
+  {
+    "id": "melissodes-saponellus",
+    "name": "Melissodes saponellus",
+    "color": "hsl(15, 46%, 38%)"
+  },
+  {
+    "id": "melissodes-semilupinus",
+    "name": "Melissodes semilupinus",
+    "color": "hsl(189, 46%, 38%)"
   },
   {
     "id": "melissodes-snowii",
@@ -110,14 +255,64 @@
     "color": "hsl(326, 46%, 38%)"
   },
   {
+    "id": "melissodes-stearnsi",
+    "name": "Melissodes stearnsi",
+    "color": "hsl(125, 46%, 38%)"
+  },
+  {
+    "id": "melissodes-subagilis",
+    "name": "Melissodes subagilis",
+    "color": "hsl(260, 46%, 38%)"
+  },
+  {
+    "id": "melissodes-submenuachus",
+    "name": "Melissodes submenuachus",
+    "color": "hsl(254, 46%, 38%)"
+  },
+  {
     "id": "melissodes-tepaneca",
     "name": "Melissodes tepaneca",
     "color": "hsl(113, 46%, 38%)"
   },
   {
+    "id": "melissodes-tepidus",
+    "name": "Melissodes tepidus",
+    "color": "hsl(293, 46%, 38%)"
+  },
+  {
+    "id": "melissodes-thelypodii",
+    "name": "Melissodes thelypodii",
+    "color": "hsl(194, 46%, 38%)"
+  },
+  {
     "id": "melissodes-tintinnans",
     "name": "Melissodes tintinnans",
     "color": "hsl(264, 46%, 38%)"
+  },
+  {
+    "id": "melissodes-trifasciatus",
+    "name": "Melissodes trifasciatus",
+    "color": "hsl(352, 46%, 38%)"
+  },
+  {
+    "id": "melissodes-trinodis",
+    "name": "Melissodes trinodis",
+    "color": "hsl(188, 46%, 38%)"
+  },
+  {
+    "id": "melissodes-tristis",
+    "name": "Melissodes tristis",
+    "color": "hsl(147, 46%, 38%)"
+  },
+  {
+    "id": "melissodes-tuckeri",
+    "name": "Melissodes tuckeri",
+    "color": "hsl(121, 46%, 38%)"
+  },
+  {
+    "id": "melissodes-verbesinarum",
+    "name": "Melissodes verbesinarum",
+    "color": "hsl(95, 46%, 38%)"
   },
   {
     "id": "melissodes-vernoniae",

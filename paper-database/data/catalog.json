@@ -1,15 +1,19 @@
 [
   {
     "id": "cilla-2012",
+    "record_type": "article",
     "title": "The foraging preferences of two species of Melissodes Latreille (Hymenoptera, Apidae, Eucerini) in farmed sunflower in Argentina",
+    "entry_title": "",
     "authors": [
       "Cilla, G.",
       "Caccavari, M.",
       "Bartoloni, N. J.",
       "Roig-Alsina, A."
     ],
+    "editors": [],
     "year": 2012,
     "journal": "Grana",
+    "publisher": "",
     "volume": "51:1",
     "pages": "63-75",
     "doi": "10.1080/00173134.2011.644324",
@@ -47,12 +51,16 @@
   },
   {
     "id": "parker-1981",
+    "record_type": "article",
     "title": "How Efficient Are Bees in Pollinating Sunflowers?",
+    "entry_title": "",
     "authors": [
       "Parker, F. D."
     ],
+    "editors": [],
     "year": 1981,
     "journal": "Journal of the Kansas Entomological Society",
+    "publisher": "",
     "volume": "54(1)",
     "pages": "61-67",
     "doi": "",
@@ -86,13 +94,17 @@
   },
   {
     "id": "batra-1977",
+    "record_type": "article",
     "title": "Nests of Centris, Melissodes, and Colletes in Guatemala (Hymenoptera: Apoidea)",
+    "entry_title": "",
     "authors": [
       "Batra, S. W. T.",
       "Schuster, J. C."
     ],
+    "editors": [],
     "year": 1977,
     "journal": "Biotropica",
+    "publisher": "",
     "volume": "9(2)",
     "pages": "135-138",
     "doi": "",
@@ -135,12 +147,16 @@
   },
   {
     "id": "laberge-1956",
+    "record_type": "article",
     "title": "A Revision of the Bees of the Genus Melissodes in North and Central America. Part I. (Hymenoptera, Apidae)",
+    "entry_title": "",
     "authors": [
       "LaBerge, Wallace E."
     ],
+    "editors": [],
     "year": 1956,
     "journal": "The University of Kansas Science Bulletin",
+    "publisher": "",
     "volume": "Vol. XXXVII, Pt. II, No. 18",
     "pages": "911-1224",
     "doi": "",
@@ -842,13 +858,441 @@
     "added_date": ""
   },
   {
+    "id": "laberge-1956b",
+    "record_type": "article",
+    "title": "A Revision of the Bees of the Genus Melissodes in North and Central America. Part II (Hymenoptera, Apidae)",
+    "entry_title": "",
+    "authors": [
+      "LaBerge, W. E."
+    ],
+    "editors": [],
+    "year": 1956,
+    "journal": "The University of Kansas Science Bulletin",
+    "publisher": "",
+    "volume": "38(8)",
+    "pages": "533-578",
+    "doi": "10.5962/p.376392",
+    "citation": "LaBerge, W. E. (1956). A Revision of the Bees of the Genus Melissodes in North and Central America. Part II (Hymenoptera, Apidae). The University of Kansas Science Bulletin, 38(8), 533\u2013578. https://doi.org/10.5962/p.376392",
+    "legal_url": "https://www.biodiversitylibrary.org/page/28892456#page/558/mode/1up",
+    "source_type": "BHL",
+    "topics": [
+      {
+        "id": "taxonomy",
+        "percent": 20.0
+      },
+      {
+        "id": "morphology",
+        "percent": 20.0
+      },
+      {
+        "id": "distribution",
+        "percent": 20.0
+      },
+      {
+        "id": "pollination",
+        "percent": 20.0
+      },
+      {
+        "id": "life-history",
+        "percent": 20.0
+      }
+    ],
+    "species": [
+      "Melissodes dagosus",
+      "Melissodes opuntiellus",
+      "Melissodes sphaeralceae",
+      "Melissodes fimbriatus",
+      "Melissodes baileyi",
+      "Melissodes apicatus",
+      "Melissodes mitchelli",
+      "Melissodes intortus",
+      "Melissodes desponsus",
+      "Melissodes rivalis"
+    ],
+    "taxon_ids": [
+      "melissodes-dagosus",
+      "melissodes-opuntiellus",
+      "melissodes-sphaeralceae",
+      "melissodes-fimbriatus",
+      "melissodes-baileyi",
+      "melissodes-apicatus",
+      "melissodes-mitchelli",
+      "melissodes-intortus",
+      "melissodes-desponsus",
+      "melissodes-rivalis"
+    ],
+    "associated_organisms": [
+      {
+        "name": "Asclepias",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Cirsium (thistle)",
+        "relationship": "host plant"
+      },
+      {
+        "name": "Medicago sativa (alfalfa)",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Melilotus",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Melilotus alba",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Norta altissima",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Sphaeralcea",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Thelypodium brachycarpa",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Cercidium texanum",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Helenium microcephalum",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Helianthus annuus",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Lindheimera texana",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Opuntia (cactus)",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Opuntia lindheimeri",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Parkinsonia",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Prosopis",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Sphaeralcea pedatifida",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Verbesina encelioides",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Monarda",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Sphaeralcea angustifolia",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Sphaeralcea fendleri",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Oenothera",
+        "relationship": "host plant"
+      },
+      {
+        "name": "Kneiffia",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Helianthus petiolaris",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Pontederia",
+        "relationship": "host plant"
+      },
+      {
+        "name": "Pontederia cordata",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Stachys floridana",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Hydrocotyle umbellata",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Asclepias latifolia",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Callirhoe",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Callirhoe digitata",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Callirhoe leiocarpa",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Gaillardia",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Rorippa sinuata",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Aster novaeangliae",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Brauneria purpurea",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Carduus crispus",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Cassia",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Centaurea",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Centaurea jacea",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Cirsium altissimum",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Cirsium arvense",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Cirsium discolor",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Cirsium hilii",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Cirsium odoratus",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Cirsium pumilum",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Cirsium undulatum",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Cirsium vulgare",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Coreopsis aristosa",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Helianthus",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Helianthus grosseserratus",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Inula helenium",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Monarda fistulosa",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Pycnanethemum",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Rudbeckia laciniata",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Silphium perfoliatum",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Solidago",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Solidago canadensis",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Solidago puberula",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Verbena",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Verbena stricta",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Apocynum",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Carduus aculescens",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Centaurea americana",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Cirsium lanceolatum",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Cirsium terrae-nigrae",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Grindelia platyphylla",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Penstemon",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Penstemon cyananthus",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Rudbeckia",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Teucrium",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Trifolium repens",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Trifolium pratense",
+        "relationship": "forage plant"
+      }
+    ],
+    "overview": "Part II of LaBerge\u2019s revision of Melissodes in North and Central America treats ten species in the subgenera Tachymelissodes, Apomelissodes, Psilomelissodes and Heliomelissodes with keys, descriptions, type material, localities and flower records, and describes Melissodes mitchelli as a new species from the southeastern United States. It records new synonymies under Melissodes dagosus (referred to as Melissodes dagosa), Melissodes opuntiellus (referred to as Melissodes opuntiella), Melissodes intortus (referred to as Melissodes intorta) and Melissodes rivalis. The bionomic notes describe oligolectic pollen use of Pontederia by Melissodes apicatus (referred to as Melissodes apicata), of Oenothera by Melissodes fimbriatus (referred to as Melissodes fimbriata), and of Cirsium (thistle) by Melissodes desponsus (referred to as Melissodes desponsa) and Melissodes rivalis, and report H. A. Scullen\u2019s observations of a Melissodes rivalis nest aggregation in a sand bank on the Oregon coast.",
+    "author_keywords": [],
+    "added_date": ""
+  },
+  {
+    "id": "cockerell-1939",
+    "record_type": "article",
+    "title": "The Bees of the Southern California Islands",
+    "entry_title": "",
+    "authors": [
+      "Cockerell, T. D. A."
+    ],
+    "editors": [],
+    "year": 1939,
+    "journal": "Proceedings of the California Academy of Sciences, Fourth Series",
+    "publisher": "",
+    "volume": "23(28)",
+    "pages": "427-436",
+    "doi": "",
+    "citation": "Cockerell, T. D. A. (1939). The Bees of the Southern California Islands. Proceedings of the California Academy of Sciences, Fourth Series, 23(28), 427\u2013436.",
+    "legal_url": "https://www.biodiversitylibrary.org/page/3188094#page/491/mode/1up",
+    "source_type": "BHL",
+    "topics": [
+      {
+        "id": "taxonomy",
+        "percent": 25.0
+      },
+      {
+        "id": "distribution",
+        "percent": 25.0
+      },
+      {
+        "id": "morphology",
+        "percent": 25.0
+      },
+      {
+        "id": "pollination",
+        "percent": 25.0
+      }
+    ],
+    "species": [
+      "Melissodes lupinus",
+      "Melissodes hymenoxidis"
+    ],
+    "taxon_ids": [
+      "melissodes-lupinus",
+      "melissodes-hymenoxidis"
+    ],
+    "associated_organisms": [
+      {
+        "name": "Malacothrix saxatilis",
+        "relationship": "flower visited"
+      },
+      {
+        "name": "Calochortus",
+        "relationship": "flower visited"
+      },
+      {
+        "name": "Sinapis",
+        "relationship": "flower visited"
+      }
+    ],
+    "overview": "Cockerell's survey of the bees of the southern California islands lists Melissodes lupinus (referred to as Melissodes lupina and Melissodes catalinensis) from Santa Catalina Island, with a female taken at Malacothrix saxatilis flowers at Pebbly Beach and both sexes at Fisherman's Cove, where it rested in flowers of Calochortus and was taken on Sinapis. He treats the male-based M. lupinus and the female-based catalinensis as one species, as Timberlake pointed out to him, and the paper also describes Melissodes scotti as a new species from a female collected at Wilson's Cove, San Clemente Island, comparing it with Melissodes hymenoxidis.",
+    "author_keywords": [],
+    "added_date": ""
+  },
+  {
     "id": "hicks-1926",
+    "record_type": "article",
     "title": "Nesting Habits and Parasites of Certain Bees of Boulder County, Colorado",
+    "entry_title": "",
     "authors": [
       "Hicks, C. H."
     ],
+    "editors": [],
     "year": 1926,
     "journal": "University of Colorado Studies",
+    "publisher": "",
     "volume": "15",
     "pages": "217-252",
     "doi": "",
@@ -869,30 +1313,30 @@
         "percent": 33.3
       }
     ],
-    "species": [
-      "Melissodes menuachus"
-    ],
-    "taxon_ids": [
-      "melissodes-menuachus"
-    ],
+    "species": [],
+    "taxon_ids": [],
     "associated_organisms": [
       {
         "name": "Triepeolus occidentalis",
         "relationship": "cleptoparasite"
       }
     ],
-    "overview": "Reports timed field observations of a Melissodes menuachus (as M. mixeae in the paper) ground nest near Boulder, Colorado, tracking pollen-provisioning visits, alongside two separate instances in which a female Triepeolus occidentalis Cresson (a cleptoparasitic bee) entered the nest entrance while the host bee was provisioning. The author considers this evidence for a parasite-host relationship between the two species.",
+    "overview": "Reports timed field observations of a Melissodes menuachus (referred to as M. mixeae) ground nest near Boulder, Colorado, tracking pollen-provisioning visits, alongside two separate instances in which a female Triepeolus occidentalis Cresson (a cleptoparasitic bee) entered the nest entrance while the host bee was provisioning. The author considers this evidence for a parasite-host relationship between the two species.",
     "author_keywords": [],
     "added_date": ""
   },
   {
     "id": "cockerell-1926",
+    "record_type": "article",
     "title": "SOME BEES IN THE COLLECTION OF THE CALIFORNIA ACADEMY OF SCIENCES",
+    "entry_title": "",
     "authors": [
       "Cockerell, T. D. A."
     ],
+    "editors": [],
     "year": 1926,
     "journal": "The Pan-Pacific Entomologist",
+    "publisher": "",
     "volume": "3(2)",
     "pages": "80-90",
     "doi": "",
@@ -930,13 +1374,284 @@
     "added_date": ""
   },
   {
+    "id": "lutz-cockerell-1920a",
+    "record_type": "article",
+    "title": "Notes on the Distribution and Bibliography of North American Bees of the Families, Apidae, Meliponidae, Bombidae, Euglossidae, and Anthophoridae",
+    "entry_title": "",
+    "authors": [
+      "Lutz, F. E.",
+      "Cockerell, T. D. A."
+    ],
+    "editors": [],
+    "year": 1920,
+    "journal": "Bulletin of the American Museum of Natural History",
+    "publisher": "",
+    "volume": "XLII, Art. XV",
+    "pages": "491-641",
+    "doi": "",
+    "citation": "Lutz, F. E., & Cockerell, T. D. A. (1920). Notes on the Distribution and Bibliography of North American Bees of the Families, Apidae, Meliponidae, Bombidae, Euglossidae, and Anthophoridae. Bulletin of the American Museum of Natural History, XLII, Art. XV, 491\u2013641.",
+    "legal_url": "https://www.biodiversitylibrary.org/item/57319#page/5/mode/1up",
+    "source_type": "BHL",
+    "topics": [
+      {
+        "id": "taxonomy",
+        "percent": 33.3
+      },
+      {
+        "id": "distribution",
+        "percent": 33.3
+      },
+      {
+        "id": "pollination",
+        "percent": 33.3
+      }
+    ],
+    "species": [
+      "Melissodes desponsus",
+      "Melissodes bimaculatus",
+      "Melissodes agilis",
+      "Melissodes druriellus",
+      "Melissodes coreopsis",
+      "Melissodes snowii",
+      "Melissodes subagilis",
+      "Melissodes apicatus",
+      "Melissodes montanus",
+      "Melissodes dentiventris",
+      "Melissodes baileyi",
+      "Melissodes bidentis",
+      "Melissodes menuachus",
+      "Melissodes tepaneca",
+      "Melissodes semilupinus",
+      "Melissodes confusus",
+      "Melissodes colliciatus",
+      "Melissodes coloradensis",
+      "Melissodes communis",
+      "Melissodes comptoides",
+      "Melissodes dagosus",
+      "Melissodes rivalis",
+      "Melissodes gilensis",
+      "Melissodes fimbriatus",
+      "Melissodes floris",
+      "Melissodes foxi",
+      "Melissodes hymenoxidis",
+      "Melissodes glenwoodensis",
+      "Melissodes paroselae",
+      "Melissodes submenuachus",
+      "Melissodes humilior",
+      "Melissodes lupinus",
+      "Melissodes illatus",
+      "Melissodes trifasciatus",
+      "Melissodes intortus",
+      "Melissodes thelypodii",
+      "Melissodes labiatarum",
+      "Melissodes compositus",
+      "Melissodes manipularis",
+      "Melissodes martinicensis",
+      "Melissodes leprieuri",
+      "Melissodes pallidisignatus",
+      "Melissodes microstictus",
+      "Melissodes mimicus",
+      "Melissodes niveus",
+      "Melissodes opuntiellus",
+      "Melissodes verbesinarum",
+      "Melissodes personatellus",
+      "Melissodes pullatus",
+      "Melissodes raphaelis",
+      "Melissodes robustior",
+      "Melissodes rufodentatus",
+      "Melissodes saponellus",
+      "Melissodes stearnsi",
+      "Melissodes tepidus",
+      "Melissodes trinodis",
+      "Melissodes tristis",
+      "Melissodes tuckeri",
+      "Melissodes vernoniae",
+      "Melissodes wheeleri"
+    ],
+    "taxon_ids": [
+      "melissodes-desponsus",
+      "melissodes-bimaculatus",
+      "melissodes-agilis",
+      "melissodes-druriellus",
+      "melissodes-coreopsis",
+      "melissodes-snowii",
+      "melissodes-subagilis",
+      "melissodes-apicatus",
+      "melissodes-montanus",
+      "melissodes-dentiventris",
+      "melissodes-baileyi",
+      "melissodes-bidentis",
+      "melissodes-menuachus",
+      "melissodes-tepaneca",
+      "melissodes-semilupinus",
+      "melissodes-confusus",
+      "melissodes-colliciatus",
+      "melissodes-coloradensis",
+      "melissodes-communis",
+      "melissodes-comptoides",
+      "melissodes-dagosus",
+      "melissodes-rivalis",
+      "melissodes-gilensis",
+      "melissodes-fimbriatus",
+      "melissodes-floris",
+      "melissodes-foxi",
+      "melissodes-hymenoxidis",
+      "melissodes-glenwoodensis",
+      "melissodes-paroselae",
+      "melissodes-submenuachus",
+      "melissodes-humilior",
+      "melissodes-lupinus",
+      "melissodes-illatus",
+      "melissodes-trifasciatus",
+      "melissodes-intortus",
+      "melissodes-thelypodii",
+      "melissodes-labiatarum",
+      "melissodes-compositus",
+      "melissodes-manipularis",
+      "melissodes-martinicensis",
+      "melissodes-leprieuri",
+      "melissodes-pallidisignatus",
+      "melissodes-microstictus",
+      "melissodes-mimicus",
+      "melissodes-niveus",
+      "melissodes-opuntiellus",
+      "melissodes-verbesinarum",
+      "melissodes-personatellus",
+      "melissodes-pullatus",
+      "melissodes-raphaelis",
+      "melissodes-robustior",
+      "melissodes-rufodentatus",
+      "melissodes-saponellus",
+      "melissodes-stearnsi",
+      "melissodes-tepidus",
+      "melissodes-trinodis",
+      "melissodes-tristis",
+      "melissodes-tuckeri",
+      "melissodes-vernoniae",
+      "melissodes-wheeleri"
+    ],
+    "associated_organisms": [
+      {
+        "name": "Helianthus annuus (common sunflower)",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Helianthus (sunflower)",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Grindelia (gumweed)",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Cleome serrulata (Rocky Mountain beeplant)",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Silphium perfoliatum (cup plant)",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Vernonia (ironweed)",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Ipomoea (morning glory)",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Rudbeckia laciniata (cutleaf coneflower)",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Verbesina encelioides (golden crownbeard)",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Sphoeralcea fendleri (Fendler's globemallow)",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Sphoeralcea angustifolia (narrowleaf globemallow)",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Pontederia cordata (pickerelweed)",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Solidago (goldenrod)",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Cucurbita (squash)",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Cucurbita palmata (coyote gourd)",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Medicago sativa (alfalfa)",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Monarda fistulosa (wild bergamot)",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Opuntia lindheimeri (Texas prickly pear)",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Oenothera biennis (common evening primrose)",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Hymenoxys liguliflora",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Flaveria angustifolia",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Thurberia thespesioides",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Thelypodium linearifolium",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Geranium fremontii",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Prosopis juliflora glandulosa (honey mesquite)",
+        "relationship": "forage plant"
+      },
+      {
+        "name": "Argemone platyceras (crested prickly poppy)",
+        "relationship": "sleeping site (closed flowers)"
+      }
+    ],
+    "overview": "Lutz and Cockerell's 1920 checklist and bibliography of North American bees lists Melissodes in its Eucerinae section as an alphabetical run of roughly 160 species- and subspecies-level entries (including names then placed in Macrocera, with cross-references to names assigned to Diadasia, Tetralonia, Xenoglossa, Thygater and other genera) and notes the subgenus-level names Anthedon, Cemolobus, Epimelissodes, Florilegus and Martinella. Each entry gives the original citation, type locality (marked with an asterisk), collectors, capture months and flowers visited, so the paper doubles as a distribution and floral-record source for the genus, with records at Helianthus (sunflower), Grindelia (gumweed), Cleome serrulata (Rocky Mountain beeplant), Silphium perfoliatum (cup plant), Ipomoea (morning glory), Pontederia cordata (pickerelweed) and many other plants, plus notes on sleeping in closed flowers of Argemone platyceras (crested prickly poppy) and a nest record at Sphoeralcea fendleri (Fendler's globemallow). Synonymies and taxonomic acts it records include Robertson's (1897) treatment of aurigenia as a synonym of Melissodes agilis (referred to as Melissodes aurigenia and Melissodes agilis aurigenia); Robertson's (1901) cnici as a new name for the male (not the female) of nigripes Smith, together with Dalla Torre's (1896) treatment of nigripes and desponsa as synonyms of each other, all bearing on Melissodes desponsus (referred to as Melissodes desponsa, Melissodes cnici and Melissodes nigripes); Robertson's (1897) treatment of male ruidosensis as a synonym of Melissodes confusus (referred to as Melissodes confusa and Melissodes ruidosensis); Viereck's (1916) treatment of simillima as a synonym of Melissodes druriellus (referred to as Melissodes rustica and Melissodes simillima); Cockerell's (1906) treatment of variabilis as a synonym of hortivagans, i.e. of Melissodes communis communis (referred to as Melissodes hortivagans and Melissodes variabilis); and Robertson's (1901) replacement name Melissodes trinodis for his own pennsylvanica of 1897. It also lists Dalla Torre's (1896) replacement names Melissodes carolinensis (for Tetralonia atrifrons Smith, 1854) and Melissodes smithii (for Melissodes californica Smith, 1879, not Cresson), Cockerell's (1911, 1912) statement that Melissodes dubitata is a valid species rather than a synonym of Tetralonia atriventris, Patton's (1879) citation of rustica as the type of Melissodes, Cockerell's (1912) discussion of the authorship of Melissodes (usually credited to Latreille, but defined by F. Smith in 1854, with an earlier use by Romand in 1841), and Cockerell's suggestions that Melissodes albocincta and Melissodes saponellus may belong in Xenoglossodes.",
+    "author_keywords": [],
+    "added_date": ""
+  },
+  {
     "id": "turner-1908",
+    "record_type": "article",
     "title": "THE SUN-DANCE OF MELISSODES.",
+    "entry_title": "",
     "authors": [
       "Turner, C. H."
     ],
+    "editors": [],
     "year": 1908,
     "journal": "Psyche",
+    "publisher": "",
     "volume": "15(6)",
     "pages": "122-124",
     "doi": "",
@@ -966,14 +1681,104 @@
     "added_date": ""
   },
   {
+    "id": "cockerell-1906",
+    "record_type": "article",
+    "title": "Descriptions and Records of Bees.\u2014X",
+    "entry_title": "",
+    "authors": [
+      "Cockerell, T. D. A."
+    ],
+    "editors": [],
+    "year": 1906,
+    "journal": "Annals and Magazine of Natural History, Series 7",
+    "publisher": "",
+    "volume": "17(100)",
+    "pages": "359-369",
+    "doi": "10.1080/00222930608562537",
+    "citation": "Cockerell, T. D. A. (1906). Descriptions and Records of Bees.\u2014X. Annals and Magazine of Natural History, Series 7, 17(100), 359\u2013369. https://doi.org/10.1080/00222930608562537",
+    "legal_url": "https://www.biodiversitylibrary.org/page/19245577#page/373/mode/1up",
+    "source_type": "BHL",
+    "topics": [
+      {
+        "id": "taxonomy",
+        "percent": 33.3
+      },
+      {
+        "id": "morphology",
+        "percent": 33.3
+      },
+      {
+        "id": "distribution",
+        "percent": 33.3
+      }
+    ],
+    "species": [
+      "Melissodes baileyi",
+      "Melissodes communis",
+      "Melissodes dentiventris",
+      "Melissodes coreopsis",
+      "Melissodes paroselae",
+      "Melissodes humilior",
+      "Melissodes lupinus",
+      "Melissodes subagilis",
+      "Melissodes verbesinarum",
+      "Melissodes wheeleri",
+      "Melissodes sphaeralceae",
+      "Melissodes fimbriatus",
+      "Melissodes vernoniae",
+      "Melissodes comptoides",
+      "Melissodes tepaneca",
+      "Melissodes thelypodii",
+      "Melissodes rivalis",
+      "Melissodes gilensis",
+      "Melissodes confusus",
+      "Melissodes grindeliae"
+    ],
+    "taxon_ids": [
+      "melissodes-baileyi",
+      "melissodes-communis",
+      "melissodes-dentiventris",
+      "melissodes-coreopsis",
+      "melissodes-paroselae",
+      "melissodes-humilior",
+      "melissodes-lupinus",
+      "melissodes-subagilis",
+      "melissodes-verbesinarum",
+      "melissodes-wheeleri",
+      "melissodes-sphaeralceae",
+      "melissodes-fimbriatus",
+      "melissodes-vernoniae",
+      "melissodes-comptoides",
+      "melissodes-tepaneca",
+      "melissodes-thelypodii",
+      "melissodes-rivalis",
+      "melissodes-gilensis",
+      "melissodes-confusus",
+      "melissodes-grindeliae"
+    ],
+    "associated_organisms": [
+      {
+        "name": "Isocoma wrightii",
+        "relationship": "forage plant"
+      }
+    ],
+    "overview": "Describes Melissodes baileyi, Melissodes communis communis (referred to as Melissodes xanthopteralis and Melissodes hortivagans), Melissodes megacerata, Melissodes pimella, Melissodes agilis semiagilis, Melissodes petulciformis, Melissodes helenae and Melissodes confusiformis, mostly from Fedor, Texas, each separated from similar species by detailed comparative diagnoses. Provides a key to the Melissodes humilior group covering Melissodes helenae, Melissodes humilior (referred to as Melissodes intermediella), Melissodes lupinus (referred to as Melissodes humilior catalinensis and Melissodes intermediella catalinensis), Melissodes pecosella and Melissodes pecosella verbesinarum, with a Las Cruces, New Mexico, record of Melissodes pecosella verbesinarum at flowers of Isocoma wrightii. Also gives Fedor, Texas, notes on Melissodes suffusa, Melissodes grandissima, Melissodes agilis subagilis and Melissodes wheeleri, including a partial gynandromorph of Melissodes communis communis.",
+    "author_keywords": [],
+    "added_date": ""
+  },
+  {
     "id": "lovell-and-cockerell-1906",
+    "record_type": "article",
     "title": "Notes on the Bees of Southern Maine: Anthophoridae, Halictoididae, Macropidae and Panurgidae",
+    "entry_title": "",
     "authors": [
       "Lovell, J. H.",
       "Cockerell, T. D. A."
     ],
+    "editors": [],
     "year": 1906,
     "journal": "Psyche",
+    "publisher": "",
     "volume": "13",
     "pages": "109-113",
     "doi": "10.1155/1906/82926",
@@ -1054,12 +1859,16 @@
   },
   {
     "id": "cresson-1878",
+    "record_type": "article",
     "title": "DESCRIPTIONS OF NEW SPECIES OF NORTH AMERICAN BEES.",
+    "entry_title": "",
     "authors": [
       "Cresson, E. T."
     ],
+    "editors": [],
     "year": 1878,
     "journal": "Proceedings of the Academy of Natural Sciences of Philadelphia",
+    "publisher": "",
     "volume": "",
     "pages": "181-221",
     "doi": "",
@@ -1082,20 +1891,123 @@
     ],
     "species": [
       "Melissodes coloradensis",
+      "Melissodes montanus",
+      "Melissodes fimbriatus",
       "Melissodes agilis",
       "Melissodes communis",
+      "Melissodes confusus",
+      "Melissodes trifasciatus",
+      "Melissodes tepidus",
+      "Melissodes lupinus",
       "Melissodes snowii",
       "Melissodes tepaneca"
     ],
     "taxon_ids": [
       "melissodes-coloradensis",
+      "melissodes-montanus",
+      "melissodes-fimbriatus",
       "melissodes-agilis",
       "melissodes-communis",
+      "melissodes-confusus",
+      "melissodes-trifasciatus",
+      "melissodes-tepidus",
+      "melissodes-lupinus",
       "melissodes-snowii",
       "melissodes-tepaneca"
     ],
     "associated_organisms": [],
     "overview": "Gives female and/or male descriptions of 49 Melissodes species, from Melissodes caliginosa through Melissodes bombiformis, each with body length, locality, collector and number of specimens, drawn mainly from Colorado, Georgia, Texas, California and Mexico. Many entries compare the species with similar Melissodes, such as Melissodes californica with Melissodes edwardsii and Melissodes frater and Melissodes lepida with Melissodes honesta. A note after Melissodes australis says that species and those following it look intermediate between Melissodes and Anthophora (flower bees), based on male antennae and forewing venation.",
+    "author_keywords": [],
+    "added_date": ""
+  },
+  {
+    "id": "say-1837",
+    "record_type": "article",
+    "title": "Descriptions of new species of North American Hymenoptera, and observations on some already described",
+    "entry_title": "",
+    "authors": [
+      "Say, T."
+    ],
+    "editors": [],
+    "year": 1837,
+    "journal": "Boston Journal of Natural History",
+    "publisher": "",
+    "volume": "1(4)",
+    "pages": "361-416",
+    "doi": "",
+    "citation": "Say, T. (1837). Descriptions of new species of North American Hymenoptera, and observations on some already described. Boston Journal of Natural History, 1(4), 361\u2013416.",
+    "legal_url": "https://www.biodiversitylibrary.org/page/32413859?__cf_chl_tk=9t2lKfjylXAmhsvl4EvIZwD.Sqi7AtQMK79UtHMDe0M-1795287542-1.0.1.1-TUrOHtwaUe.tJQzK4YkgjOvofkbHKh_E5DHOMM169JU#page/364/mode/1up",
+    "source_type": "BHL",
+    "topics": [
+      {
+        "id": "taxonomy",
+        "percent": 33.3
+      },
+      {
+        "id": "morphology",
+        "percent": 33.3
+      },
+      {
+        "id": "distribution",
+        "percent": 33.3
+      }
+    ],
+    "species": [
+      "Melissodes bimaculatus",
+      "Melissodes druriellus"
+    ],
+    "taxon_ids": [
+      "melissodes-bimaculatus",
+      "melissodes-druriellus"
+    ],
+    "associated_organisms": [],
+    "overview": "In the Melissodes portion of this publication, Say describes Melissodes bimaculatus bimaculatus (referred to as Macrocera binotata) from Indiana: the female is black with short thoracic hair, blackish violaceous wings, a white spot of prostrate hair on each side of the fourth tergal segment and whitish long hairs on the posterior tibiae and tarsi, while the slightly smaller male has a pale yellow nasus and labrum, paler wings and an immaculate tergum. Say notes some specific similarity to the preceding Macrocera species but, with much hesitation, gives it a distinct place. Say also describes Melissodes druriellus (referred to as Macrocera rustica) from Indiana, with white tergal bands (double on the second segment), whitish thoracic hair, a white male nasus and longer male antennae, and compares it with Peponapis pruinosa (referred to as Macrocera pruinosa).",
+    "author_keywords": [],
+    "added_date": ""
+  },
+  {
+    "id": "latreille-et-al-1825",
+    "record_type": "encyclopedia",
+    "title": "Encyclop\u00e9die m\u00e9thodique. Histoire naturelle. Entomologie, ou histoire naturelle des crustac\u00e9s, des arachnides et des insectes",
+    "entry_title": "",
+    "authors": [
+      "Latreille, P. A.",
+      "Le Peletier de Saint-Fargeau, A. L. M.",
+      "Serville, J. G. A.",
+      "Gu\u00e9rin, F. E."
+    ],
+    "editors": [],
+    "year": 1825,
+    "journal": "",
+    "publisher": "Mme veuve Agasse, Paris",
+    "volume": "10",
+    "pages": "",
+    "doi": "",
+    "citation": "Latreille, P. A., Le Peletier de Saint-Fargeau, A. L. M., Serville, J. G. A., & Gu\u00e9rin, F. E. (1825). Encyclop\u00e9die m\u00e9thodique. Histoire naturelle. Entomologie, ou histoire naturelle des crustac\u00e9s, des arachnides et des insectes (Vol. 10). Mme veuve Agasse. https://www.biodiversitylibrary.org/item/155986#page/9/mode/1up",
+    "legal_url": "https://www.biodiversitylibrary.org/item/155986#page/9/mode/1up",
+    "source_type": "BHL",
+    "topics": [
+      {
+        "id": "taxonomy",
+        "percent": 33.3
+      },
+      {
+        "id": "morphology",
+        "percent": 33.3
+      },
+      {
+        "id": "distribution",
+        "percent": 33.3
+      }
+    ],
+    "species": [
+      "Melissodes bimaculatus"
+    ],
+    "taxon_ids": [
+      "melissodes-bimaculatus"
+    ],
+    "associated_organisms": [],
+    "overview": "Volume 10 of the Encyclop\u00e9die m\u00e9thodique entomology series. It includes the French-language genus account of Macrocera, with a Latin diagnosis and French description of the female of Melissodes bimaculatus (referred to as Macrocera bimaculata), covering its black pubescence, the interrupted white hair band on abdominal segment 4, reddish hairs on the hind tibiae and tarsi, and brownish, slightly violet wings. The specimen is recorded as sent from Philadelphia to the Cabinet du Roi by M. Lesueur.",
     "author_keywords": [],
     "added_date": ""
   }
