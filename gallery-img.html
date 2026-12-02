@@ -307,7 +307,56 @@ footer {
       font-size: 0.85rem;
       color: #555;
     }
-  </style>
+  
+/* ---- Close X for the image pop-up: bold white X in the dark area, top right.
+   Short AND narrow screens (under 980px tall, under 650px wide): inside the pop-up, top left, dark gray. ---- */
+.overlay-content .close-btn,
+.overlay-content .close-btn:hover,
+.overlay-content .close-btn:focus,
+.overlay-content .close-btn:focus-visible,
+.overlay-content .close-btn:active {
+  outline: none;
+  box-shadow: none;
+}
+.overlay-content .close-btn {
+  position: fixed;
+  top: 12px;
+  right: 16px;
+  z-index: 1002;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  margin: 0;
+  font-size: 0;
+  line-height: 0;
+  color: transparent;
+  background: none;
+  border: none;
+  border-radius: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.overlay-content .close-btn:hover { opacity: 0.8; }
+.overlay-content .close-btn::before,
+.overlay-content .close-btn::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 22px;
+  height: 3px;
+  margin: -1.5px 0 0 -11px;
+  background: #fff;
+}
+.overlay-content .close-btn::before { transform: rotate(45deg); }
+.overlay-content .close-btn::after { transform: rotate(-45deg); }
+@media (max-height: 979px) and (max-width: 649px) {
+  .overlay-content { position: relative; padding-top: 2.6rem !important; }
+  .overlay-content .close-btn { position: absolute; top: 8px; left: 8px; right: auto; }
+  .overlay-content .close-btn::before,
+  .overlay-content .close-btn::after { background: #333; }
+}
+</style>
 </head>
 <body>
   <div class="container">
@@ -1266,11 +1315,15 @@ footer {
     overlayImg.src = card.querySelector('img').src;
     overlayCaption.innerHTML = card.dataset.overlay; // ← allows HTML tags
     overlay.style.display = 'flex';
+    document.documentElement.style.overflow = 'hidden';
+    document.body.style.overflow = 'hidden';
   });
 });
 
     function closeOverlay() {
       overlay.style.display = 'none';
+      document.documentElement.style.overflow = '';
+      document.body.style.overflow = '';
     }
 
     overlay.addEventListener('click', e => {

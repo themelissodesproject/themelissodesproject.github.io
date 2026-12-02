@@ -130,7 +130,7 @@
                           style="cursor:pointer"
                         onclick="openOverlay(
                        'img/melissodes-clarkiae-f-lateral.webp', 
-                         '<div>Photo credit: Christopher Wilson (All Rights Reserved)</div><br>Melissodes clarkiae <br><a href=\'gallery-img.html#clarkiae\'>Gallery ➜</a>'
+                         '<div>Photo credit: Christopher Wilson (All Rights Reserved)</div><br>Melissodes clarkiae <br><a href=\'gallery-img.html#clarkiae\'>Gallery<svg class=\'sf-ext\' viewBox=\'0 0 24 24\' width=\'13\' height=\'13\' aria-hidden=\'true\' focusable=\'false\' fill=\'none\' stroke=\'currentColor\' stroke-width=\'2\' stroke-linecap=\'round\' stroke-linejoin=\'round\' style=\'margin-left:3px;vertical-align:-1px\'><path d=\'M15 3h6v6\'/><path d=\'M10 14 21 3\'/><path d=\'M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\'/></svg></a>'
                          )"></div>
                          <div class="photo-credit" style="text-align: center;">Photo credit:  Christopher Wilson (All Rights Reserved)</div>
                     <div class="scientific-classification">
@@ -250,13 +250,13 @@
                     </p>
 
 
-                    <img class="figure-1" src="img/clarkiae-trinodis-pygidial-plate-f.webp" alt="Melissodes clarkiae"style="cursor:pointer"onclick="openOverlay(
-                    'img/clarkiae-trinodis-pygidial-plate-f.webp','<div>Photo credit: Photo credits: Christopher Wilson (All Rights Reserved).</div><br><a href=\'gallery-figure.html#clarkiae-pygidial-plate\'>Figure Gallery ➜</a>')">
+                    <img class="figure-1" src="img/clarkiae-trinodis-pygidial-plate-f.webp" alt="Melissodes clarkiae" style="cursor:pointer" onclick="openOverlay(
+                    'img/clarkiae-trinodis-pygidial-plate-f.webp','<div>Photo credit: Photo credits: Christopher Wilson (All Rights Reserved).</div><br><a href=\'gallery-figure.html#clarkiae-pygidial-plate\'>Figure Gallery<svg class=\'sf-ext\' viewBox=\'0 0 24 24\' width=\'13\' height=\'13\' aria-hidden=\'true\' focusable=\'false\' fill=\'none\' stroke=\'currentColor\' stroke-width=\'2\' stroke-linecap=\'round\' stroke-linejoin=\'round\' style=\'margin-left:3px;vertical-align:-1px\'><path d=\'M15 3h6v6\'/><path d=\'M10 14 21 3\'/><path d=\'M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\'/></svg></a>')">
                     <p class="figure-caption">Fig. 1. A comparison of the pygidial plate structure of a M. clarkiae (left), and a female M. trindois (right), illustrating the narrow U structure of the pygidial plate of the female M. clarkiae. Photo credit: Christopher Wilson (All Rights Reserved).
                     </p>
 
-                    <img class="figure-1" src="img/clarkiae-vernoniae-scopae.webp" alt="Melissodes clarkiae"style="cursor:pointer"onclick="openOverlay(
-                    'img/clarkiae-vernoniae-scopae.webp','<div>Photo credit: Photo credits: Christopher Wilson (All Rights Reserved).</div><br><a href=\'gallery-figure.html#clarkiae-scopae-f\'>Figure Gallery ➜</a>')">
+                    <img class="figure-1" src="img/clarkiae-vernoniae-scopae.webp" alt="Melissodes clarkiae" style="cursor:pointer" onclick="openOverlay(
+                    'img/clarkiae-vernoniae-scopae.webp','<div>Photo credit: Photo credits: Christopher Wilson (All Rights Reserved).</div><br><a href=\'gallery-figure.html#clarkiae-scopae-f\'>Figure Gallery<svg class=\'sf-ext\' viewBox=\'0 0 24 24\' width=\'13\' height=\'13\' aria-hidden=\'true\' focusable=\'false\' fill=\'none\' stroke=\'currentColor\' stroke-width=\'2\' stroke-linecap=\'round\' stroke-linejoin=\'round\' style=\'margin-left:3px;vertical-align:-1px\'><path d=\'M15 3h6v6\'/><path d=\'M10 14 21 3\'/><path d=\'M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\'/></svg></a>')">
                     <p class="figure-caption">Fig. 2. A comparison of the scopal hairs of a M. clarkiae (left), and a female M. vernoniae (right), illustrating the simple nature of the scopae of the female M. clarkiae. Photo credits: Christopher Wilson (All Rights Reserved).
                     </p>
 
@@ -695,10 +695,14 @@ document.addEventListener("DOMContentLoaded", function () {
     document.getElementById("overlayImg").src = imgSrc;
     document.getElementById("overlayCaption").innerHTML = captionHTML;
     document.getElementById("imgOverlay").style.display = "flex";
+    document.documentElement.style.overflow = "hidden";
+    document.body.style.overflow = "hidden";
   }
 
   function closeOverlay() {
     document.getElementById("imgOverlay").style.display = "none";
+    document.documentElement.style.overflow = "";
+    document.body.style.overflow = "";
   }
 
   document.getElementById("imgOverlay").addEventListener("click", function() {
@@ -810,4 +814,3 @@ document.addEventListener("DOMContentLoaded", function () {
 </body>
 
 </html>
-

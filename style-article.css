@@ -154,10 +154,6 @@
   }
 
 
- .page .page-text .page-content{
-    display: grid!important;
-    gap: 0px!important;
-  }
 
  .page .page-text .body-text h1{
     font-style: normal!important;
@@ -462,7 +458,6 @@
 }
 
 .page .page-text .page-content {
-  display: grid !important;
   justify-content: center !important;
   align-items: start !important;
   gap: 0 !important;
@@ -525,6 +520,8 @@
     display: block;
 }
 }
+
+
 
 
 body {
@@ -1188,7 +1185,7 @@ footer {
   }
 
   /* --- Long bar (aligned left with text column) --- */
-  hr, .long-bar {
+hr, .long-bar, .long-bar2{
     display: block !important;
     border: 0 !important;
     border-top: 1.5px solid #000 !important;
@@ -1196,9 +1193,12 @@ footer {
     background: none !important;
     margin-top: 0.75em !important;
     margin-bottom: 0.75em !important;
-    margin-left: 1.3em !important;     /* align with text start */
-    width: 95% !important;             /* runs nearly across the text area */
+    margin-left: 1.3em !important;
+    width: 95% !important;
+    page-break-before: avoid !important;  /* ← ADD THIS */
     page-break-after: avoid !important;
+    break-before: avoid !important;       /* ← ADD THIS */
+    break-after: avoid !important;
   }
 
   /* --- Small bar (shorter, aligned with text column) --- */
@@ -1268,4 +1268,66 @@ border: 0px solid #F3F4F5 !important;
     display: none
   }
 
+table {
+  page-break-after: always !important;
+  break-after: always !important;
+  font-size: 9pt !important;
+}
+
+table th, table td {
+  padding: 3px 6px !important;
+  font-size: 9pt !important;
+}
+
+
+}
+
+
+/* ---- Close X for the image pop-up: bold white X in the dark area, top right.
+   Short AND narrow screens (under 980px tall, under 650px wide): inside the pop-up, top left, dark gray. ---- */
+.overlay-content .close-btn,
+.overlay-content .close-btn:hover,
+.overlay-content .close-btn:focus,
+.overlay-content .close-btn:focus-visible,
+.overlay-content .close-btn:active {
+  outline: none;
+  box-shadow: none;
+}
+.overlay-content .close-btn {
+  position: fixed;
+  top: 12px;
+  right: 16px;
+  z-index: 1002;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  margin: 0;
+  font-size: 0;
+  line-height: 0;
+  color: transparent;
+  background: none;
+  border: none;
+  border-radius: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.overlay-content .close-btn:hover { opacity: 0.8; }
+.overlay-content .close-btn::before,
+.overlay-content .close-btn::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 22px;
+  height: 3px;
+  margin: -1.5px 0 0 -11px;
+  background: #fff;
+}
+.overlay-content .close-btn::before { transform: rotate(45deg); }
+.overlay-content .close-btn::after { transform: rotate(-45deg); }
+@media (max-height: 979px) and (max-width: 649px) {
+  .overlay-content { position: relative; padding-top: 2.6rem !important; }
+  .overlay-content .close-btn { position: absolute; top: 8px; left: 8px; right: auto; }
+  .overlay-content .close-btn::before,
+  .overlay-content .close-btn::after { background: #333; }
 }

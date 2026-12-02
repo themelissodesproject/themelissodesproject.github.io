@@ -104,7 +104,7 @@
                           style="cursor:pointer"
                         onclick="openOverlay(
                        'img/Melissodes-agilis-f-lateral.webp', 
-                         'Melissodes agilis <br><a href=\'gallery-img.html#agilis\'>Gallery ➜</a>'
+                         'Melissodes agilis <br><a href=\'gallery-img.html#agilis\'>Gallery<svg class=\'sf-ext\' viewBox=\'0 0 24 24\' width=\'13\' height=\'13\' aria-hidden=\'true\' focusable=\'false\' fill=\'none\' stroke=\'currentColor\' stroke-width=\'2\' stroke-linecap=\'round\' stroke-linejoin=\'round\' style=\'margin-left:3px;vertical-align:-1px\'><path d=\'M15 3h6v6\'/><path d=\'M10 14 21 3\'/><path d=\'M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\'/></svg></a>'
                          )"></div>
                          <div class="photo-credit" style="text-align: center;">Photo credit: Jane Abel</div>
                     <div class="scientific-classification">
@@ -983,10 +983,14 @@ document.addEventListener("DOMContentLoaded", function () {
     document.getElementById("overlayImg").src = imgSrc;
     document.getElementById("overlayCaption").innerHTML = captionHTML;
     document.getElementById("imgOverlay").style.display = "flex";
+    document.documentElement.style.overflow = "hidden";
+    document.body.style.overflow = "hidden";
   }
 
   function closeOverlay() {
     document.getElementById("imgOverlay").style.display = "none";
+    document.documentElement.style.overflow = "";
+    document.body.style.overflow = "";
   }
 
   document.getElementById("imgOverlay").addEventListener("click", function() {
@@ -1097,4 +1101,3 @@ document.addEventListener("DOMContentLoaded", function () {
 </body>
 
 </html>
-
