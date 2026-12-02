@@ -550,7 +550,7 @@
     if (!id || !c.url) return esc(text);
     return '<a class="sf-cite" href="' + esc(c.url.replace('{id}', encodeURIComponent(id))) + '" target="_blank" rel="noopener" title="' + esc(c.link_title || 'View this paper in the paper database') + '">' + esc(text) + ICON_EXT + '</a>';
   };
-    // Inline text markup shared by Notes and by history text (the Subspecies names row and the History row):
+    // Inline text markup shared by Notes (also used in the Previous subspecies section):
     //   **bold**, *italic*, [text](name:record-id) -> that name's pop-up, [text](paper:paper-id) -> that paper's entry in the paper database
     //   (same link and box-and-arrow icon as the Authority row, display.citations.url; no id or no url = plain text), [text](https://...) -> external link (same no-underline, underline-on-hover style and box-and-arrow icon as paper links).
     const mdInline = raw => esc(raw)
@@ -1699,19 +1699,20 @@
     else if (t.status !== 'synonym' && t.status !== 'variant_spelling' && t.status !== 'misspelling') rows += mRow(CARD('published_subgenus', 'Assigned subgenus'), t.subgenus ? esc(pubSub) : '<span class="sf-none">None</span>');   // not shown for synonyms and variant spellings
     if (parentTxt) rows += mRow(isValid ? CARD('subspecies_of', 'Subspecies of') : (t.status === 'new_rank' ? CARD('treated_subspecies_of', 'Treated as a subspecies of') : CARD('historical_subspecies_of', 'Originally described as a subspecies of')), '<i>' + (t._parent ? nameLink((isValid && t._parent.status === 'variant_spelling' && t._parent.valid_id && byId.get(t._parent.valid_id)) || t._parent) : esc(parentTxt)) + '</i>');   // a valid subspecies shows its parent as the accepted name; a historical one shows the spelling it was described under (Melissodes menuacha)
     const long = [];   // long-content rows: wrap under the photo when the pop-up would scroll
-    const vk = subs.filter(x => x.status === 'valid'), ik = subs.filter(x => x.status !== 'valid');
+    const vk = subs.filter(x => x.status === 'valid'), pk = subs.filter(x => x.status !== 'valid' && x.previous_subspecies === true && x.notes), ik = subs.filter(x => x.status !== 'valid' && !pk.includes(x));
     // how a former subspecies name was treated, e.g. "Erroneously described as a subspecies of ...; raised to species rank by ... Now a synonym of ..."
     const histOf = k => {
       const a = k.valid_id ? byId.get(k.valid_id) : null;
       // default wording names the species it was described under (k._parent, e.g. Melissodes lupina Lepeletier, 1825) with its authority, as a link to that taxon,
-      // even when that is the pop-up already open; a custom history text in species.js is shown as written
+      // even when that is the pop-up already open; names flagged previous_subspecies: true in species.js get their own Previous subspecies row instead
       const par = k._parent;
       const parHtml = par ? '<i>' + nameLink(par) + '</i>' : esc(k.genus + ' ' + k.epithet);
-      const h = k.history ? mdInline(cap(k.history).replace(/\.$/, '')) : 'Described as a subspecies of ' + parHtml;
+      const h = 'Described as a subspecies of ' + parHtml;
       if (partOf(k).length) return h + '. Now a synonym in part of ' + partOf(k).map(i => '<i>' + nameLink(byId.get(i)) + '</i>').join(' and ') + '.';   // a mixed series: in part each of those species
-      return h + '.' + (a && !isRankVar(k) ? ' Now a ' + esc(statusName(k.status)) + ' of <i>' + nameLink(a) + '</i>.' : '');   // a previous rank is already described by the history text itself
+      return h + '.' + (a && !isRankVar(k) ? ' Now a ' + esc(statusName(k.status)) + ' of <i>' + nameLink(a) + '</i>.' : '');   // a previous rank is already described by the line above
     };
     if (vk.length) long.push([CARD('subspecies', 'Subspecies'), vk.map(x => '<i>' + nameLink(x) + '</i>').join('; ')]);
+    if (pk.length) long.push([CARD('previous_subspecies', 'Previous subspecies'), pk.map((x, i) => '<span class="sf-hist' + (pk.length > 1 ? ' sf-hist-n' : '') + '">' + (pk.length > 1 ? '<span class="sf-hist-no">' + (i + 1) + '.</span> ' : '') + '<i>' + nameLink(x) + '</i> — ' + mdInline(x.notes || '') + '</span>').join('')]);   // each such subspecies' notes, flagged with previous_subspecies: true in species.js
     if (ik.length) long.push([CARD('historical_subspecies', 'Subspecies names (not currently recognised)'), ik.map((x, i) => '<span class="sf-hist' + (ik.length > 1 ? ' sf-hist-n' : '') + '">' + (ik.length > 1 ? '<span class="sf-hist-no">' + (i + 1) + '.</span> ' : '') + '<i>' + nameLink(x) + '</i> — ' + histOf(x) + '</span>').join('')]);
     // Each name carries the same badges as in the synonymy tree (S senior synonym, J junior synonym, PC previous combination, NC new combination,
     // VS variant spelling ...), so a name is described by its own relations: Macrocera philadelphica is a junior synonym of Melissodes pensylvanica,
@@ -1723,7 +1724,6 @@
       return '<i>' + nameLink(n) + '</i>' + esc(ip(n)) + ' <span class="sf-auth">(' + (othersMode === 'followers' ? esc(statusName(n.status)) : esc(statusName(n.status) + (n.valid_id !== othersBase ? ' of ' : '')) + (n.valid_id !== othersBase ? '<i>' + nameLink(byId.get(n.valid_id), shortAuth(byId.get(n.valid_id))) + '</i>' : '')) + ')</span>';
     }).join('; ')]);
     curTree = (root && taxonNames(root).length) ? { t: t, root: root, members: taxonNames(root) } : null;
-    if (t.history) long.push(['History', mdInline(cap(t.history).replace(/\.$/, '')) + '.']);
     // Type material: the statements are built from the holotype_* and paratypes_* fields in species.js
     // (sex, count, locality, state, date, collector, repository, link) and are shown in their own Type material row;
     // the Notes row is only the free-text notes. Notes may contain **bold** text, *italic* text, [link text](https://...) links, [link text](name:record-id) links to another name's pop-up and \n line breaks.
