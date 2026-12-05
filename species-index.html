@@ -55,7 +55,191 @@
 }
 </script>
 
-  <link rel="stylesheet" href="species-index.css">
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Roboto", sans-serif;
+}
+
+body {
+      font-family: Georgia, serif;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+      color: #222;
+      background-color: rgb(251, 251, 250);
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .heading {
+    margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 40px 0 10px;
+      flex-wrap: wrap;
+    }
+
+     .heading header{
+      padding: 20px;
+      background-color: white;
+      border-style: solid;
+      border-color: #F3F4F5;
+      border-width: 1.5px;
+    }
+
+    header .banner {
+      font-size: 1.63rem;
+      margin: 0;
+      flex: 1 1 auto;
+      font-weight: bold;
+    }
+
+    nav {
+      flex: 0 0 auto;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap; /* allows wrapping on small screens */
+      gap: 16px;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #000;
+      font-size: 0.95rem;
+    }
+
+    .search-bar input {
+    width: 100%;
+    padding: 12px 16px;
+    font-size: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    box-sizing: border-box; /* ✅ prevents overflow */
+    }
+
+    /* ===== FILTERS ===== */
+    .filter-content{
+        background-color:white;
+        border-style: solid;
+         border-color: #F3F4F5;
+         border-width: 1.5px;
+         padding: 20px;
+    }
+    
+    .filters {
+      margin: 10px auto;
+      padding: 12px 16px;
+      background: rgb(251, 251, 250);
+      border-style: solid;
+      border-color: #F3F4F5;
+      border-width: 1.5px;
+      font-size: 0.95rem;
+    }
+
+    .filters label {
+    gap: 6px; 
+    cursor: pointer;
+    padding-left: 6px;
+}
+
+@media (max-width: 600px) {
+  .filters {
+    display: grid;                 /* switch to grid layout */
+    grid-template-columns: repeat(2, 1fr); /* 2 items per row */
+    gap: 6px 15px;                /* vertical 10px, horizontal 15px */
+  }
+
+    .filters label {
+    gap: 6px; 
+    cursor: pointer;
+    margin-left: -10px;
+    font-size: 13px;
+}
+}
+
+    /* ===== SPECIES GRID ===== */
+    .species-grid {
+      max-width: 850px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .species-card {
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 14px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+      transition: transform 0.2s ease;
+    }
+
+    .species-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .species-card h3 {
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    a,
+    a:visited,
+    a:hover,
+    a:active {
+    text-decoration: none;
+    color: inherit;
+    font-style: normal;
+}
+
+    .species-card p {
+      font-size: 0.85rem;
+      color: #555;
+    }
+@media only screen and (max-width: 1000px ){
+    header {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  header .banner {
+    text-align: center;
+    width: 100%;             /* prevent floating in the middle */
+  }
+
+  nav ul {
+    flex-wrap: wrap;
+    justify-content: center
+  }
+
+}
+
+footer {
+      margin: 40px 0;
+      font-size: 0.85rem;
+      color: #555;
+    }
+</style>
   <style>
     /* Filter dropdowns for the species index. Builds on species-index.css (same palette, borders and radii). */
     .sf-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; grid-column: 1 / -1; }
@@ -80,6 +264,18 @@
     .sf-reset { margin-left: 4px; }
     .sf-trash { display: inline-flex; align-items: center; justify-content: center; margin-left: 4px; padding: 6px 8px; color: #555; background: #fff; border: 1px solid #ccc; border-radius: 6px; cursor: pointer; }
     .sf-trash:hover { color: #000; background: #F3F4F5; }
+    /* phones: the filter buttons sit in an even two-column grid (equal widths, label left, count / caret right) instead of ragged wrapped pills; the reset button spans the last row */
+    @media (max-width: 600px) {
+      .sf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      .sf-row .sf-dd { min-width: 0; }
+      .sf-row .sf-dd-btn { width: 100%; justify-content: flex-start; padding: 9px 12px; }
+      .sf-row .sf-dd-btn .sf-sel { margin-left: auto; }
+      .sf-row .sf-dd-btn .sf-caret { margin-left: auto; }
+      .sf-row .sf-dd-btn { white-space: nowrap; gap: 6px; }
+      .sf-row .sf-dd-btn .sf-sel:not([hidden]) + .sf-caret { display: none; }   /* the count badge takes the caret's place so a label never wraps */
+      .sf-row .sf-trash { grid-column: 1 / -1; width: 100%; margin-left: 0; padding: 8px; }
+      .sf-menu { min-width: 0; width: max-content; max-width: calc(100vw - 80px); }   /* never wider than fits when it opens leftwards from the right-hand column */
+    }
     .sf-preset { display: block; width: 100%; padding: 7px 14px; font-size: 0.9rem; text-align: left; color: #222; background: none; border: none; cursor: pointer; }
     .sf-preset:hover { background: #F3F4F5; }
     .sf-preset small { display: block; font-size: 0.75rem; color: #777; }
@@ -151,6 +347,31 @@
     .species-grid > a { display: flex; }
     .species-grid > a > .species-card { flex: 1 1 auto; box-sizing: border-box; }
 
+
+    /* "Search by" dropdown + multi-field search bar */
+    .sf-searchrow { display: flex; align-items: stretch; gap: 8px; }
+    .sf-searchrow .search-bar { flex: 1 1 auto; min-width: 0; width: auto; }
+    #modeDd { position: relative; flex: 0 0 auto; }
+    #modeDd .dropdown-toggle { height: 100%; min-width: 11.5rem; font-size: 0.85rem; padding: 0.5rem 0.7rem; border: 1px solid #ccc; border-radius: 6px; background: #fff; color: #222; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; text-align: left; }
+    #modeDd .dropdown-toggle:hover { border-color: #aaa; }
+    #modeDd .dropdown-toggle .chevron { width: 0.85rem; height: 0.85rem; flex-shrink: 0; fill: none; stroke: #555; stroke-width: 2; transition: transform 0.15s ease; }
+    #modeDd .dropdown-toggle[aria-expanded="true"] .chevron { transform: rotate(180deg); }
+    #modeDd .dropdown-panel { position: absolute; top: calc(100% + 0.3rem); left: 0; min-width: 100%; z-index: 40; background: #fff; border: 1px solid #ccc; border-radius: 6px; box-shadow: 0 6px 16px rgba(0,0,0,0.14); max-height: 15rem; overflow-y: auto; padding: 0.4rem; white-space: nowrap; }
+    #modeDd .dropdown-panel[hidden] { display: none; }
+    #modeDd .dropdown-option { display: flex; align-items: center; gap: 0.5rem; margin: 0; font-size: 0.85rem; padding: 0.35rem 0.4rem; border-radius: 4px; cursor: pointer; }
+    #modeDd .dropdown-option:hover { background: #F3F4F5; }
+    #modeDd .dropdown-option:has(input:checked) { background: #F3F4F5; font-weight: 600; }
+    #modeDd .dropdown-option input { margin: 0; }
+    .search-bar input[hidden], .search-bar .sf-sep[hidden] { display: none !important; }
+    .search-bar.sf-multi { display: flex; gap: 8px; }
+    .search-bar.sf-multi input { flex: 1 1 0; width: auto; min-width: 0; }
+    .search-bar.sf-multi.sf-auth-mode #searchInput { flex: 1 1 0; }
+    .search-bar.sf-multi.sf-auth-mode #searchInput2 { flex: 1.7 1 0; }
+    .search-bar .sf-sep { display: none !important; }
+    .search-bar input[type=number] { -moz-appearance: textfield; }
+    .search-bar input[type=number]::-webkit-outer-spin-button, .search-bar input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+    @media (max-width: 600px) { .sf-searchrow { flex-direction: column; } #modeDd .dropdown-toggle { width: 100%; padding: 0.6rem 0.7rem; } }
+
     /* Clear (x) button inside the search bar */
     .search-bar { position: relative; }
     .sf-search-clear { position: absolute; width: 24px; height: 24px; margin: 0; padding: 0; font-size: 0.95rem; line-height: 24px; text-align: center; color: #777; background: none; border: none; border-radius: 50%; cursor: pointer; }
@@ -169,7 +390,7 @@
 
     /* with a photo the pop-up goes wide: photo on the left, details on the right, so it rarely needs scrolling */
     .sf-modal.sf-has-img { max-width: 800px; display: grid; grid-template-columns: minmax(240px, 340px) 1fr; grid-template-rows: auto auto; grid-template-areas: "img main" "actions actions"; column-gap: 1.5rem; align-items: start; text-align: left; }
-    .sf-modal.sf-has-img .sf-modal-img { grid-area: img; position: sticky; top: 0; margin-bottom: 0; }
+    .sf-modal.sf-has-img .sf-modal-img { grid-area: img; margin-bottom: 0; }   /* (not sticky: a pinned photo slid over the synonymy tree toggle when the pop-up scrolled) */
     .sf-modal.sf-has-img .sf-modal-main { grid-area: main; }
     .sf-modal.sf-has-img .sf-m-actions { grid-area: actions; margin-top: 0.9rem; }
     /* Flow state (set by fitModal() only when the details are taller than the photo):
@@ -195,6 +416,7 @@
     .sf-modal.sf-has-img .sf-modal-credit { text-align: left; }
     .sf-modal-main { min-width: 0; }
     .sf-modal-img { margin-bottom: 0.75rem; }
+    .sf-modal-imglink { display: block; cursor: pointer; }
     .sf-modal-img img { display: block; margin: 0 auto; max-width: 100%; max-height: 240px; object-fit: contain; border-radius: 5px; }
     .sf-modal-credit { margin-top: 0.35rem; font-size: 0.78rem; line-height: 1.3; color: #777; text-align: center; }
     .sf-modal-title { margin: 0 0 0.7rem; font-size: 1.15rem; font-weight: 700; line-height: 1.3; }
@@ -348,9 +570,21 @@
 
 <div class="filter-content">
   <!-- Search bar -->
-  <div class="search-bar">
-    <input type="text" id="searchInput" placeholder="Search species...">
-    <button type="button" id="searchClear" class="sf-search-clear" aria-label="Clear search" title="Clear search" hidden>✕</button>
+  <div class="sf-searchrow">
+    <div class="dropdown" id="modeDd">
+      <button type="button" id="modeToggle" class="dropdown-toggle" aria-haspopup="listbox" aria-expanded="false" aria-label="Search by">
+        <span id="modeLabel">Binomen</span>
+        <svg class="chevron" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div id="modePanel" class="dropdown-panel" role="listbox" hidden></div>
+    </div>
+    <div class="search-bar" id="searchBar">
+      <input type="text" id="searchInput" placeholder="Search species..." autocomplete="off">
+      <span class="sf-sep" id="searchSep" aria-hidden="true" hidden></span>
+      <input type="text" id="searchInput2" autocomplete="off" hidden>
+      <button type="button" id="searchClear" class="sf-search-clear" aria-label="Clear search" title="Clear search" hidden>✕</button>
+      <button type="button" id="searchClear2" class="sf-search-clear" aria-label="Clear second field" title="Clear this field" hidden>✕</button>
+    </div>
   </div>
 
   <div class="filters" id="filters"></div>
@@ -371,13 +605,66 @@
   const filters = document.getElementById('filters');
   const toolbar = document.getElementById('toolbar');
   const searchInput = document.getElementById('searchInput');
+  const searchInput2 = document.getElementById('searchInput2');
+  const searchBar = document.getElementById('searchBar');
+  const searchSep = document.getElementById('searchSep');
   const clearBtn = document.getElementById('searchClear');
-  searchInput.style.paddingRight = '36px';             // keep typed text clear of the x
-  // sit the x inside the right-hand end of the input, wherever the stylesheet puts the input
-  const placeClear = () => {
-    clearBtn.style.top = (searchInput.offsetTop + (searchInput.offsetHeight - 24) / 2) + 'px';
-    clearBtn.style.left = (searchInput.offsetLeft + searchInput.offsetWidth - 24 - 8) + 'px';
+  const clearBtn2 = document.getElementById('searchClear2');
+  // sit the x inside the right-hand end of the last visible input, wherever the stylesheet puts it
+  // each box has its own x that clears only that box
+  const placeClear = () => [[searchInput, clearBtn], [searchInput2, clearBtn2]].forEach(([el, b]) => {
+    b.style.top = (el.offsetTop + (el.offsetHeight - 24) / 2) + 'px';
+    b.style.left = (el.offsetLeft + el.offsetWidth - 24 - 8) + 'px';
+  });
+
+  // ---------- search modes (what the search bar searches by) ----------
+  // binomen: name search (default). authority: author box + year / year range box. year: described-in range. synonyms: count range. common: common name.
+  const MODES = [
+    { v: 'binomen',   label: 'Binomen',           ph: ['Search species...'] },
+    { v: 'authority', label: 'Authority',         ph: ['Author (e.g. Cockerell)', 'Year or range (1904, 1900-1920)'] },
+    { v: 'year',      label: 'Year described',    ph: ['From year', 'To year'], num: true },
+    { v: 'synonyms',  label: 'Number of synonyms', ph: ['Min synonyms', 'Max synonyms'], num: true },
+    { v: 'common',    label: 'Common name',       ph: ['Search common name...'] }
+  ];
+  let mode = 'binomen';
+  let crit = {};   // parsed contents of the search boxes for the current mode (set at the start of render)
+  const numOf = v => { v = String(v || '').trim(); if (v === '') return null; const x = Number(v); return isNaN(x) ? null : x; };
+  // "1904" -> exactly 1904; "1900-1920" -> range; "1900-" / "1900+" -> from; "-1920" -> up to
+  function parseYears(s) {
+    s = String(s || '').trim();
+    const ys = (s.match(/\d{4}/g) || []).map(Number);
+    if (!ys.length) return [null, null];
+    if (ys.length >= 2) return [Math.min(ys[0], ys[1]), Math.max(ys[0], ys[1])];
+    if (/[-–—+]\s*$/.test(s)) return [ys[0], null];
+    if (/^\s*[-–—]/.test(s)) return [null, ys[0]];
+    return [ys[0], ys[0]];
+  }
+  const yearIn = (y, a, b) => (a == null && b == null) || (!!Number(y) && (a == null || Number(y) >= a) && (b == null || Number(y) <= b));
+  const synCache = new Map();
+  // number of other names (synonyms, combinations, variant spellings ...) listed under an accepted name: the "Synonyms & other names" row of its pop-up
+  const synCount = n => { if (!synCache.has(n.id)) synCache.set(n.id, taxonNames(n).length); return synCache.get(n.id); };
+  function readCrit() {
+    const a = searchInput.value, b = searchInput2.value;
+    if (mode === 'authority') { const y = parseYears(b); crit = { au: norm(a), y0: y[0], y1: y[1] }; }
+    else if (mode === 'year') crit = { y0: numOf(a), y1: numOf(b) };
+    else if (mode === 'synonyms') crit = { s0: numOf(a), s1: numOf(b) };
+    else if (mode === 'common') crit = { cn: norm(a) };
+    else crit = {};
+  }
+  const modeOk = n => {
+    if (mode === 'binomen') return true;
+    if (mode === 'authority') return (!crit.au || (n._au || '').includes(crit.au)) && yearIn(n.year, crit.y0, crit.y1);
+    if (mode === 'year') return yearIn(n.year, crit.y0, crit.y1);
+    if (mode === 'common') return !crit.cn || (n._cn || '').includes(crit.cn);
+    if (mode === 'synonyms') {
+      if (crit.s0 == null && crit.s1 == null) return true;
+      if (n.status !== 'valid') return false;   // only accepted names have synonyms of their own
+      const c = synCount(n);
+      return (crit.s0 == null || c >= crit.s0) && (crit.s1 == null || c <= crit.s1);
+    }
+    return true;
   };
+  const searchQ = () => mode === 'binomen' ? norm(searchInput.value) : '';   // the name-scoring search only runs in binomen mode
 
   const FALLBACK_PAGE = 'Temp-page.html';   // used for species with no article or gallery page yet
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -671,7 +958,7 @@
     const vOf = n => (q && n.status === 'valid') ? 1 : 0;
     for (const n of data.names) {
       const [s, common] = scoreOf(n, q);
-      if (!s) continue;
+      if (!s || !modeOk(n)) continue;
       if (passes(n, skip)) add(n, s, null, false, true, q ? n._name : '', vOf(n));
       else if (q && nowElsewhere(n) && passesExcept(n, skip, ['status', 'category'])) add(n, s, null, false, true, n._name, 0);   // no accepted Melissodes name to show instead
       if (q) [n.valid_id && byId.get(n.valid_id), n.status === 'valid' ? n._parent : null].forEach((t, i) => {   // only a currently valid subspecies surfaces its species
@@ -729,7 +1016,7 @@
 
     filters.innerHTML = '<div class="sf-row">' + quick + groups +
       '<button type="button" class="sf-trash" data-preset="reset" aria-label="Reset all filters and clear the search" title="Reset all filters and clear the search">' +
-      '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg></button></div>';
+      '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button></div>';
     filters.querySelectorAll('.sf-opt').forEach(el => { optEls[el.dataset.opt] = el; });
 
     toolbar.innerHTML =
@@ -755,7 +1042,7 @@
     filters.querySelectorAll('.sf-dd-btn').forEach(b => b.setAttribute('aria-expanded', 'false'));
   }
   function toggleMenu(dd) {
-    closeSort();
+    closeSort(); closeMode();
     const menu = dd.querySelector('.sf-menu');
     const wasClosed = menu.hidden;
     closeMenus();
@@ -1070,6 +1357,7 @@
       if (inSet.has(r.id)) return r;
       const a = r.valid_id ? byId.get(r.valid_id) : r;
       if (hub && a && (a.id === root.id || (a._parent && a._parent.id === root.id))) return hub;
+      if (hub && a && root.rank === 'subspecies' && root.subspecies === root.epithet && root._parent && a.id === root._parent.id) return hub;   // the nominotypical subspecies' tree: a statement made about the species (Cresson, 1879: nigra with Melissodes bimaculata) points at its variant spelling
       if (a && !inSet.has(a.id) && a.rank === 'subspecies' && a.status === 'valid' && a._parent && a._parent.id === root.id && root.synonymized_as_species && inSet.has(root.id)) return root;   // a statement that points at the species' valid (nominotypical) subspecies is a statement about the species itself when the species record says so (synonymized_as_species: Melissodes thelypodii)
       return (a && inSet.has(a.id)) ? a : null;
     };
@@ -1092,7 +1380,7 @@
     // lateral_from_id: this name (even the accepted one) hangs sideways off that name, as lateral_side says, instead of heading the tree
     // (Melissodes tibialis, from Macrocera tibialis and Centris tibialis synonymized together, mirrors Eucera tibialis on the other side)
     all.forEach(n => { const l = n.lateral_from_id && byId.get(n.lateral_from_id); if (l && l !== n && inSet.has(l.id) && inSet.has(n.id)) addLat(n, l); });
-    all.forEach(n => { if (isComb(n)) { const a = anchorOf(n); if (a && inSet.has(a.id)) {
+    all.forEach(n => { if (isComb(n)) { const a = anchorOf(n); if (a && inSet.has(a.id) && a.lateral_from_id !== n.id) {   // (a name that hangs sideways off this one, Melissodes nigra off Macrocera nigra, is not its senior)
       // a combination that was built on the misspelling (Eucera festinata from Melissodes festinata) hangs off that misspelling instead
       const ms = all.find(m => m.status === 'misspelling' && m.spelling_of === a.id && m.epithet === n.epithet && m.epithet !== a.epithet) || a;
       if ((a.status !== 'previous_combination' || n.combination_from_id === a.id) && ms.genus !== n.genus && a.original_id !== n.id && a.combination_from_id !== n.id) addLat(n, ms);   // (a combination made from an earlier combination, Eucera leprieuri from Apis leprieuri, hangs sideways off that combination)
@@ -1194,10 +1482,10 @@
         if (a) h += BD('pc', 'PC', 'Previous combination of ' + nm(a));
       }
       const lc = (latKids.get(n.id) || []).filter(k => k.status === 'previous_combination');   // (a new name, Eucera oajacana, is a plain synonym and gets no PC badge on its base name)
-      if (lc.length && (dup || !(juniors.get(n.id) || []).length)) h += BD('pc', 'PC', 'Previous combination of ' + lc.map(nm).join('; '));
+      if (lc.length && (dup || !(juniors.get(n.id) || []).length) && !(isComb(n) && !latOf.has(n.id))) h += BD('pc', 'PC', 'Previous combination of ' + lc.map(nm).join('; '));   // (a name that is itself a previous combination already carries a PC badge)
       if (n.status === 'valid') h += BD('v', '✔', 'Valid taxon');
       else if (OTHER[n.status]) {
-        const tg = (n.status === 'misspelling' && n.spelling_of && byId.get(n.spelling_of)) || (isRankVar(n) && n.rank_of && byId.get(n.rank_of)) || root;
+        const tg = (n.status === 'misspelling' && n.spelling_of && byId.get(n.spelling_of)) || (isRankVar(n) && n.rank_of && byId.get(n.rank_of)) || (n.rank === 'species' && root.rank === 'subspecies' && n.valid_id && byId.get(n.valid_id)) || root;
         h += BD(n.status === 'misspelling' ? 'ms' : 'o', OTHER[n.status][0], OTHER[n.status][1].replace(' of ', ip(n) + ' of ') + nm(tg));
       }
       return h;
@@ -1238,16 +1526,24 @@
       };
     }
 
+    // dot_text / dot_text_up (species.js): fixed hover wording, either a list of lines or { species: [...], subspecies: [...] } for the pop-up being opened
+    const dotOverride = (n, key) => { const v = n[key]; return v && (Array.isArray(v) ? v : (t.rank === 'subspecies' ? v.subspecies : v.species) || v['default']); };
+    const dotSpan = lines => { const tip = lines.join('\n'); return '<span class="sf-dot" tabindex="0" role="img" data-tip="' + esc(tip) + '" data-tip-html="' + esc(lines.map(esc).join('\n')) + '" aria-label="' + esc(lines.join('; ')) + '"></span>'; };
     // the dot at the top of every branch: who made the synonymization that joins this name to the one above it, and the paper-database entry when recorded
     const dot = (n, p, dup) => {
       if (dup || (isRankVar(n) && !(p && partOf(n).includes(p.id) && p.id !== n.rank_of)) || (n.status === 'variant_spelling' && (!p || p.id === root.id)) || (n.status === 'misspelling' && !swapOf.has(n.id)) || swapKid.has(n.id)) return '';   // same taxon as the name above: nothing was synonymized
       // each line is plain text plus, where a paper-database id is recorded, the author / year as a link (same arrow-box link as the Authority row)
       const lines = [], htmls = [];
       const add = (prefix, by, cite, suffix) => { lines.push(prefix + (by || '') + (suffix || '')); htmls.push(esc(prefix) + (by ? citeHTML(by, cite) : '') + esc(suffix || '')); };
-      if (side && n === root) add('Accepted spelling of ' + shortName(hub) + ' (a variant spelling, not a synonymization)');
+      // dot_text (species.js): fixed hover wording for a name, either a list of lines or { species: [...], subspecies: [...] } for the view being opened
+      const ov = dotOverride(n, 'dot_text');
+      if (ov && ov.length) ov.forEach(l => add(l));
+      else if (side && n === root) add('Accepted spelling of ' + shortName(hub) + ' (a variant spelling, not a synonymization)');
       else if (dup) add('Original description of ' + shortName(n));
       else {
-        const realOf = x => (x && x.status === 'misspelling' && x.spelling_of && byId.get(x.spelling_of)) || x;
+        const realOf0 = x => (x && x.status === 'misspelling' && x.spelling_of && byId.get(x.spelling_of)) || x;
+        // a species pop-up never names a subspecies: a statement that involves one (melanosoma with M. b. bimaculatus) names its species instead
+        const realOf = x => { const r = realOf0(x); return (r && r.rank === 'subspecies' && t.rank !== 'subspecies') ? (data.names.find(y => y.rank === 'species' && y.genus === r.genus && y.epithet === r.epithet && !y.subspecies) || r) : r; };
         const mine = [], seen = new Set();
         [n].concat(swapOf.has(n.id) ? [swapOf.get(n.id)] : [], all.filter(m => m.status === 'misspelling' && m.spelling_of === n.id)).forEach(x => (SYN.jun.get(x.id) || []).concat(SYN.sen.get(x.id) || []).forEach(st => { if (!seen.has(st)) { seen.add(st); mine.push({ st: st, x: x }); } }));
         let sts = mine.filter(m => { const o = resolve(synOther(m.st, m.x.id)); return o && p && o.id === p.id; });
@@ -1255,7 +1551,7 @@
         sts = (isComb(n) && latOf.has(n.id)) ? [] : sts.map(m => m.st);   // a nested combination (Eucera ambigua) gets one combined line below
         sts.forEach(st => {
           const a = byId.get(st.junior), b = byId.get(st.senior), by = who(st.author, st.year);   // the junior synonym is the one synonymized with the senior (e.g. M. agilis with M. pensylvanica)
-          const ra = realOf(a), rb = realOf(b), asMs = swapOf.has(n.id) ? n : (a !== ra ? a : null), alias = asMs ? ' (cited as ' + shortName(asMs) + ', a misspelling)' : '';
+          const ra = realOf(a), rb = realOf(b), asMs = swapOf.has(n.id) ? n : (a !== realOf0(a) ? a : null), alias = asMs ? ' (cited as ' + shortName(asMs) + ', a misspelling)' : '';
           if (by) add(shortName(ra) + ip(ra) + ' synonymized with ' + shortName(rb) + ip(rb) + ' by ', by, st.citation, alias);
           else add(shortName(ra) + ip(ra) + ' synonymized with ' + shortName(rb) + ip(rb) + alias + ' (source not yet entered)');
         });
@@ -1316,9 +1612,16 @@
     const tw = (txt, px, it, wt) => { mctx.font = (it ? 'italic ' : '') + (wt || 400) + ' ' + px + 'px ' + fam; return mctx.measureText(txt).width; };
     const GAPL = 14, RL = 7, RISE = 37, ROWX = 26, NM = 13, AU = 11.5, BDF = 10.5, BH = 15, GAP = 4, PX = 6, GX = 8, DR = 18, STEM = 8, LH = 38;
     const SVGNS = 'http://www.w3.org/2000/svg';
+    const BDORD = ['s', 'j', 'c', 'nc', 'pc', 'v', 'o', 'ms'];
+    const bdUnion = arr => { const seen = new Set(), out = []; arr.forEach(b => { const k = b.cls + '|' + b.txt + '|' + b.tip; if (!seen.has(k)) { seen.add(k); out.push(b); } }); return out.map((b, i) => ({ b: b, i: i })).sort((x, y) => BDORD.indexOf(x.b.cls) - BDORD.indexOf(y.b.cls) || x.i - y.i).map(x => x.b); };
     const prep = (n, o) => {
+      const n0 = n;   // the name as given, before a second leaf swaps a subspecies' variant spelling for the species-level record
+      // the leaf a previous combination hangs below is the name it was moved to when it was moved: Melissodes bimaculata (Cresson, 1879), not the subspecies M. b. bimaculata, which did not exist yet
+      if (o.dup && o.own && o.own.status === 'previous_combination' && n.subspecies && n.status === 'variant_spelling') { const sp = data.names.find(y => y.rank === 'species' && y.genus === n.genus && y.epithet === n.epithet && !y.subspecies); if (sp) n = sp; }
       const ks = o.dup ? (o.own ? [{ n: o.own }] : []) : (o.left ? [] : kidList(n));
-      sink = []; badges(n, o.dup); const bl = sink; sink = null;
+      // every copy of a name (its first leaf and its second leaf beside its previous combinations) carries the same badges: the union of what either copy would show on its own
+      const twice = o.dup || (!o.lat && !o.left && !o.low && kidList(n0).some(k => k.dup));
+      sink = []; badges(n0, false); if (twice) badges(n0, true); const bl = twice ? bdUnion(sink) : sink; sink = null;
       const here = !o.dup && n.id === t.id, au = authority(n) ? authority(n) + ip(n) : '';
       const nmTxt = dispName(n), nmW = tw(nmTxt, NM, true, here ? 600 : 400);
       const bw = bl.map(b => Math.max(16, tw(b.txt, BDF, false, 600) + 8));
@@ -1350,8 +1653,9 @@
     };
     const stemOf = p => STEM;
     const latDepth = p => { const a = p.lat.concat(p.left); return a.length ? RISE + Math.max.apply(null, a.map(latDepth)) : 0; };
-    const rowX = p => { const d = p.kids.reduce((m, c) => Math.max(m, latDepth(c.p)), 0); return d ? d - (RISE - ROWX) : 0; };   // room above a row of names so a sideways branch can rise without touching the bar
-    const place = (p, x0, y) => {                                    // x0 = left edge of this subtree, y = top of its label
+    const hasUp = p => p.lat.some(c => c.n.lateral_up);   // a sideways name with its own line up to the bar
+    const rowX = p => { const d = p.kids.reduce((m, c) => Math.max(m, latDepth(c.p)), 0); return (d ? d - (RISE - ROWX) : 0) + (p.kids.some(c => hasUp(c.p)) ? 22 : 0); };   // room above a row of names so a sideways branch can rise without touching the bar
+    const place = (p, x0, y, bar) => {                                    // x0 = left edge of this subtree, y = top of its label
       const cx = x0 + p.leftW + p.lowW + p.cOff, n = p.n;
       const bx0 = cx - p.l1 / 2;
       if (!p.o.dup && !p.o.lat && !p.o.left && !p.o.low) posOf.set(n.id, { cx: cx, y: y, l1: p.l1 });
@@ -1376,6 +1680,12 @@
         out.push(dotSVG(dot(c.n, n, false), ex - RL * 0.25, ly - RL * 0.25));
         if ((c.n.combination_also_from_ids || []).length) merges.push({ c: c, n: n, sx: sx, ly: ly, ex: ex });   // drawn once every label has a position
         place(c, ltx - PX, y - RISE);
+        if (c.n.lateral_up && bar) {   // this sideways name was also synonymized on its own: a second line runs from its top straight up to the bar above (and the bar is carried across to it)
+          const ut = y - RISE + 3, uo = dotOverride(c.n, 'dot_text_up') || ['No synonymization source entered yet'];
+          lines.push(ex > bar.last + 1 ? 'M' + ex.toFixed(1) + ' ' + ut + 'V' + (bar.by + 9) + 'Q' + ex.toFixed(1) + ' ' + bar.by + ' ' + (ex - 9).toFixed(1) + ' ' + bar.by + 'H' + bar.last.toFixed(1)
+            : 'M' + ex.toFixed(1) + ' ' + ut + 'V' + bar.by);
+          out.push(dotSVG(dotSpan(uo), ex, (ut + bar.by + 9) / 2));
+        }
         tx = ltx + c.sw;
       });
       // left branch: leaves the LEFT side of this label, runs left, and curves UP into the bottom of the accepted name, which sits higher
@@ -1412,7 +1722,7 @@
       p.kids.forEach((c, i) => {
         if (cxs.length === 1 || (i > 0 && i < cxs.length - 1)) lines.push('M' + cxs[i].toFixed(1) + ' ' + by + 'V' + ky);
         else lines.push('M' + cxs[i].toFixed(1) + ' ' + (by + 9) + 'V' + ky);
-        place(c.p, xx, ky);
+        place(c.p, xx, ky, { by: by, last: cxs[cxs.length - 1] });
         const fst = cxs.length > 1 && i === 0, lst = cxs.length > 1 && i === cxs.length - 1;   // a quadratic corner of radius 9: its midpoint is 2.25 in from both ends
         out.push(dotSVG(dot(c.p.n, n, c.k.dup), cxs[i] + (fst ? 2.25 : lst ? -2.25 : 0), by + (fst || lst ? 2.25 : 0)));
         xx += c.p.sw + GX;
@@ -1605,11 +1915,21 @@
         others = data.names.filter(n => n.id !== t.id && (n.valid_id === acc.id || accSubIds.has(n.valid_id) || partOf(n).includes(acc.id)) && (!accSubs.includes(n) || partOf(n).includes(acc.id)) && !(n.subspecies && n.status === 'variant_spelling' && n.valid_id !== acc.id));
       } else if (followers.length) { others = followers; othersMode = 'followers'; }
     }
-    const root = isValid ? t : acc;                         // the accepted taxon this pop-up belongs to
+    // a species-rank name (not a subspecies) whose accepted name is a nominotypical subspecies (Macrocera bimaculata -> M. b. bimaculatus) belongs to the species:
+    // its tree is the species' tree, with no subspecies-rank name at the top
+    const root = isValid ? t : ((acc && t.rank !== 'subspecies' && acc.rank === 'subspecies' && acc.subspecies === acc.epithet && acc._parent && acc._parent.status === 'valid') ? acc._parent : acc);   // the accepted taxon this pop-up belongs to
     const T = (DISP().transfer_labels || {});
 
-    modalImg.innerHTML = (shown && shown.image)
-      ? '<img src="' + esc(shown.image) + '" alt="' + esc(shown.name) + '" onerror="this.parentNode.hidden=true;this.closest(\'.sf-modal\').classList.remove(\'sf-has-img\')">' +
+    // the photo links to that exact image in the gallery, with its pop-up open (gallery-img.html?img=file.webp#species)
+    let galHref = '';
+    if (shown && shown.image && shown.gallery) {
+      const gp = shown.gallery.split('#');
+      galHref = gp[0] + '?img=' + encodeURIComponent(shown.image.split('/').pop()) + (gp[1] ? '#' + gp[1] : '');
+    }
+    const imgTag = (shown && shown.image)
+      ? '<img src="' + esc(shown.image) + '" alt="' + esc(shown.name) + '" onerror="this.closest(\'.sf-modal-img\').hidden=true;this.closest(\'.sf-modal\').classList.remove(\'sf-has-img\')">' : '';
+    modalImg.innerHTML = imgTag
+      ? (galHref ? '<a class="sf-modal-imglink" href="' + esc(galHref) + '" title="View this image in the gallery">' + imgTag + '</a>' : imgTag) +
         (shown.photo_credit ? '<div class="sf-modal-credit">Photo credit: ' + esc(shown.photo_credit) + '</div>' : '') : '';
     modalImg.hidden = !modalImg.innerHTML;
     modal.querySelector('.sf-modal').classList.toggle('sf-has-img', !modalImg.hidden);
@@ -1619,8 +1939,10 @@
     let rows = mRow(CARD('status', 'Status'), esc(isValid ? statusLabel('valid') : cap(statusName(t.status))));
     rows += mRow('Authority', au ? citeHTML(au, t.author_citation) : '<span class="sf-none">Not yet entered</span>');
     if (t.common_name) rows += mRow('Common name', esc(t.common_name));
-    if (acc && !partOf(t).length) rows += mRow(CARD('accepted_name', 'Accepted name'),   // (a synonym in part has two accepted names: see the Synonym (in part) of row)
-      (noMenu(acc) ? '<i>' + esc(withAuth(acc)) + '</i>' : '<a class="sf-xlink" href="#" data-open="' + esc(acc.id) + '" title="Show this species"><i>' + esc(withAuth(acc)) + '</i></a>'));
+    // a name whose accepted name is a nominotypical subspecies has two accepted names: the species and that subspecies (Melissodes bimaculatus and M. b. bimaculatus)
+    const accList = !acc ? [] : (acc.rank === 'subspecies' && acc.subspecies === acc.epithet && acc._parent && acc._parent.status === 'valid') ? [acc._parent, acc] : [acc];
+    if (acc && !partOf(t).length) rows += mRow(accList.length > 1 ? 'Accepted names' : CARD('accepted_name', 'Accepted name'),   // (a synonym in part has two accepted names: see the Synonym (in part) of row)
+      accList.map(a => noMenu(a) ? '<i>' + esc(withAuth(a)) + '</i>' : '<a class="sf-xlink" href="#" data-open="' + esc(a.id) + '" title="Show this species"><i>' + esc(withAuth(a)) + '</i></a>').join('<br>'));
     const spOf = t.spelling_of && byId.get(t.spelling_of);
     if (spOf) rows += mRow(CARD('spelling_of', 'Incorrect spelling of'), (noMenu(spOf) ? '<i>' + esc(withAuth(spOf)) + '</i>' : '<a class="sf-xlink" href="#" data-open="' + esc(spOf.id) + '" title="Show this name"><i>' + esc(withAuth(spOf)) + '</i></a>'));
     const xlink = n => noMenu(n) ? '<i>' + esc(withAuth(n)) + '</i>' : '<a class="sf-xlink" href="#" data-open="' + esc(n.id) + '" title="Show this name"><i>' + esc(withAuth(n)) + '</i></a>';
@@ -1663,6 +1985,11 @@
       if (t.replacement_name) {
         rows += mRow(CARD('replacement_name_of', 'New name for'), xlink(a));
         rows += mRow('Proposed in ' + t.genus + ' by', citeHTML([t.author, t.year].filter(Boolean).join(', '), t.author_citation));
+      } else if ((a.status !== 'previous_combination' || t.combination_from_id === a.id) && a.genus !== t.genus && a.original_id !== t.id && a.combination_from_id !== t.id) {
+        // the same test the synonymy tree uses to hang a name sideways: a later combination made FROM an earlier name (Eucera binotata from Macrocera binotata) is a NEW combination of it, not a previous combination
+        const srcs = [a].concat((t.combination_also_from_ids || []).map(i => byId.get(i)).filter(Boolean));
+        if (t.original_id && byId.get(t.original_id) && !srcs.includes(byId.get(t.original_id))) srcs.push(byId.get(t.original_id));   // the original description too (Eucera nigra: Melissodes nigra, and Macrocera nigra)
+        rows += mRow(CARD('new_combination_of', 'New combination of'), srcs.map(xlink).join('<br>'));
       } else rows += mRow(CARD('combination_of', 'Previous combination of'), xlink(a));
       // an original combination with no transfer of its own: the combination was made by the author of the name it became
       const aw = [a.combination_author, a.combination_year].filter(Boolean).join(', ');
@@ -1869,10 +2196,12 @@
   modal.querySelector('.sf-modal').addEventListener('scroll', hideTip, { passive: true });
 
   function render() {
+    readCrit();
     clearBtn.hidden = !searchInput.value;
+    clearBtn2.hidden = searchInput2.hidden || !searchInput2.value;
     placeClear();
     document.getElementById('parentWrap').style.display = subsShown() ? '' : 'none';   // the parent-species option only applies when subspecies are listed
-    const q = norm(searchInput.value);
+    const q = searchQ();
     const hits = [...candidates(q, null).values()].sort(SORTS[sortKey]);
     grid.innerHTML = hits.map(cardHTML).join('\n') ||
       '<p>No names match the current search and filters.</p>';
@@ -1922,7 +2251,7 @@
     if (pre) {
       applyPreset(pre.dataset.preset);
       if (pre.dataset.preset === 'reset') {          // "Reset all" also clears the search box (and any ?q= in the address bar)
-        searchInput.value = '';
+        setMode('binomen');
         try { const u = new URL(location.href); if (u.searchParams.has('q')) { u.searchParams.delete('q'); history.replaceState(null, '', u); } } catch (err) { /* leave the address as is */ }
       }
       saveFilters(); closeMenus(); render(); return;
@@ -1931,7 +2260,7 @@
     if (clr) { state[clr.dataset.clear] = new Set(); saveFilters(); render(); }
   });
   document.addEventListener('click', e => { if (!filters.contains(e.target)) closeMenus(); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeMenus(); closeSort(); closeModal(); } });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeMenus(); closeSort(); closeMode(); closeModal(); } });
   // "Sort by" dropdown (same look as the Topic dropdown on the paper database)
   function closeSort() {
     const p = document.getElementById('sortPanel'), t = document.getElementById('sortToggle');
@@ -1949,7 +2278,7 @@
     const tg = e.target.closest('#sortToggle');
     if (tg) {
       const p = document.getElementById('sortPanel'), open = p.hidden;
-      closeMenus(); p.hidden = !open; tg.setAttribute('aria-expanded', open ? 'true' : 'false');
+      closeMenus(); closeMode(); p.hidden = !open; tg.setAttribute('aria-expanded', open ? 'true' : 'false');
       return;
     }
     const c = e.target.closest('.sf-chip');
@@ -1968,14 +2297,62 @@
     }
   });
   searchInput.addEventListener('input', render);
+  searchInput2.addEventListener('input', render);
   clearBtn.addEventListener('click', () => { searchInput.value = ''; render(); searchInput.focus(); });
+  clearBtn2.addEventListener('click', () => { searchInput2.value = ''; render(); searchInput2.focus(); });
+  // "Search by" dropdown (same look as the Topic dropdown on the paper database)
+  function closeMode() {
+    const p = document.getElementById('modePanel'), t = document.getElementById('modeToggle');
+    if (p) p.hidden = true;
+    if (t) t.setAttribute('aria-expanded', 'false');
+  }
+  function setMode(v, keep) {
+    const m = MODES.find(x => x.v === v) || MODES[0];
+    mode = m.v;
+    document.getElementById('modeLabel').textContent = m.label;
+    [searchInput, searchInput2].forEach((el, i) => {
+      el.type = m.num ? 'number' : 'text';
+      if (m.num) { el.min = '0'; el.step = '1'; el.inputMode = 'numeric'; } else { el.removeAttribute('min'); el.removeAttribute('step'); el.inputMode = 'text'; }
+      el.placeholder = m.ph[i] || '';
+      el.setAttribute('aria-label', m.ph[i] || '');
+      if (!keep) el.value = '';
+      el.style.paddingRight = '';
+    });
+    const two = m.ph.length > 1;
+    searchInput2.hidden = !two;
+    searchSep.hidden = !two;
+    searchBar.classList.toggle('sf-multi', two);
+    searchBar.classList.toggle('sf-auth-mode', m.v === 'authority');
+    searchInput.style.paddingRight = '36px';           // keep typed text clear of the x
+    if (two) searchInput2.style.paddingRight = '36px';
+    document.querySelectorAll('#modePanel input[name="modeOpt"]').forEach(i => { i.checked = i.value === mode; });
+    placeClear();
+  }
+  const modePanel = document.getElementById('modePanel');
+  modePanel.innerHTML = MODES.map(o => '<label class="dropdown-option"><input type="radio" name="modeOpt" value="' + o.v + '"' + (o.v === mode ? ' checked' : '') + '>' + esc(o.label) + '</label>').join('');
+  document.getElementById('modeToggle').addEventListener('click', () => {
+    const open = modePanel.hidden;
+    closeMenus(); closeSort();
+    modePanel.hidden = !open;
+    document.getElementById('modeToggle').setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  modePanel.addEventListener('change', e => {
+    if (e.target.name !== 'modeOpt') return;
+    setMode(e.target.value);
+    if (mode === 'year') setSort('year');        // oldest descriptions first is the natural order for a year search
+    closeMode(); render();
+    searchInput.focus();
+  });
+  document.addEventListener('click', e => { if (!e.target.closest('#modeDd')) closeMode(); });
+  setMode('binomen', true);
   window.addEventListener('resize', placeClear);
-  if (window.ResizeObserver) new ResizeObserver(placeClear).observe(searchInput);
+  if (window.ResizeObserver) { new ResizeObserver(placeClear).observe(searchInput); new ResizeObserver(placeClear).observe(searchInput2); }
   // jump to another name: search for it and drop any filter that would hide it
   function jumpTo(id) {
     const rec = byId.get(id);
     if (!rec) return;
     GROUPS.forEach(g => { if (state[g.key].size && !g.get(rec).some(v => state[g.key].has(v))) state[g.key] = new Set(); });
+    setMode('binomen');
     searchInput.value = rec.name;
     setSort('relevance');
     render();
