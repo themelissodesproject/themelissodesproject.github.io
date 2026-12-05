@@ -212,6 +212,13 @@
     padding: 20px;
     font-size: 0.85rem;
   }
+  
+  /* Search box with clear (x) button, matching the Species Index */
+  .search-box { position: relative; display: block; width: 100%; }
+  .search-box input { padding-right: 40px !important; }
+  .search-clear { position: absolute; top: 50%; right: 8px; transform: translateY(-50%); width: 24px; height: 24px; margin: 0; padding: 0; font-size: 0.95rem; line-height: 24px; text-align: center; color: #777; background: none; border: none; border-radius: 50%; cursor: pointer; }
+  .search-clear:hover { color: #222; background: #F3F4F5; }
+  .search-clear[hidden] { display: none; }
   </style>
 </head>
 
@@ -224,7 +231,7 @@
         <ul>
           <li><a href="index.html">Home</a></li>
           <li><a href="resources-menu.html">Resources</a></li>
-          <li><a href="Melissodes.html">Genus</a></li>
+          <li><a href="melissodes.html">Genus</a></li>
           <li><a href="species-index.html">Species Index</a></li>
           <li><a href="gallery-menu.html">Gallery</a></li>
           <li><a href="contact.html">Contact</a></li>
@@ -236,7 +243,7 @@
   <div class="page">
     <header class="page-header">
       <div class="search-filter">
-        <input type="text" id="search" placeholder="Search field guides...">
+        <span class="search-box"><input type="text" id="search" placeholder="Search field guides..."><button type="button" class="search-clear" aria-label="Clear search" title="Clear search" hidden>✕</button></span>
       </div>
     </header>
 
@@ -286,5 +293,22 @@ window.addEventListener("DOMContentLoaded", filterGuides);
 document.querySelectorAll('img').forEach(img => img.loading = 'lazy');
 </script>
 
+<script>
+(function () {
+  var input = document.querySelector('.search-box input'), btn = document.querySelector('.search-clear');
+  if (!input || !btn) return;
+  function sync() { btn.hidden = !input.value; }
+  input.addEventListener('input', sync);
+  btn.addEventListener('click', function () {
+    input.value = '';
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    sync();
+    input.focus();
+  });
+  sync();
+  document.addEventListener('DOMContentLoaded', sync);
+  window.addEventListener('load', sync);
+})();
+</script>
 </body>
 </html>
