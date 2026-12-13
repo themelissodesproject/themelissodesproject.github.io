@@ -30,6 +30,11 @@
     "color": "hsl(178, 46%, 38%)"
   },
   {
+    "id": "melissodes-boltoniae",
+    "name": "Melissodes boltoniae",
+    "color": "hsl(283, 46%, 38%)"
+  },
+  {
     "id": "melissodes-colliciatus",
     "name": "Melissodes colliciatus",
     "color": "hsl(144, 46%, 38%)"
@@ -203,6 +208,11 @@
     "id": "melissodes-paroselae",
     "name": "Melissodes paroselae",
     "color": "hsl(132, 46%, 38%)"
+  },
+  {
+    "id": "melissodes-perlusus",
+    "name": "Melissodes perlusus",
+    "color": "hsl(128, 46%, 38%)"
   },
   {
     "id": "melissodes-personatellus",
