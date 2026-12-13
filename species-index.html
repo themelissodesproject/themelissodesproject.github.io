@@ -548,6 +548,18 @@ footer {
       .sf-modal.sf-has-img .sf-m-actions { justify-content: center; }
       .sf-modal.sf-has-img .sf-modal-credit { text-align: center; }
     }
+
+    /* Sexes described: filter heads, pop-up chips, card badges */
+    .sf-note.sf-head { padding-top: 8px; font-weight: 600; color: #555; }
+    .sf-menu > .sf-head:first-child, .sf-menu > .sf-note + .sf-head { padding-top: 4px; }
+    .sf-flow .sf-none { color: #999; }
+    .sf-sxc { display: inline-block; padding: 1px 9px; font-size: 0.82rem; line-height: 1.5; white-space: nowrap; border: 1px solid transparent; border-radius: 999px; cursor: default; }
+    .sf-sxc[data-s="yes"] { background: #d4efe0; color: #1f7a4a; }
+    .sf-sxc[data-s="no"] { background: #fde3cf; color: #a14500; }
+    .sf-sxc[data-s="unknown"] { background: #f0f0f0; color: #666; border: 1px dashed #bbb; }
+    .species-card .sf-sxrow { display: none; }
+    .sf-sexes .species-card .sf-sxrow { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+    .sf-sxrow .sf-sxc { padding: 0 7px; font-size: 0.74rem; }
   </style>
 </head>
 <body>
@@ -873,6 +885,112 @@ footer {
     return v ? (v.article || v.gallery || FALLBACK_PAGE) : null;
   };
 
+  // ---------- sexes described ----------
+  // Accepted names carry sexes_described: {male, female, gynandromorph}, each true (described), false (not described: still needed) or null (not yet checked).
+  const SX = () => DISP().sexes || {};
+  const SX_KEYS = ['male', 'female', 'gynandromorph'];
+  const SX_FALLBACK = { male: 'Male', female: 'Female', gynandromorph: 'Gynandromorph' };
+  const sxLabel = k => SX()[k] || SX_FALLBACK[k];
+  const sxState = v => v === true ? 'yes' : v === false ? 'no' : 'unknown';
+  const sxText = s => (SX().state_text || {})[s] || ({ yes: 'described', no: 'not described', unknown: 'not yet checked' })[s];
+  const SX_GLYPH = { yes: '\u2714', no: '\u2717', unknown: '?' };
+  const hasSexes = n => n.status === 'valid' && !foreignAccepted(n);   // a name with no sexes_described yet counts as not yet checked
+  const sexesOf = n => { const d = n.sexes_described || {}, o = {}; SX_KEYS.forEach(k => { o[k] = typeof d[k] === 'boolean' ? d[k] : null; }); return o; };
+  const sexTags = n => {
+    if (!hasSexes(n)) return [];
+    const s = sexesOf(n), t = [];
+    SX_KEYS.forEach(k => { if (s[k] === true) t.push(k); else if (s[k] === false) t.push('no_' + k); else if (!t.includes('unchecked')) t.push('unchecked'); });
+    if (s.male === true && s.female === true) t.push('both_sexes');
+    if ((s.male === true && s.female === false) || (s.male === false && s.female === true)) t.push('one_sex');
+    return t;
+  };
+  const sexChip = (k, v, full) => {
+    const st = sxState(v), name = sxLabel(k), txt = sxText(st), short = (SX().short || {})[k] || name.charAt(0);
+    return '<span class="sf-sxc" data-s="' + st + '" role="img" aria-label="' + esc(name + ': ' + txt) + '" title="' + esc(name + ': ' + txt) + '">'
+      + (full ? '<b>' + esc(name) + '</b> ' + SX_GLYPH[st] + ' ' + esc(txt) : esc(short) + ' ' + SX_GLYPH[st]) + '</span>';
+  };
+  // citations: male / female / gynandromorph each hold a LIST of every description, oldest first (one entry per description and per name it was published under)
+  const sexCites = (n, k) => { const c = (n.sexes_citations || {})[k]; return c ? [].concat(c) : []; };
+  // entries from the same paper (same author, year and citation id) are shown once, with every name that paper used: Cresson, 1878 (as Melissodes agilis Cresson, 1878 and Melissodes aurigenia Cresson, 1878)
+  const joinList = a => a.length < 2 ? (a[0] || '') : a.length === 2 ? a[0] + ' and ' + a[1] : a.slice(0, -1).join(', ') + ', and ' + a[a.length - 1];
+  // an entry with no name_id (or the record's own id) is a description under the record's own name
+  const sexCiteKey = c => [c.author || '', c.year || '', c.citation || ''].join('|');
+  // several different papers by the same author in the same year get a, b, c ... (Cockerell 1905a, 1905b), in order of first appearance across male, female and gynandromorph
+  const sexYearLetters = n => {
+    const seen = [], by = {}, out = {};
+    SX_KEYS.forEach(k => sexInfo(n, k).cs.forEach(c => {
+      const key = sexCiteKey(c); if (seen.includes(key)) return; seen.push(key);
+      const ay = (c.author || '') + '|' + (c.year || ''); (by[ay] = by[ay] || []).push(key);
+    }));
+    Object.keys(by).forEach(ay => { if (by[ay].length > 1) by[ay].forEach((key, i) => { out[key] = String.fromCharCode(97 + i); }); });
+    return out;
+  };
+  const sexCitesHTML = (cs, n, letters) => {
+    letters = letters || {};
+    const groups = [];
+    cs.forEach(c => {
+      const key = sexCiteKey(c);
+      let g = groups.find(x => x.key === key);
+      if (!g) groups.push(g = { key: key, c: c, ids: [] });
+      const id = c.name_id || n.id;
+      if (!g.ids.includes(id)) g.ids.push(id);
+    });
+    return joinList(groups.map(g => {
+      const who = g.c.author ? g.c.author + (g.c.year ? ' (' + g.c.year + (letters[g.key] || '') + ')' : '') : String(g.c.year || '');   // Cresson (1878)
+      let nested = false;   // a name whose own authority is in parentheses, e.g. Melissodes bimaculata (Lepeletier, 1825): the outer pair becomes square brackets
+      const names = g.ids.filter(id => id !== n.id || g.ids.length > 1).map(id => {
+        if (id === n.id) { if (withAuth(n).includes('(')) nested = true; return '<i>' + esc(withAuth(n)) + '</i>'; }
+        const o = byId.get(id);
+        if (o && withAuth(o).includes('(')) nested = true;
+        return o ? '<i>' + nameLink(o) + '</i>' : '';
+      }).filter(Boolean);
+      return (who ? citeHTML(who, g.c.citation) : '<span class="sf-none">source not yet entered</span>')
+        + (names.length ? ' <span class="sf-auth">' + (nested ? '[' : '(') + 'as ' + joinList(names) + (nested ? ']' : ')') + '</span>' : '');
+    }));
+  };
+  // pop-up: the three sexes in running text, in the same style as the other long rows (Notes, Synonyms ...)
+  // every description of each sex is listed, including those published under synonyms
+  // Every taxon has the row. What it shows for sex k under name n:
+  //   accepted name        its own sexes_described / sexes_citations
+  //   variant spelling     the same name spelled differently, so everything known about the accepted name applies (ablusa <- ablusus)
+  //   any other name       descriptions published under THIS name: entries on its accepted name with name_id = this name,
+  //                        plus anything on the record itself, plus what carries over from the name it is based on:
+  //                        original_id (a later combination: Melissodes pensylvanica <- Macrocera pensylvanica, Eucera agilis <- Melissodes agilis):
+  //                        the combination takes over EVERY entry of the name it was made from, not a share of them, since it is not a synonym,
+  //                        spelling_of (a misspelling) and rank_of (the same name at another rank) take over what was published under that exact name.
+  //                        A carried-over description is shown with "as <the name it was published under>".
+  //   state: described if any description is found; otherwise the record's own sexes_described true/false, else the base name's, else false when the accepted name is false (nobody described it under any name), else "not yet checked"
+  const sexInfo = (n, k, depth, strict) => {
+    depth = depth || 0;
+    const d = n.sexes_described || {}, own = typeof d[k] === 'boolean' ? d[k] : null;
+    if (n.status === 'valid') return { cs: own === true ? sexCites(n, k) : [], v: own };
+    const a = n.valid_id ? byId.get(n.valid_id) : null;
+    let cs = sexCites(n, k).slice(), v = own;
+    if (n.status === 'variant_spelling' && a && !strict && depth < 4) {
+      const i = sexInfo(a, k, depth + 1);
+      cs = cs.concat(i.cs); if (v === null) v = i.v;
+    } else {
+      if (a) cs = cs.concat(sexCites(a, k).filter(c => c.name_id === n.id));
+      if (depth < 4) [n.original_id, n.spelling_of, n.rank_of].filter(Boolean).forEach((bid, j) => {
+        const b = byId.get(bid); if (!b || b === n) return;
+        const comb = bid === n.original_id;   // a later combination is the same name moved to another genus: it takes over EVERY entry of the name it was made from
+        const i = sexInfo(b, k, depth + 1, !comb);
+        i.cs.filter(c => comb || b.status !== 'valid' || !c.name_id || c.name_id === b.id)
+          .forEach(c => cs.push(Object.assign({}, c, { name_id: c.name_id || b.id })));
+        if (v === null) v = i.v;
+      });
+    }
+    if (v === null && a) { const ai = sexInfo(a, k, depth + 1); if (ai.v === false) v = false; }   // not described under ANY name of the taxon, so none under this one either
+    const seen = new Set(), out = [];
+    cs.forEach(c => { const e = Object.assign({}, c, { name_id: c.name_id === n.id ? undefined : c.name_id });
+      const key = [e.author, e.year, e.citation, e.name_id].join('|'); if (seen.has(key)) return; seen.add(key); out.push(e); });
+    return { cs: out, v: out.length ? true : v };
+  };
+  const sexLinesHTML = n => { const L = sexYearLetters(n); return SX_KEYS.map(k => { const i = sexInfo(n, k), cs = i.cs, v = i.v;
+    const txt = v === true ? (cs.length ? 'described by ' + sexCitesHTML(cs, n, L) : 'described') : v === false ? 'not described' : '<span class="sf-none">not yet checked</span>';
+    return '<span class="sf-sxi"><b>' + esc(sxLabel(k)) + '</b>: ' + txt + '</span>'; }).join('; '); };   // side by side on one running line, like the Synonyms row
+  const sexRowHTML = (n, full) => { const s = sexesOf(n); return SX_KEYS.map(k => sexChip(k, s[k], full)).join(''); };
+
   // ---------- filter groups ----------
   const CAT_KEYS = ['senior_synonym', 'junior_synonym', 'new_combination', 'previous_combination', 'variant_spelling'];
   const CAT_FALLBACK = { senior_synonym: 'Senior synonyms', junior_synonym: 'Junior synonyms', new_combination: 'New combinations', previous_combination: 'Previous combinations', variant_spelling: 'Variant spellings' };
@@ -897,7 +1015,16 @@ footer {
           { v: 'gallery', label: 'Has gallery images' },
           { v: 'image', label: 'Has a photo' },
           { v: 'none', label: 'No content yet' }
-        ] }
+        ] },
+      // all: a species must match EVERY ticked option (e.g. Male described + Female not described = known from the male only)
+      { key: 'sexes', title: SX().title || 'Sexes described', all: true, note: SX().filter_note, get: sexTags,
+        opts: (() => {
+          const H = SX().heads || {}, O = SX().options || {}, I = SX().hints || {};
+          const o = (v, label, head) => ({ v: v, label: O[v] || label, hint: I[v], head: head });
+          return SX_KEYS.map((k, i) => o(k, sxLabel(k) + ' described', i === 0 ? (H.described || 'Described') : null))
+            .concat(SX_KEYS.map((k, i) => o('no_' + k, sxLabel(k) + ' not described', i === 0 ? (H.missing || 'Not described (still needed)') : null)))
+            .concat([o('one_sex', 'Only one sex described', H.other || 'Other'), o('both_sexes', 'Both sexes described'), o('unchecked', 'Not yet checked')]);
+        })() }
     ];
     GROUPS.forEach(g => { state[g.key] = new Set(); });
     setDefaults();
@@ -922,10 +1049,12 @@ footer {
 
   // ---------- matching ----------
   // same, but the groups in `ex` are ignored (a search for a name that is now in another genus still finds it in the default view)
+  // a group matches when the name has ANY ticked option; a group flagged all (Sexes described) needs EVERY ticked option
+  const grpOk = (g, n) => !state[g.key].size || (g.all ? [...state[g.key]].every(v => g.get(n).includes(v)) : g.get(n).some(v => state[g.key].has(v)));
   const passesExcept = (n, skip, ex) => !foreignAccepted(n) && GROUPS.every(g =>
-    g.key === skip || ex.includes(g.key) || !state[g.key].size || g.get(n).some(v => state[g.key].has(v)));
+    g.key === skip || ex.includes(g.key) || grpOk(g, n));
   const passes = (n, skip) => !foreignAccepted(n) && GROUPS.every(g =>
-    g.key === skip || !state[g.key].size || g.get(n).some(v => state[g.key].has(v)));
+    g.key === skip || grpOk(g, n));
 
   function scoreOf(n, q) {
     if (!q) return [1, false];
@@ -1008,7 +1137,7 @@ footer {
 
     const groups = GROUPS.map(g => dd(g.key, g.title,
       (g.note ? '<p class="sf-note">' + esc(g.note) + '</p>' : '') +
-      g.opts.map(o =>
+      g.opts.map(o => (o.head ? '<p class="sf-note sf-head">' + esc(o.head) + '</p>' : '') +
         '<label class="sf-opt" data-opt="' + esc(g.key + '|' + o.v) + '"' + (o.hint ? ' title="' + esc(o.hint) + '"' : '') + '>' +
         '<input type="checkbox" data-group="' + esc(g.key) + '" value="' + esc(o.v) + '">' +
         '<span class="sf-label">' + esc(o.label) + '</span><span class="sf-count"></span></label>').join('') +
@@ -1023,6 +1152,7 @@ footer {
       '<div class="sf-bar"><div class="sf-summary" id="sfSummary"></div>' +
       '<div class="sf-controls"><label class="sf-colortoggle" id="parentWrap" title="' + esc(PT().hint || '') + '"><input type="checkbox" id="parentToggle"' + (showParents ? ' checked' : '') + '> ' + esc(PT().label || 'Show parent species') + '</label>' +
       '<label class="sf-colortoggle"><input type="checkbox" id="colorToggle"' + (colorOn() ? ' checked' : '') + '> Color-code by validity</label>' +
+      '<label class="sf-colortoggle"><input type="checkbox" id="sexToggle"' + (sexOn() ? ' checked' : '') + '> ' + esc(SX().toggle_label || 'Show sexes described on cards') + '</label>' +
       '<div class="sf-sort">Sort by <div class="dropdown" id="sortDd">' +
       '<button type="button" id="sortToggle" class="dropdown-toggle" aria-haspopup="listbox" aria-expanded="false">' +
       '<span id="sortLabel">' + esc((SORT_OPTS.find(o => o.v === sortKey) || SORT_OPTS[0]).label) + '</span>' +
@@ -1035,6 +1165,7 @@ footer {
         .map(k => '<span><i data-validity="' + k + '"></i>' + esc(validityLabel(k)) + '</span>').join('') +
       '' + '</div>';
     applyColor(colorOn());
+    grid.classList.toggle('sf-sexes', sexOn());
   }
 
   function closeMenus() {
@@ -1055,8 +1186,9 @@ footer {
 
   function updateFacets(q) {
     GROUPS.forEach(g => {
-      const counts = {};
-      candidates(q, g.key).forEach(h => g.get(h.t).forEach(v => { counts[v] = (counts[v] || 0) + 1; }));
+      const counts = {}, ticked = [...state[g.key]];
+      // an all-group counts only names that already carry every ticked option, so each count says what ticking that option would leave
+      candidates(q, g.key).forEach(h => { const tags = g.get(h.t); if (g.all && !ticked.every(v => tags.includes(v))) return; tags.forEach(v => { counts[v] = (counts[v] || 0) + 1; }); });
       g.opts.forEach(o => {
         const el = optEls[g.key + '|' + o.v];
         const c = counts[o.v] || 0;
@@ -1127,6 +1259,8 @@ footer {
   const ringStyle = v => v.length < 2 ? '' : ' data-rings="1" style="--rings:' + v.slice(1).map((k, i) => '0 0 0 ' + RING * (i + 1) + 'px ' + VCOL[k]).join(',') + ';--rm:' + RING * (v.length - 1) + 'px"';
   const COLOR_KEY = 'melissodes-species-index-colorcode-v1';
   const colorOn = () => { try { return localStorage.getItem(COLOR_KEY) === '1'; } catch (e) { return false; } };
+  const SEX_KEY = 'melissodes-species-index-sexes-v1';   // off by default: the sexes-described badges on every card
+  const sexOn = () => { try { return localStorage.getItem(SEX_KEY) === '1'; } catch (e) { return false; } };
   function applyColor(on) {
     grid.classList.toggle('sf-color', on);
     document.getElementById('sfLegend').hidden = !on;
@@ -1155,6 +1289,7 @@ footer {
     return '<a href="#" class="sf-card-link" role="button" aria-haspopup="dialog" data-detail="' + esc(t.id) + '">' +
       '<div class="species-card" data-validity="' + validitiesOf(t)[0] + '"' + ringStyle(validitiesOf(t)) + ' data-subgenus="' + esc(subLabel(effSub(t))) + '"><h3>' + esc(dispName(t)) + '</h3> <p>' + line + '</p>' +
       (syn ? '<p><i>' + esc(matchLabel(syn)) + ': ' + esc(shortName(syn)) + '</i></p>' : '') +
+      (hasSexes(t) ? '<p class="sf-sxrow" aria-label="' + esc((SX().row_label || 'Sexes described')) + '">' + sexRowHTML(t, false) + '</p>' : '') +
       '</div></a>';
   };
 
@@ -1296,6 +1431,13 @@ footer {
   // another, so the browser Back button (and a mouse's back button) steps back through the pop-ups, closing the last one
   // before leaving the page. Each entry remembers its depth so Close can unwind them all and leave the history clean.
   let modalDepth = 0, curModalId = null;
+  // The address bar follows the open pop-up: ?menu=<taxon id> (the id from species.js, e.g. ?menu=melissodes-agilis).
+  // Any other query parameters (like ?q=) and the #hash are kept as they are.
+  function menuURL(id) {
+    const u = new URL(location.href);
+    if (id) u.searchParams.set('menu', id); else u.searchParams.delete('menu');
+    return u.href;
+  }
   function openDetail(id, trigger, fromHistory) {
     const t = byId.get(id);
     if (!t) return;
@@ -1390,7 +1532,7 @@ footer {
     const unedge = (jr, sr) => { [[seniors, jr, sr], [juniors, sr, jr]].forEach(z => { const l = z[0].get(z[1].id); if (l && l.includes(z[2])) l.splice(l.indexOf(z[2]), 1); }); };
     const swapOf = new Map(), swapKid = new Map();   // misspelling -> real spelling, real spelling -> misspelling
     all.forEach(m => {
-      if (m.status !== 'misspelling' || !m.spelling_of || m.spelling_of === m.id || !inSet.has(m.spelling_of) || swapKid.has(m.spelling_of)) return;
+      if (m.status !== 'misspelling' || m.lateral_from_id || !m.spelling_of || m.spelling_of === m.id || !inSet.has(m.spelling_of) || swapKid.has(m.spelling_of)) return;
       const a = byId.get(m.spelling_of);
       if (!(seniors.get(a.id) || []).length) return;
       (seniors.get(a.id) || []).slice().forEach(sr => { unedge(a, sr); edge(m, sr); });
@@ -1464,17 +1606,18 @@ footer {
         const deeper = jun.filter(x => !near(x)).map(x => ({ n: x, via: nearestOf(x)[0] }));
         const seenIds = new Set(); const rest = [];
         indirect(jsrc, juniors).concat(deeper).forEach(x => { if (!seenIds.has(x.n.id)) { seenIds.add(x.n.id); rest.push(x); } });
-        const lines = jun.filter(near).sort(byYear).map(x => '• ' + nm(x) + ip(x) + (lat(x) ? ' (via ' + viaOf(x) + ')' : ''))
-          .concat(rest.sort((a, b) => byYear(a.n, b.n)).map(x => '• ' + nm(x.n) + ip(x.n) + ' (via ' + viaOf(x.n, x.via) + ')'));
+        const lines = jun.filter(x => near(x) && !x.combination_only).sort(byYear).map(x => '• ' + nm(x) + ip(x) + (lat(x) ? ' (via ' + viaOf(x) + ')' : ''))
+          .concat(rest.filter(x => !x.n.combination_only).sort((a, b) => byYear(a.n, b.n)).map(x => '• ' + nm(x.n) + ip(x.n) + ' (via ' + viaOf(x.n, x.via) + ')'));
         const sOnly = sen.length > 0;   // a small s: senior synonym of some names only, because it is itself a junior synonym of an older name (Melissodes rustica below Melissodes druriella)
         h += BD('s', sOnly ? 's' : 'S', (sOnly ? 'Senior synonym of some names only (it is itself a junior synonym of an older name):\n' : 'Senior synonym of:\n') + lines.join('\n'));
       }
-      if (sen.length && !noSJ) {
+      if (sen.length && !noSJ && !n.combination_only) {
         const nr = nearestOf(ssrc);
         const dirN = uniqN(nr.map(acc));
         const upN = uniqN(sen.filter(x => !nr.includes(x)).concat(indirect(ssrc, seniors).map(x => x.n)).map(acc)).filter(x => !dirN.includes(x) && x !== ssrc);
         h += BD('j', 'J', 'Junior synonym' + ip(n) + ' of ' + dirN.map(x => nm(x) + ip(x)).join('; ') + (upN.length ? '\nand, indirectly, of ' + upN.map(x => nm(x) + ip(x)).join('; ') : ''));
       }
+      if (n.list_as_synonym === true && !sen.length && n.valid_id && byId.get(n.valid_id)) h += BD('j', 'J', 'Junior synonym' + ip(n) + ' of ' + nm(byId.get(n.valid_id)) + ip(byId.get(n.valid_id)));   // a former subspecies listed with the synonyms (Melissodes agilis aurigenia)
       const o = n.original_id && byId.get(n.original_id);
       if (!dup && o && o.genus !== n.genus) h += BD('nc', 'NC', 'New combination of ' + nm(o));
       if (!dup && isComb(n) && !latOf.has(n.id)) {
@@ -1497,7 +1640,7 @@ footer {
         const c = [];
         const x = swapOf.has(n.id) ? null : (swapKid.get(n.id) || n);
         if (x && (juniors.get(x.id) || []).length && !latOf.has(x.id) && !(juniors.get(x.id) || []).every(j => j.status === 'previous_combination' && anchorOf(j) === x)) c.push('senior_synonym');
-        if (x && (seniors.get(x.id) || []).length) c.push('junior_synonym');
+        if (x && !n.combination_only && (seniors.get(x.id) || []).length) c.push('junior_synonym');
         c.push.apply(c, fieldCats(n));
         return c;
       };
@@ -1513,7 +1656,7 @@ footer {
       return n => {
         let rel = '';
         const own = tNode && isComb(n) && anchorOf(n) === tNode && latOf.has(n.id);     // a later combination hanging sideways off the open taxon (Eucera desponsa): PC only. An original combination (Macrocera bimaculata) is also a junior synonym, so it gets J as well, as in the tree
-        if (tNode && n !== tNode) {
+        if (tNode && n !== tNode && !n.combination_only && !tNode.combination_only) {
           if (upIds.has(n.id)) rel = BD('s', 'S', 'Senior synonym' + ip(n) + ' of ' + nm(t) + via(up, n.id));
           else if (dnIds.has(n.id)) rel = BD('j', 'J', 'Junior synonym' + ip(n) + ' of ' + nm(t) + via(dn, n.id));
           else {
@@ -1531,7 +1674,7 @@ footer {
     const dotSpan = lines => { const tip = lines.join('\n'); return '<span class="sf-dot" tabindex="0" role="img" data-tip="' + esc(tip) + '" data-tip-html="' + esc(lines.map(esc).join('\n')) + '" aria-label="' + esc(lines.join('; ')) + '"></span>'; };
     // the dot at the top of every branch: who made the synonymization that joins this name to the one above it, and the paper-database entry when recorded
     const dot = (n, p, dup) => {
-      if (dup || (isRankVar(n) && !(p && partOf(n).includes(p.id) && p.id !== n.rank_of)) || (n.status === 'variant_spelling' && (!p || p.id === root.id)) || (n.status === 'misspelling' && !swapOf.has(n.id)) || swapKid.has(n.id)) return '';   // same taxon as the name above: nothing was synonymized
+      if (dup || (isRankVar(n) && !(p && partOf(n).includes(p.id) && p.id !== n.rank_of)) || (n.status === 'variant_spelling' && (!p || p.id === root.id)) || (n.status === 'misspelling' && !swapOf.has(n.id) && !n.dot_text) || swapKid.has(n.id)) return '';   // same taxon as the name above: nothing was synonymized
       // each line is plain text plus, where a paper-database id is recorded, the author / year as a link (same arrow-box link as the Authority row)
       const lines = [], htmls = [];
       const add = (prefix, by, cite, suffix) => { lines.push(prefix + (by || '') + (suffix || '')); htmls.push(esc(prefix) + (by ? citeHTML(by, cite) : '') + esc(suffix || '')); };
@@ -1601,7 +1744,7 @@ footer {
       const hasKids = k => (kidsMap.get(k.id) || []).length > 0;
       const out = rest.filter(k => !hasKids(k)).map(k => ({ n: k })).concat(rest.filter(hasKids).map(k => ({ n: k })));
       // when the name appears again as its own leaf (Melissodes rustica below its synonyms), its original description hangs below that leaf, not beside it
-      const needDup = !n.no_own_leaf && (juniors.get(n.id) || []).length && !(own && isRankVar(own) && !(latKids.get(n.id) || []).length) && !onlyOwn(n) && (!own || (latKids.get(n.id) || []).length || (lowKids.get(n.id) || []).length || (hub && n === hub && ks.some(k => k !== own && !isRankVar(k))));   // the variant spelling heading the tree gets its own leaf only when other names hang below it
+      const needDup = !n.no_own_leaf && (juniors.get(n.id) || []).length && !(own && isRankVar(own) && !(latKids.get(n.id) || []).length) && !onlyOwn(n) && (!own || n.own_leaf || (latKids.get(n.id) || []).length || (lowKids.get(n.id) || []).length || (hub && n === hub && ks.some(k => k !== own && !isRankVar(k))));   // the variant spelling heading the tree gets its own leaf only when other names hang below it
       if (own && !needDup) out.push({ n: own });
       if (needDup) out.push({ n: n, dup: true, own: own || null });
       return out;
@@ -1658,7 +1801,7 @@ footer {
     const place = (p, x0, y, bar) => {                                    // x0 = left edge of this subtree, y = top of its label
       const cx = x0 + p.leftW + p.lowW + p.cOff, n = p.n;
       const bx0 = cx - p.l1 / 2;
-      if (!p.o.dup && !p.o.lat && !p.o.left && !p.o.low) posOf.set(n.id, { cx: cx, y: y, l1: p.l1 });
+      if (!p.o.dup && !p.o.left && !p.o.low) posOf.set(n.id, { cx: cx, y: y, l1: p.l1 });
       out.push('<g class="sf-tr-lab' + (p.here ? ' sf-tr-here' : '') + '">'
         + '<text class="sf-tr-nm' + (noMenu(n) ? ' sf-tr-plain" style="cursor:default;text-decoration:none"' : '" role="link" tabindex="0" data-jump="' + esc(n.id) + '"') + ' x="' + bx0.toFixed(1) + '" y="' + (y + 15) + '" font-size="' + NM + '" font-style="italic"' + (p.here ? ' font-weight="600"' : '') + '>' + (noMenu(n) ? '' : '<title>Show this name</title>') + esc(p.nmTxt) + '</text>');
       let bx = bx0 + p.nmW + GAP;
@@ -1902,7 +2045,7 @@ footer {
     const xfer = !isValid ? transferBy(t) : '';
     const shown = isValid ? t : (acc || t);                       // the taxon whose image is displayed
     const subIds = new Set(subs.filter(x => x.status === 'valid').map(x => x.id));
-    let others = isValid ? data.names.filter(n => (n.valid_id === t.id || subIds.has(n.valid_id) || partOf(n).includes(t.id)) && (!subs.includes(n) || partOf(n).includes(t.id)) && !(n.subspecies && n.status === 'variant_spelling' && n.valid_id !== t.id)) : [];
+    let others = isValid ? data.names.filter(n => (n.valid_id === t.id || subIds.has(n.valid_id) || partOf(n).includes(t.id)) && (!subs.includes(n) || n.list_as_synonym === true || partOf(n).includes(t.id)) && !(n.subspecies && n.status === 'variant_spelling' && n.valid_id !== t.id)) : [];
     // Non-accepted names carry synonyms too. A variant spelling (e.g. Melissodes druriella) lists the same names as its accepted name;
     // any other non-accepted name (e.g. Melissodes rustica) lists the names an author synonymized with it (transfer_valid_id / earlier_synonymy).
     let othersMode = 'valid', othersBase = t.id;
@@ -1912,7 +2055,7 @@ footer {
         othersBase = acc.id;
         // the same names as the accepted name's own pop-up lists, including its subspecies-rank synonyms (Melissodes menuacha vernonensis)
         const accSubs = kids.get(acc.id) || [], accSubIds = new Set(accSubs.filter(x => x.status === 'valid').map(x => x.id));
-        others = data.names.filter(n => n.id !== t.id && (n.valid_id === acc.id || accSubIds.has(n.valid_id) || partOf(n).includes(acc.id)) && (!accSubs.includes(n) || partOf(n).includes(acc.id)) && !(n.subspecies && n.status === 'variant_spelling' && n.valid_id !== acc.id));
+        others = data.names.filter(n => n.id !== t.id && (n.valid_id === acc.id || accSubIds.has(n.valid_id) || partOf(n).includes(acc.id)) && (!accSubs.includes(n) || n.list_as_synonym === true || partOf(n).includes(acc.id)) && !(n.subspecies && n.status === 'variant_spelling' && n.valid_id !== acc.id));
       } else if (followers.length) { others = followers; othersMode = 'followers'; }
     }
     // a species-rank name (not a subspecies) whose accepted name is a nominotypical subspecies (Macrocera bimaculata -> M. b. bimaculatus) belongs to the species:
@@ -2039,7 +2182,7 @@ footer {
       return h + '.' + (a && !isRankVar(k) ? ' Now a ' + esc(statusName(k.status)) + ' of <i>' + nameLink(a) + '</i>.' : '');   // a previous rank is already described by the line above
     };
     if (vk.length) long.push([CARD('subspecies', 'Subspecies'), vk.map(x => '<i>' + nameLink(x) + '</i>').join('; ')]);
-    if (pk.length) long.push([CARD('previous_subspecies', 'Previous subspecies'), pk.map((x, i) => '<span class="sf-hist' + (pk.length > 1 ? ' sf-hist-n' : '') + '">' + (pk.length > 1 ? '<span class="sf-hist-no">' + (i + 1) + '.</span> ' : '') + '<i>' + nameLink(x) + '</i> — ' + mdInline(x.notes || '') + '</span>').join('')]);   // each such subspecies' notes, flagged with previous_subspecies: true in species.js
+    if (pk.length) long.push([CARD('previous_subspecies', 'Previous subspecies'), pk.map((x, i) => '<span class="sf-hist' + (pk.length > 1 ? ' sf-hist-n' : '') + '">' + (pk.length > 1 ? '<span class="sf-hist-no">' + (i + 1) + '.</span> ' : '') + '<i>' + nameLink(x) + '</i> — ' + mdInline(x.parent_note || x.notes || '') + '</span>').join('')]);   // each such subspecies' notes, flagged with previous_subspecies: true in species.js
     if (ik.length) long.push([CARD('historical_subspecies', 'Subspecies names (not currently recognised)'), ik.map((x, i) => '<span class="sf-hist' + (ik.length > 1 ? ' sf-hist-n' : '') + '">' + (ik.length > 1 ? '<span class="sf-hist-no">' + (i + 1) + '.</span> ' : '') + '<i>' + nameLink(x) + '</i> — ' + histOf(x) + '</span>').join('')]);
     // Each name carries the same badges as in the synonymy tree (S senior synonym, J junior synonym, PC previous combination, NC new combination,
     // VS variant spelling ...), so a name is described by its own relations: Macrocera philadelphica is a junior synonym of Melissodes pensylvanica,
@@ -2087,6 +2230,7 @@ footer {
     const typeParts = ['holotype', 'lectotype', 'allotype', 'paratypes', 'paratypes2'].map(typeBlock).filter(Boolean);
     // Type material is deliberately not shown in the pop-up (too much detail). To show it again, restore:
     // if (typeParts.length) long.push([CARD('type_material', 'Type material'), typeParts.join('<br><br>')]);
+    if (hasSexes(t) || (t.status !== 'valid' && !foreignAccepted(acc || t))) long.push([SX().row_label || 'Sexes described', sexLinesHTML(t)]);   // every taxon, not only accepted names
     if (noteHtml) long.push(['Notes', noteHtml]);
     curShortHtml = rows;
     curLong = long;
@@ -2103,7 +2247,7 @@ footer {
     modalReturnFocus = trigger || null;
     if (!fromHistory && !(curModalId === id && !modal.hidden)) {
       modalDepth++;
-      try { history.pushState({ sfModal: id, d: modalDepth }, ''); } catch (err) { modalDepth--; }
+      try { history.pushState({ sfModal: id, d: modalDepth }, '', menuURL(id)); } catch (err) { modalDepth--; }
     }
     curModalId = id;
     modal.hidden = false;
@@ -2291,6 +2435,10 @@ footer {
       try { localStorage.setItem(PARENT_KEY, showParents ? '1' : '0'); } catch (err) { /* not remembered */ }
       render();
     }
+    if (e.target.id === 'sexToggle') {
+      grid.classList.toggle('sf-sexes', e.target.checked);
+      try { localStorage.setItem(SEX_KEY, e.target.checked ? '1' : '0'); } catch (err) { /* not remembered */ }
+    }
     if (e.target.id === 'colorToggle') {
       applyColor(e.target.checked);
       try { localStorage.setItem(COLOR_KEY, e.target.checked ? '1' : '0'); } catch (err) { /* not remembered */ }
@@ -2351,7 +2499,7 @@ footer {
   function jumpTo(id) {
     const rec = byId.get(id);
     if (!rec) return;
-    GROUPS.forEach(g => { if (state[g.key].size && !g.get(rec).some(v => state[g.key].has(v))) state[g.key] = new Set(); });
+    GROUPS.forEach(g => { if (state[g.key].size && !grpOk(g, rec)) state[g.key] = new Set(); });
     setMode('binomen');
     searchInput.value = rec.name;
     setSort('relevance');
@@ -2372,7 +2520,14 @@ footer {
   // Reloading (or returning to the page) while a pop-up's history entry is current: show that pop-up again.
   const st0 = history.state;
   if (st0 && st0.sfModal && byId.has(st0.sfModal)) { modalDepth = st0.d || 1; openDetail(st0.sfModal, null, true); }
-  else if (st0 && st0.sfModal) { try { history.replaceState(null, ''); } catch (err) { /* ignore */ } }
+  else {
+    // Arriving on a link like ?menu=melissodes-agilis (or an old/unknown pop-up entry): make this entry the plain page,
+    // then open the pop-up on top of it exactly as a click would, so Close and Back behave normally.
+    const want = new URLSearchParams(location.search).get('menu');
+    const wantId = want && (byId.has(want) ? want : byId.has(want.toLowerCase()) ? want.toLowerCase() : null);
+    if (want || (st0 && st0.sfModal)) { try { history.replaceState(null, '', menuURL(null)); } catch (err) { /* ignore */ } }
+    if (wantId) openDetail(wantId, null);
+  }
 })();
 </script>
 </body>
