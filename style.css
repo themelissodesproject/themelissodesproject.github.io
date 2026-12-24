@@ -164,7 +164,7 @@ body {
 }
 
 
-#search-item:not(:placeholder-shown) ~ .container {
+.search-box:has(#search-item:not(:placeholder-shown)) ~ .container {
   opacity: 1;
   max-height: 100px;
 }
@@ -336,6 +336,3 @@ body {
     margin-top: 2px;
   }
 }
-
-
-    

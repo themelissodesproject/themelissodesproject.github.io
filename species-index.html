@@ -146,11 +146,6 @@ body {
     
     .filters {
       margin: 10px auto;
-      padding: 12px 16px;
-      background: rgb(251, 251, 250);
-      border-style: solid;
-      border-color: #F3F4F5;
-      border-width: 1.5px;
       font-size: 0.95rem;
     }
 
@@ -276,6 +271,13 @@ footer {
       .sf-row .sf-trash { grid-column: 1 / -1; width: 100%; margin-left: 0; padding: 8px; }
       .sf-menu { min-width: 0; width: max-content; max-width: calc(100vw - 80px); }   /* never wider than fits when it opens leftwards from the right-hand column */
     }
+    /* wider screens: compact buttons on one row, spread to line up with both ends of the search bar */
+    @media (min-width: 701px) {
+      .sf-row { justify-content: space-between; gap: 6px; }
+      .sf-row .sf-dd-btn { gap: 5px; padding: 6px 8px; font-size: 0.82rem; white-space: nowrap; }
+      .sf-row .sf-dd-btn .sf-sel:not([hidden]) + .sf-caret { display: none; }
+      .sf-row .sf-trash { margin-left: 0; }
+    }
     .sf-preset { display: block; width: 100%; padding: 7px 14px; font-size: 0.9rem; text-align: left; color: #222; background: none; border: none; cursor: pointer; }
     .sf-preset:hover { background: #F3F4F5; }
     .sf-preset small { display: block; font-size: 0.75rem; color: #777; }
@@ -306,7 +308,7 @@ footer {
     #sortDd .dropdown-panel::-webkit-scrollbar-thumb { background: #d3d3d3; border-radius: 6px; }
     .sf-chips { display: flex; flex-wrap: wrap; gap: 6px; }
     .sf-chips:not(:empty) { margin-top: 10px; }
-    .sf-chip { padding: 3px 10px; font-size: 0.8rem; color: #222; background: #F3F4F5; border: 1px solid #ccc; border-radius: 999px; cursor: pointer; }
+    .sf-chip { padding: 5px 12px; font-size: 0.8rem; color: #222; background: #F3F4F5; font-weight: 600; border: none; border-radius: 8px; cursor: pointer; }
     .sf-chip:hover { background: #e4e5e6; }
     .sf-xlink { text-decoration: underline; cursor: pointer; }
     .sf-xlink:hover { color: #000; }
@@ -973,6 +975,7 @@ footer {
       if (a) cs = cs.concat(sexCites(a, k).filter(c => c.name_id === n.id));
       if (depth < 4) [n.original_id, n.spelling_of, n.rank_of].filter(Boolean).forEach((bid, j) => {
         const b = byId.get(bid); if (!b || b === n) return;
+        if (n.status === 'previous_rank' && (own === false || (own === true && sexCites(n, k).length))) return;   // what is recorded for the name at this rank stands alone: later descriptions of the raised name do not carry back to it
         const comb = bid === n.original_id;   // a later combination is the same name moved to another genus: it takes over EVERY entry of the name it was made from
         const i = sexInfo(b, k, depth + 1, !comb);
         i.cs.filter(c => comb || b.status !== 'valid' || !c.name_id || c.name_id === b.id)
@@ -1207,9 +1210,22 @@ footer {
     });
   }
 
+  // The total counts the names that belong in this genus' index:
+  //  - a species accepted in the project genus counts every name it has, including the names it was described under in other genera (Macrocera rustica);
+  //  - a species described in the project genus but now accepted elsewhere (Eucera atriventris) counts only its names in the project genus (Melissodes atriventris).
+  //    Its accepted name and the later combinations in other genera (Eucera, Synhalonia, Tetralonia ...) are not counted.
+  let nameTotal = null;
+  function countNames() {
+    if (nameTotal !== null) return nameTotal;
+    const G = data.genus && data.genus.name;
+    const acceptedOf = n => { let x = n, i = 0; while (x.valid_id && byId.get(x.valid_id) && i++ < 10) x = byId.get(x.valid_id); return x; };
+    nameTotal = data.names.filter(n => acceptedOf(n).genus === G || n.genus === G).length;
+    return nameTotal;
+  }
+
   function updateToolbar(shown) {
     document.getElementById('sfSummary').innerHTML =
-      'Showing <b>' + shown + '</b> of ' + data.names.length + ' names';
+      'Showing <b>' + shown + '</b> of ' + countNames() + ' names';
     const chips = [];
     GROUPS.forEach(g => state[g.key].forEach(v => {
       const o = g.opts.find(x => x.v === v);
