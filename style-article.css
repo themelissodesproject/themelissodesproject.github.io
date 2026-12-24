@@ -47,7 +47,7 @@
     margin-bottom: 20px!important;
     border-style: solid!important;
     border-color: #F3F4F5!important;
-    border-width: 1px!important;
+    border-width: 1.5px!important;
   }
 
  .page::-webkit-scrollbar{
@@ -297,7 +297,7 @@ body {
       background-color: white;
       border-style: solid;
       border-color: #F3F4F5;
-      border-width: 1px;
+      border-width: 1.5px;
     }
 .banner {
       font-size: 1.63rem;
@@ -341,7 +341,7 @@ body {
     margin-bottom: 20px;
     border-style: solid;
     border-color: #F3F4F5;
-    border-width: 1px;
+    border-width: 1.5px;
 }
 
  .page::-webkit-scrollbar{
