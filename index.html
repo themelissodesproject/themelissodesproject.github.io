@@ -52,6 +52,15 @@
   </script>
 
   <link rel="stylesheet" href="style.css">
+  <style>
+  /* Search box with clear (x) button, matching the Species Index */
+  .search-box { position: relative; display: block; width: 100%; }
+  .search-box input { padding-right: 40px !important; }
+  .search-clear { position: absolute; top: 50%; right: 8px; transform: translateY(-50%); width: 24px; height: 24px; margin: 0; padding: 0; font-size: 0.95rem; line-height: 24px; text-align: center; color: #777; background: none; border: none; border-radius: 50%; cursor: pointer; }
+  .search-clear:hover { color: #222; background: #F3F4F5; }
+  .search-clear[hidden] { display: none; }
+  #search-item { width: 100%; padding: 12px 16px; font-size: 1rem; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; }
+  </style>
 </head>
 <body>
   <div class="container">
@@ -88,7 +97,7 @@
     <section class="search-bar">
           <form onsubmit="return false;">
             <div class="search-wrapper">
-            <input type="text" name="" id="search-item" placeholder="Search Article Database..." autocomplete="off">
+            <span class="search-box"><input type="text" name="" id="search-item" placeholder="Search Article Database..." autocomplete="off"><button type="button" class="search-clear" aria-label="Clear search" title="Clear search" hidden>✕</button></span>
             <section class="container" id="results-container">
         <div class="page-list" id="page-list"></div>
         </section>
@@ -180,6 +189,7 @@
       let t = n.valid_id ? byId.get(n.valid_id) : n;
       if (!t) continue;
       if (t.rank === 'subspecies') { t = parentSpecies(t); if (!t) continue; }
+      if (t.genus !== data.genus.name) continue;   // only Melissodes species, including hits on their synonyms
       if (subs && subs.length && !subs.includes(t.subgenus)) continue;
       const prev = hits.get(t.id);
       // Keep the best match per species: higher score, then a valid name over a synonym/variant spelling
@@ -198,13 +208,14 @@
 
   const cardHTML = (t, syn) => {
     const href = pageFor(t);
-    const title = esc(syn ? syn.name : t.name);   // a synonym hit shows the name that was matched, with the valid name beneath it
+    const title = esc(t.name);   // the card is always the accepted species; a matched synonym is listed beneath it
+    const synLabel = syn ? statusLabel(syn.status).replace(/^./, c => c.toUpperCase()) : '';
     const sub = t.common_name || (t.status === 'valid' ? 'Subgenus ' + subgenusName(t.subgenus) : statusLabel(t.status));
     return '<div class="page">' +
       '<img src="' + esc(t.image || 'img/Media Unavailable.png') + '" alt="' + title + '">' +
       '<div class="p-details">' +
       (href ? '<a href="' + esc(href) + '"><h2>' + title + '</h2></a>' : '<h2>' + title + '</h2>') +
-      (syn ? '<h3>Valid name: ' + esc(t.name) + '</h3>' : '') +
+      (syn ? '<h3>' + esc(synLabel) + ': <i>' + esc(syn.name) + '</i></h3>' : '') +
       '<h3>' + esc(sub) + '</h3>' +
       '</div></div>';
   };
@@ -239,6 +250,23 @@
     validSpecies().filter(n => n.rank === 'species' && n.genus === data.genus.name).length;
   input.addEventListener('input', render);
   render();
+})();
+</script>
+<script>
+(function () {
+  var input = document.querySelector('.search-box input'), btn = document.querySelector('.search-clear');
+  if (!input || !btn) return;
+  function sync() { btn.hidden = !input.value; }
+  input.addEventListener('input', sync);
+  btn.addEventListener('click', function () {
+    input.value = '';
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    sync();
+    input.focus();
+  });
+  sync();
+  document.addEventListener('DOMContentLoaded', sync);
+  window.addEventListener('load', sync);
 })();
 </script>
 </body>
