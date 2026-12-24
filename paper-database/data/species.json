@@ -1,5 +1,210 @@
 [
   {
+    "id": "ancyloscelis-apiformis",
+    "name": "Ancyloscelis apiformis",
+    "color": "hsl(28, 46%, 38%)"
+  },
+  {
+    "id": "anthophorula-pygmaea",
+    "name": "Anthophorula pygmaea",
+    "color": "hsl(10, 46%, 38%)"
+  },
+  {
+    "id": "diadasia-afflicta",
+    "name": "Diadasia afflicta",
+    "color": "hsl(62, 46%, 38%)"
+  },
+  {
+    "id": "diadasia-australis",
+    "name": "Diadasia australis",
+    "color": "hsl(245, 46%, 38%)"
+  },
+  {
+    "id": "diadasia-bituberculata",
+    "name": "Diadasia bituberculata",
+    "color": "hsl(255, 46%, 38%)"
+  },
+  {
+    "id": "diadasia-diminuta",
+    "name": "Diadasia diminuta",
+    "color": "hsl(32, 46%, 38%)"
+  },
+  {
+    "id": "diadasia-enavata",
+    "name": "Diadasia enavata",
+    "color": "hsl(163, 46%, 38%)"
+  },
+  {
+    "id": "diadasia-nigrifrons",
+    "name": "Diadasia nigrifrons",
+    "color": "hsl(250, 46%, 38%)"
+  },
+  {
+    "id": "diadasia-olivacea",
+    "name": "Diadasia olivacea",
+    "color": "hsl(318, 46%, 38%)"
+  },
+  {
+    "id": "epimelissodes-aegis",
+    "name": "Epimelissodes aegis",
+    "color": "hsl(308, 46%, 38%)"
+  },
+  {
+    "id": "epimelissodes-albocollaris",
+    "name": "Epimelissodes albocollaris",
+    "color": "hsl(131, 46%, 38%)"
+  },
+  {
+    "id": "epimelissodes-atripes",
+    "name": "Epimelissodes atripes",
+    "color": "hsl(266, 46%, 38%)"
+  },
+  {
+    "id": "epimelissodes-comanche",
+    "name": "Epimelissodes comanche",
+    "color": "hsl(118, 46%, 38%)"
+  },
+  {
+    "id": "epimelissodes-comptus",
+    "name": "Epimelissodes comptus",
+    "color": "hsl(228, 46%, 38%)"
+  },
+  {
+    "id": "epimelissodes-cressonii",
+    "name": "Epimelissodes cressonii",
+    "color": "hsl(353, 46%, 38%)"
+  },
+  {
+    "id": "epimelissodes-duplocinctus",
+    "name": "Epimelissodes duplocinctus",
+    "color": "hsl(122, 46%, 38%)"
+  },
+  {
+    "id": "epimelissodes-grandissimus",
+    "name": "Epimelissodes grandissimus",
+    "color": "hsl(276, 46%, 38%)"
+  },
+  {
+    "id": "epimelissodes-helianthelli",
+    "name": "Epimelissodes helianthelli",
+    "color": "hsl(58, 46%, 38%)"
+  },
+  {
+    "id": "epimelissodes-machaerantherae",
+    "name": "Epimelissodes machaerantherae",
+    "color": "hsl(262, 46%, 38%)"
+  },
+  {
+    "id": "epimelissodes-minimus",
+    "name": "Epimelissodes minimus",
+    "color": "hsl(253, 46%, 38%)"
+  },
+  {
+    "id": "epimelissodes-nevadensis",
+    "name": "Epimelissodes nevadensis",
+    "color": "hsl(219, 46%, 38%)"
+  },
+  {
+    "id": "epimelissodes-nitidus",
+    "name": "Epimelissodes nitidus",
+    "color": "hsl(239, 46%, 38%)"
+  },
+  {
+    "id": "epimelissodes-obliquus",
+    "name": "Epimelissodes obliquus",
+    "color": "hsl(329, 46%, 38%)"
+  },
+  {
+    "id": "epimelissodes-petulcus",
+    "name": "Epimelissodes petulcus",
+    "color": "hsl(288, 46%, 38%)"
+  },
+  {
+    "id": "epimelissodes-sabinensis",
+    "name": "Epimelissodes sabinensis",
+    "color": "hsl(259, 46%, 38%)"
+  },
+  {
+    "id": "epimelissodes-texanus",
+    "name": "Epimelissodes texanus",
+    "color": "hsl(66, 46%, 38%)"
+  },
+  {
+    "id": "eucera-actuosa",
+    "name": "Eucera actuosa",
+    "color": "hsl(43, 46%, 38%)"
+  },
+  {
+    "id": "eucera-belfragei",
+    "name": "Eucera belfragei",
+    "color": "hsl(106, 46%, 38%)"
+  },
+  {
+    "id": "eucera-californica",
+    "name": "Eucera californica",
+    "color": "hsl(357, 46%, 38%)"
+  },
+  {
+    "id": "eucera-dubitata",
+    "name": "Eucera dubitata",
+    "color": "hsl(286, 46%, 38%)"
+  },
+  {
+    "id": "eucera-edwardsii",
+    "name": "Eucera edwardsii",
+    "color": "hsl(230, 46%, 38%)"
+  },
+  {
+    "id": "eucera-frater",
+    "name": "Eucera frater",
+    "color": "hsl(327, 46%, 38%)"
+  },
+  {
+    "id": "eucera-fulvitarsis",
+    "name": "Eucera fulvitarsis",
+    "color": "hsl(150, 46%, 38%)"
+  },
+  {
+    "id": "eucera-fulvohirta",
+    "name": "Eucera fulvohirta",
+    "color": "hsl(242, 46%, 38%)"
+  },
+  {
+    "id": "eucera-intermedia",
+    "name": "Eucera intermedia",
+    "color": "hsl(247, 46%, 38%)"
+  },
+  {
+    "id": "eucera-lepida",
+    "name": "Eucera lepida",
+    "color": "hsl(192, 46%, 38%)"
+  },
+  {
+    "id": "eucera-speciosa",
+    "name": "Eucera speciosa",
+    "color": "hsl(133, 46%, 38%)"
+  },
+  {
+    "id": "eucera-stretchii",
+    "name": "Eucera stretchii",
+    "color": "hsl(154, 46%, 38%)"
+  },
+  {
+    "id": "eucera-suavis",
+    "name": "Eucera suavis",
+    "color": "hsl(308, 46%, 38%)"
+  },
+  {
+    "id": "florilegus-condignus",
+    "name": "Florilegus condignus",
+    "color": "hsl(9, 46%, 38%)"
+  },
+  {
+    "id": "martinapis-luteicornis",
+    "name": "Martinapis luteicornis",
+    "color": "hsl(203, 46%, 38%)"
+  },
+  {
     "id": "melissodes-ablusus",
     "name": "Melissodes ablusus",
     "color": "hsl(16, 46%, 38%)"
@@ -333,5 +538,65 @@
     "id": "melissodes-wheeleri",
     "name": "Melissodes wheeleri",
     "color": "hsl(323, 46%, 38%)"
+  },
+  {
+    "id": "melissoptila-otomita",
+    "name": "Melissoptila otomita",
+    "color": "hsl(323, 46%, 38%)"
+  },
+  {
+    "id": "peponapis-atrata",
+    "name": "Peponapis atrata",
+    "color": "hsl(209, 46%, 38%)"
+  },
+  {
+    "id": "ptilothrix-bombiformis",
+    "name": "Ptilothrix bombiformis",
+    "color": "hsl(285, 46%, 38%)"
+  },
+  {
+    "id": "ptilothrix-sumichrasti",
+    "name": "Ptilothrix sumichrasti",
+    "color": "hsl(269, 46%, 38%)"
+  },
+  {
+    "id": "syntrichalonia-exquisita",
+    "name": "Syntrichalonia exquisita",
+    "color": "hsl(223, 46%, 38%)"
+  },
+  {
+    "id": "tetraloniella-crenulaticornis",
+    "name": "Tetraloniella crenulaticornis",
+    "color": "hsl(127, 46%, 38%)"
+  },
+  {
+    "id": "tetraloniella-donata",
+    "name": "Tetraloniella donata",
+    "color": "hsl(147, 46%, 38%)"
+  },
+  {
+    "id": "tetraloniella-eriocarpi",
+    "name": "Tetraloniella eriocarpi",
+    "color": "hsl(44, 46%, 38%)"
+  },
+  {
+    "id": "tetraloniella-spissa",
+    "name": "Tetraloniella spissa",
+    "color": "hsl(132, 46%, 38%)"
+  },
+  {
+    "id": "thygater-aethiops",
+    "name": "Thygater aethiops",
+    "color": "hsl(45, 46%, 38%)"
+  },
+  {
+    "id": "thygater-montezuma",
+    "name": "Thygater montezuma",
+    "color": "hsl(346, 46%, 38%)"
+  },
+  {
+    "id": "xenoglossa-strenua",
+    "name": "Xenoglossa strenua",
+    "color": "hsl(165, 46%, 38%)"
   }
 ]
