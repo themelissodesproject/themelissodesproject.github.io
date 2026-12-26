@@ -69,7 +69,7 @@
   #lightbox { width: 100%; height: 100%; max-width: 100%; max-height: 100%; border: 0; padding: 48px 16px 20px; background: transparent; color: #fff; text-align: center; }
   #lightbox[open] { display: flex; flex-direction: column; align-items: center; justify-content: center; }
   #lightbox::backdrop { background: rgba(0,0,0,0.8); }
-  #lightbox img { flex: none; width: min(92vw, calc((100vh - 170px) * var(--ratio, 1.5))); height: auto; border-radius: 12px; }
+  #lightbox img { flex: none; width: min(92vw, calc((100vh - 205px) * var(--ratio, 1.5))); height: auto; border-radius: 12px; }
   #lightbox p { margin-top: 10px; }
   #lightbox a { color: #fff; text-underline-offset: 3px; }
   #lightbox button { position: fixed; top: 12px; right: 16px; display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 0; color: #fff; background: none; border: 0; outline: none; cursor: pointer; }
@@ -122,7 +122,7 @@
   .box .feature > p:last-of-type { padding-top: 8px; display: flex; align-self: end; }
   .box .feature > p:last-of-type a.link-btn { margin-top: 0; }
   #photo .frame { display: block; margin-bottom: 8px; }
-  #photo img { display: block; width: 100%; height: auto; max-height: 460px; object-fit: contain; border-radius: 5px; }
+  #photo img { display: block; width: auto; height: auto; max-width: 100%; max-height: 460px; margin: 0 auto; border-radius: 5px; }
   /* Two columns: the right one (ending in Common species) sets the height, and the picture shrinks to fit what is left. */
   @media (min-width: 701px) {
     .portal > div:first-child { contain: size; }
@@ -130,7 +130,7 @@
     #photo { flex: 1; }
     #photo-box > .bar, #photo > p { flex: none; }
     #photo .frame { position: relative; flex: 1; min-height: 0; }
-    #photo img { position: absolute; inset: 0; height: 100%; max-height: none; }
+    #photo img { position: absolute; inset: 0; margin: auto; max-height: 100%; }
   }
   /* Common species: scrolls without a scrollbar; arrow sits in the box's bottom padding */
   #common-box { position: relative; }
@@ -150,6 +150,7 @@
   .box .row { display: flex; gap: 12px; align-items: center; margin-bottom: 10px; text-decoration: none; line-height: 1.35; }
   .row img { width: 64px; height: 64px; object-fit: cover; border-radius: 5px; }
   .row small { display: block; color: #777; }
+  .row .tag { display: inline-block; padding: 0 6px; border: 1px solid currentColor; border-radius: 8px; font-size: 0.68rem; font-weight: 600; line-height: 1.4; vertical-align: middle; }
   .row:hover i { text-decoration: underline; }
   .lower { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 16px; margin-top: 16px; }
   .box .paper { margin-bottom: 12px; font-size: 0.9rem; line-height: 1.35; }
@@ -212,26 +213,18 @@
         <section class="box">
           <h2 class="bar">Featured article</h2>
           <div class="feature" id="feature">
-            <figure><img src="img/melissodes-desponsus-f-lateral.webp" alt="Melissodes desponsus"><figcaption>Photo credit: Heather Holm</figcaption></figure>
-            <p><a href="melissodes-desponsus.html"><b><i>Melissodes desponsus</i></b></a> Smith, the eastern thistle long-horned bee, is a specialized species of Nearctic bee native to, and occurring in, the eastern United States (Laberge, 1956a) and eastern portions of Canada (GBIF Secretariat 2023). Like all <i>Melissodes</i>, male <i>M. desponsus</i> have long antennae, and the females have short antennae in comparison (see "Genus" page for more information). This species resides in the subgenus M. (Eumelissodes) Laberge, and is closely related to <i>M. rivalis</i> (treated more thoroughly in “Taxonomy and Phylogeny”). Both sexes of <i>M. desponsus</i> are somewhat distinct from other M. (Eumelissodes) Laberge (besides <i>M. rivalis</i>), and the females can be distinguished by their often parallel inner eye portions, the dark brown to black hairs of inner surfaces of the hind bastitarsi, and the mostly dark brown to black pubescent bands on the terga. (Laberge, 1956; Laberge, 1961).…</p>
-            <p><a class="link-btn" href="melissodes-desponsus.html">Read the full article</a></p>
           </div>
         </section>
         <section class="box" id="photo-box">
           <h2 class="bar">Featured image</h2>
-          <!-- placeholder for local viewing; replaced by the daily photo when the page is served -->
-          <div id="photo">
-            <a class="frame" href="gallery-img.html?img=melissodes-agilis-mating-full-width.webp#agilis"><img src="img/melissodes-agilis-mating-full-width.webp" alt="Melissodes agilis mating" onerror="this.onerror=null;this.src='img/Media Unavailable.png'"></a>
-            <p><i>Melissodes agilis</i>, mating pair</p>
-          </div>
+          <div id="photo"></div>
         </section>
       </div>
       <div>
         <section class="box">
           <h2 class="bar">Latest articles</h2>
-          <a class="row" href="melissodes-agilis.html"><img src="img/Melissodes-agilis-f-lateral.webp" alt="" loading="lazy"><span><i>Melissodes agilis</i><small>Agile Long-horned Bee</small></span></a>
-          <a class="row" href="melissodes-apicatus.html"><img src="img/Melissodes-apicatus-female.webp" alt="" loading="lazy"><span><i>Melissodes apicatus</i><small>Pickerelweed Longhorn Bee</small></span></a>
-          <a class="row" href="melissodes-appressus.html"><img src="img/Melissodes-appressus-m-dorsal.webp" alt="" loading="lazy"><span><i>Melissodes appressus</i><small>Long-Horned Bee</small></span></a>
+          <!-- filled from the article dates in api/species.js -->
+          <div id="latest"></div>
         </section>
         <section class="box" id="common-box">
           <h2 class="bar">Common species</h2>
@@ -433,6 +426,20 @@
 (async () => {
   const d = window.SPECIES_DATA;
   const esc = v => String(v || '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  // Latest articles: the three species whose article was most recently created or updated (dates in species.js)
+  const isDate = v => /^\d{4}-\d{2}-\d{2}$/.test(v);
+  document.getElementById('latest').innerHTML = ((d && d.names) || []).filter(t => t.status === 'valid' && t.article).map(t => {
+    const created = isDate(t.article_created) ? t.article_created : '';
+    const updated = [].concat(t.article_updated || []).filter(isDate).sort().pop() || '';
+    return { t, date: updated > created ? updated : created, isUpdate: updated > created };
+  }).filter(x => x.date)
+    .sort((a, b) => b.date.localeCompare(a.date) || a.t.name.localeCompare(b.t.name))
+    .slice(0, 3)
+    .map(({ t, isUpdate }) => '<a class="row" href="' + esc(t.article) + '">' +
+      '<img src="' + esc(t.image || 'img/Media Unavailable.png') + '" alt="" loading="lazy">' +
+      '<span><i>' + esc(t.name) + '</i>' + (isUpdate ? ' <b class="tag">Updated</b>' : '') +
+      '<small>' + esc(t.common_name) + '</small></span></a>').join('');
+
   // Edit this list to change the species shown under "Common species"
   const COMMON = ['agilis', 'communis', 'bimaculatus', 'denticulatus', 'lupinus', 'desponsus'];
   document.getElementById('common').innerHTML = COMMON.map(ep => {
@@ -522,7 +529,8 @@
         const url = 'https://creativecommons.org/' + (slug === '0' ? 'publicdomain/zero/' : 'licenses/' + slug + '/') + version + '/';
         credit.append(el('a', Object.assign({ href: url }, out(part))));
       });
-      credit.prepend('Photo credit: ');
+      credit.prepend(/CC0|public domain/i.test(p.credit) ? 'Photo credit: ' : 'Photo credit: © ');
+      credit.className = 'credit';
       parts.push(credit);
     }
     if (source) {
@@ -653,6 +661,7 @@
   <button type="button" aria-label="Close" title="Close"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="3.2" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
   <img alt="">
   <p class="lb-text"></p>
+  <p class="lb-credit"></p>
   <p><a target="_blank" rel="noopener noreferrer">View original image</a></p>
 </dialog>
 <script>
@@ -670,6 +679,9 @@
     if (img.naturalWidth) big.style.setProperty('--ratio', img.naturalWidth / img.naturalHeight);
     const desc = [...photo.querySelectorAll(':scope > p')].find(p => !/^(Photo credit|View original)/.test(p.textContent.trim()));
     text.innerHTML = desc ? desc.innerHTML : '';
+    const credit = photo.querySelector('.credit'), shown = box.querySelector('.lb-credit');
+    shown.innerHTML = credit ? credit.innerHTML : '';
+    shown.hidden = !credit;
     const source = [...photo.querySelectorAll('p a')].find(a => a.textContent === 'View original image');
     link.parentElement.hidden = !source;
     if (source) link.href = source.href;

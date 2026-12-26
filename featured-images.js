@@ -5,7 +5,7 @@ window.FEATURED_IMAGES = [
     image: 'img/melissodes-agilis-mating-full-width.webp',
     species: 'agilis',
     description: 'A male Melissodes agilis ambushing a conspecific female in an attempt to mate.',
-    credit: 'Jane Able (CC BY-NC 4.0)',
+    credit: 'Jane Abel (CC BY-NC 4.0)',
     source: 'https://www.inaturalist.org/observations/129047357'
   },
   {
