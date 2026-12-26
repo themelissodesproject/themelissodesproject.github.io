@@ -60,6 +60,103 @@
   .search-clear:hover { color: #222; background: #F3F4F5; }
   .search-clear[hidden] { display: none; }
   #search-item { width: 100%; padding: 12px 16px; font-size: 1rem; border: 1px solid #ccc; border-radius: 6px; box-sizing: border-box; }
+  /* large faint favicon on the right of the hero */
+  .hero { position: relative; overflow: hidden; isolation: isolate; }
+  .hero::before { content: ""; position: absolute; z-index: -1; top: -20%; bottom: -20%; right: -40px; width: 480px; background: url("favicon.svg") right center / contain no-repeat; opacity: 0.13; pointer-events: none; }
+  .hero-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 8px; }
+  .hero-btns .cta-btn { padding: 0.35rem 0.8rem; font-size: 0.85rem; border-radius: 5px; }
+  /* featured image pop-up: same darkened backdrop as the Species Index */
+  #lightbox { width: 100%; height: 100%; max-width: 100%; max-height: 100%; border: 0; padding: 48px 16px 20px; background: transparent; color: #fff; text-align: center; }
+  #lightbox[open] { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  #lightbox::backdrop { background: rgba(0,0,0,0.8); }
+  #lightbox img { flex: none; width: min(92vw, calc((100vh - 170px) * var(--ratio, 1.5))); height: auto; border-radius: 12px; }
+  #lightbox p { margin-top: 10px; }
+  #lightbox a { color: #fff; text-underline-offset: 3px; }
+  #lightbox button { position: fixed; top: 12px; right: 16px; display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 0; color: #fff; background: none; border: 0; outline: none; cursor: pointer; }
+  #lightbox button:hover { opacity: 0.8; }
+  /* search results: stop the search bar clipping the drop-down */
+  .find .search-bar { overflow: visible; }
+  /* mobile: show the whole hero logo, centred and fainter */
+  @media (max-width: 700px) { .hero::before { inset: 12px; width: auto; background-position: center; opacity: 0.08; } }
+  /* Latest papers: the genus article sets the height, the list scrolls inside it */
+  #papers-box { position: relative; display: flex; flex-direction: column; }
+  #papers { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; margin-bottom: 14px;
+    -webkit-mask-image: linear-gradient(to bottom, #000, #000 calc(100% - var(--fade-bottom, 0px)), transparent);
+    mask-image: linear-gradient(to bottom, #000, #000 calc(100% - var(--fade-bottom, 0px)), transparent); }
+  #papers::-webkit-scrollbar { display: none; }
+  @media (min-width: 701px) { #papers-box { contain: size; min-height: 320px; } }
+  @media (max-width: 700px) { #papers { flex: none; max-height: 260px; } }
+  .paper-hint { position: absolute; left: 0; right: 0; height: 22px; display: flex; justify-content: center; pointer-events: none; }
+  .paper-hint[hidden] { display: none; }
+  .paper-hint svg { display: block; color: #8a8a8a; animation: sf-nudge 1.8s ease-in-out infinite; }
+  @media (prefers-reduced-motion: reduce) { .paper-hint svg { animation: none; } }
+  .find .search-bar .container { background: rgba(255,255,255,0.65); backdrop-filter: blur(14px) saturate(180%); -webkit-backdrop-filter: blur(14px) saturate(180%); }
+  .find .page .p-details h3 { color: #555; }
+  html:has(#lightbox[open]) { overflow: hidden; }
+  .portal { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 16px; margin-top: 16px; align-items: stretch; }
+  .portal > div { display: flex !important; flex-direction: column; min-width: 0; }
+  .portal > div > :last-child { flex: 1; }
+  .portal > div { display: grid; gap: 16px; }
+  .box { background: #fff; border: 1.5px solid #F3F4F5; padding: 20px; line-height: 1.5; }
+  #common-box > .bar, #papers-box > .bar { margin-bottom: 0; }
+  #common, #papers { padding-top: 14px; }
+  /* outlined buttons with the square-arrow icon */
+  .box p a.link-btn, .box p a.link-btn:visited { display: inline-flex; align-items: center; gap: 8px; margin-top: 4px; padding: 6px 16px; border: 1px solid #ccc; border-radius: 8px; background: #fff; color: #222; text-decoration: none; }
+  .box p a.link-btn:hover { background: #f5f5f4; border-color: #aaa; text-decoration: none; }
+  .link-btn::after { content: ""; flex: none; width: 0.95em; height: 0.95em; background: currentColor;
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3'/%3E%3C/svg%3E") center / contain no-repeat; }
+  .box .bar { font-size: 1.45rem; font-weight: 600; line-height: 1.3; margin: 0 0 14px; padding-bottom: 8px; border-bottom: 1px solid #ddd; }
+  main.box h2:not(.bar) { font-size: 1.1rem; font-weight: 600; margin: 22px 0 6px; }
+  main.box ul { list-style: none; }
+  .about { margin-top: 16px; }
+  .box a { color: #222; text-underline-offset: 3px; }
+  .box p { margin-bottom: 10px; }
+  .feature { display: grid; grid-template-columns: 45% minmax(0, 1fr); column-gap: 16px; grid-template-rows: auto 1fr; align-content: start; align-items: start; }
+  .feature figure { grid-column: 1; grid-row: 1 / span 2; }
+  .feature img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 5px; }
+  .feature figcaption { margin-top: 4px; font-size: 0.72rem; color: #777; }
+  .feature > p { grid-column: 2; }
+  .box .feature > p { margin: 0; }
+  .box .feature > p:first-of-type { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 8; overflow: hidden; }
+  .box .feature > p:last-of-type { padding-top: 8px; display: flex; align-self: end; }
+  .box .feature > p:last-of-type a.link-btn { margin-top: 0; }
+  #photo .frame { display: block; margin-bottom: 8px; }
+  #photo img { display: block; width: 100%; height: auto; max-height: 460px; object-fit: contain; border-radius: 5px; }
+  /* Two columns: the right one (ending in Common species) sets the height, and the picture shrinks to fit what is left. */
+  @media (min-width: 701px) {
+    .portal > div:first-child { contain: size; }
+    #photo-box, #photo { display: flex; flex-direction: column; min-height: 0; }
+    #photo { flex: 1; }
+    #photo-box > .bar, #photo > p { flex: none; }
+    #photo .frame { position: relative; flex: 1; min-height: 0; }
+    #photo img { position: absolute; inset: 0; height: 100%; max-height: none; }
+  }
+  /* Common species: scrolls without a scrollbar; arrow sits in the box's bottom padding */
+  #common-box { position: relative; }
+  #common { overflow-y: auto; scrollbar-width: none; margin-bottom: 10px; }
+  #common::-webkit-scrollbar { display: none; }
+  #common { --fade-bottom: 0px;
+    -webkit-mask-image: linear-gradient(to bottom, #000, #000 calc(100% - var(--fade-bottom)), transparent);
+    mask-image: linear-gradient(to bottom, #000, #000 calc(100% - var(--fade-bottom)), transparent); }
+  #common .row:last-child { margin-bottom: 0; }
+  /* "Scroll for more" hint, same as the Species Index pop-up: a subtle arrow, with the list fading out above it */
+  #common-more { position: absolute; left: 0; right: 0; bottom: 0; height: 64px; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 6px; box-sizing: border-box; pointer-events: none; }
+  #common-more[hidden] { display: none; }
+  #common-more svg { display: block; color: #8a8a8a; animation: sf-nudge 1.8s ease-in-out infinite; }
+  @keyframes sf-nudge { 0%, 100% { transform: translateY(-2px); opacity: 0.55; } 50% { transform: translateY(3px); opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { #common-more svg { animation: none; } }
+  .box #photo p { font-size: 0.85rem; color: #555; margin-bottom: 4px; }
+  .box .row { display: flex; gap: 12px; align-items: center; margin-bottom: 10px; text-decoration: none; line-height: 1.35; }
+  .row img { width: 64px; height: 64px; object-fit: cover; border-radius: 5px; }
+  .row small { display: block; color: #777; }
+  .row:hover i { text-decoration: underline; }
+  .lower { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 16px; margin-top: 16px; }
+  .box .paper { margin-bottom: 12px; font-size: 0.9rem; line-height: 1.35; }
+  .paper small { display: block; color: #777; }
+  @media (max-width: 700px) { .lower { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 700px) { .portal { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 450px) { .feature { display: block; } .feature figure { margin-bottom: 10px; } }
   </style>
 </head>
 <body>
@@ -83,7 +180,11 @@
      <section class="hero">
       <h1>Welcome to The Melissodes Project</h1>
       <p>An online resource dedicated to <i>Melissodes</i> bees.</p>
-      <a href="species-index.html" class="cta-btn">Explore Species</a>
+      <div class="hero-btns">
+        <a href="species-index.html" class="cta-btn" id="random-article">Read an Article</a>
+        <a href="species-index.html" class="cta-btn">Explore Taxonomy</a>
+        <a href="gallery-menu.html" class="cta-btn">View Images</a>
+      </div>
     </section>
 
     
@@ -93,7 +194,7 @@
   <div><b>Figures and Diagrams</b><small>Detailed Diagnostic diagrams</small></div>
 </section>
 
-    <div class="page-bg">
+    <div class="page-bg find">
     <section class="search-bar">
           <form onsubmit="return false;">
             <div class="search-wrapper">
@@ -103,9 +204,67 @@
         </section>
         </div>
         </form>
+    </section>
+    </div>
 
-    <main>
-      <h2>About the Project</h2>
+    <div class="portal">
+      <div>
+        <section class="box">
+          <h2 class="bar">Featured article</h2>
+          <div class="feature" id="feature">
+            <figure><img src="img/melissodes-desponsus-f-lateral.webp" alt="Melissodes desponsus"><figcaption>Photo credit: Heather Holm</figcaption></figure>
+            <p><a href="melissodes-desponsus.html"><b><i>Melissodes desponsus</i></b></a> Smith, the eastern thistle long-horned bee, is a specialized species of Nearctic bee native to, and occurring in, the eastern United States (Laberge, 1956a) and eastern portions of Canada (GBIF Secretariat 2023). Like all <i>Melissodes</i>, male <i>M. desponsus</i> have long antennae, and the females have short antennae in comparison (see "Genus" page for more information). This species resides in the subgenus M. (Eumelissodes) Laberge, and is closely related to <i>M. rivalis</i> (treated more thoroughly in “Taxonomy and Phylogeny”). Both sexes of <i>M. desponsus</i> are somewhat distinct from other M. (Eumelissodes) Laberge (besides <i>M. rivalis</i>), and the females can be distinguished by their often parallel inner eye portions, the dark brown to black hairs of inner surfaces of the hind bastitarsi, and the mostly dark brown to black pubescent bands on the terga. (Laberge, 1956; Laberge, 1961).…</p>
+            <p><a class="link-btn" href="melissodes-desponsus.html">Read the full article</a></p>
+          </div>
+        </section>
+        <section class="box" id="photo-box">
+          <h2 class="bar">Featured image</h2>
+          <!-- placeholder for local viewing; replaced by the daily photo when the page is served -->
+          <div id="photo">
+            <a class="frame" href="gallery-img.html?img=melissodes-agilis-mating-full-width.webp#agilis"><img src="img/melissodes-agilis-mating-full-width.webp" alt="Melissodes agilis mating" onerror="this.onerror=null;this.src='img/Media Unavailable.png'"></a>
+            <p><i>Melissodes agilis</i>, mating pair</p>
+          </div>
+        </section>
+      </div>
+      <div>
+        <section class="box">
+          <h2 class="bar">Latest articles</h2>
+          <a class="row" href="melissodes-agilis.html"><img src="img/Melissodes-agilis-f-lateral.webp" alt="" loading="lazy"><span><i>Melissodes agilis</i><small>Agile Long-horned Bee</small></span></a>
+          <a class="row" href="melissodes-apicatus.html"><img src="img/Melissodes-apicatus-female.webp" alt="" loading="lazy"><span><i>Melissodes apicatus</i><small>Pickerelweed Longhorn Bee</small></span></a>
+          <a class="row" href="melissodes-appressus.html"><img src="img/Melissodes-appressus-m-dorsal.webp" alt="" loading="lazy"><span><i>Melissodes appressus</i><small>Long-Horned Bee</small></span></a>
+        </section>
+        <section class="box" id="common-box">
+          <h2 class="bar">Common species</h2>
+          <div id="common"></div>
+          <div id="common-more" aria-hidden="true" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></div>
+        </section>
+      </div>
+    </div>
+
+    <div class="lower">
+      <section class="box" id="papers-box">
+        <h2 class="bar">Latest papers</h2>
+        <!-- placeholder for local viewing; replaced from the paper database when the page is served -->
+        <div id="papers">
+          <p class="paper"><a href="paper-database.html?paper=cilla-2012">The foraging preferences of two species of Melissodes Latreille (Hymenoptera, Apidae, Eucerini) in farmed sunflower in Argentina</a><small>Cilla et al. · 2012</small></p>
+          <p class="paper"><a href="paper-database.html?paper=parker-1981">How Efficient Are Bees in Pollinating Sunflowers?</a><small>Parker · 1981</small></p>
+          <p class="paper"><a href="paper-database.html?paper=batra-1977">Nests of Centris, Melissodes, and Colletes in Guatemala (Hymenoptera: Apoidea)</a><small>Batra & Schuster · 1977</small></p>
+        </div>
+        <div class="paper-hint" id="papers-more" aria-hidden="true" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></div>
+        <p><a class="link-btn" href="paper-database.html">Browse the paper database</a></p>
+      </section>
+      <section class="box">
+        <h2 class="bar">Genus article</h2>
+        <div class="feature" id="genus">
+          <figure><img src="img/genus.webp" alt="Melissodes" onerror="this.onerror=null;this.src='img/Media Unavailable.png'"><figcaption>Photo credit: Frank Hogland</figcaption></figure>
+          <p><a href="melissodes.html"><b><i>Melissodes</i></b></a> is a genus of long-horned bees in the tribe Eucerini (family Apidae). These ground-nesting bees take their common name from the long antennae of the males. The genus is found only in the Americas. Females are solitary, dig their nests in the soil, and carry pollen on dense brushes of hair on their hind legs. Many species favor flowers in the aster family and are most active from midsummer into fall.</p>
+          <p><a class="link-btn" href="melissodes.html">Read the genus article</a></p>
+        </div>
+      </section>
+    </div>
+
+    <main class="box about">
+      <h2 class="bar">About the Project</h2>
       <p>
         The Melissodes Project is an online resource dedicated to information about the
         genus of bee <i>Melissodes</i>. This project focuses on research, taxonomy, phylogeny,
@@ -146,6 +305,7 @@
     </footer>
   </div>
 <script src="api/species.js"></script>
+<script src="featured-images.js"></script>
 <script>
 (async () => {
   const input = document.getElementById('search-item');
@@ -267,6 +427,274 @@
   sync();
   document.addEventListener('DOMContentLoaded', sync);
   window.addEventListener('load', sync);
+})();
+</script>
+<script>
+(async () => {
+  const d = window.SPECIES_DATA;
+  const esc = v => String(v || '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  // Edit this list to change the species shown under "Common species"
+  const COMMON = ['agilis', 'communis', 'bimaculatus', 'denticulatus', 'lupinus', 'desponsus'];
+  document.getElementById('common').innerHTML = COMMON.map(ep => {
+    const name = 'Melissodes ' + ep;
+    const t = (d && d.names.find(x => x.name === name)) || {};
+    return '<a class="row" href="' + esc(t.article || t.gallery || 'Temp-page.html') + '">' +
+      '<img src="' + esc(t.image || 'img/Media Unavailable.png') + '" alt="">' +
+      '<span><i>' + name + '</i><small>' + esc(t.common_name) + '</small></span></a>';
+  }).join('');
+
+  // Featured article: changes daily (at the visitor's local midnight), rotating through the accepted species
+  // in species.js that have an article. The text and photo come from that species' own article.
+  (async () => {
+    const species = d ? d.names
+      .filter(x => x.status === 'valid' && x.genus === d.genus.name && x.article)
+      .sort((a, b) => a.id.localeCompare(b.id)) : [];
+    // leave out articles that aren't uploaded yet, so a missing file doesn't make another species show twice
+    const found = await Promise.all(species.map(x => fetch(x.article, { method: 'HEAD' }).then(r => r.ok, () => false)));
+    const pool = species.filter((x, i) => found[i]);
+    const now = new Date();
+    const day = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 864e5);
+    for (let i = 0; i < pool.length; i++) {
+      const sp = pool[(day + i) % pool.length];
+      const url = sp.article;
+      try {
+        const r = await fetch(url);
+        if (!r.ok) continue;
+        const doc = new DOMParser().parseFromString(await r.text(), 'text/html');
+        const title = doc.querySelector('#top');
+        const lead = [...doc.querySelectorAll('.body-text p')].find(p => !p.closest('.species-box') && p.textContent.trim().length > 150);
+        if (!title || !lead) continue;
+        const authEl = title.querySelector('.title-auth');
+        const auth = authEl ? authEl.textContent.trim() : '';
+        if (authEl) authEl.remove();
+        const name = title.textContent.trim();
+        // the article must be for this species: match its data-taxon id (or its heading, if it has no id yet)
+        const tag = doc.querySelector('[data-taxon]');
+        if (tag ? tag.dataset.taxon !== sp.id : name.replace(/\s+/g, ' ') !== sp.name) { console.warn('Featured article: ' + url + ' does not match ' + sp.id); continue; }
+        let text = lead.textContent.replace(/\s+/g, ' ').trim();
+        if (text.length > 900) text = text.slice(0, 900).replace(/\s+\S*$/, '').replace(/[\s,;:(]+$/, '') + '\u2026';
+        const img = doc.querySelector('.species-img img');
+        const credit = doc.querySelector('.species-box .photo-credit');
+        document.getElementById('feature').innerHTML =
+                    (img ? '<figure><img src="' + esc(img.getAttribute('src')) + '" alt="' + esc(name) + '"><figcaption>' + esc(credit && credit.textContent.trim()) + '</figcaption></figure>' : '') +
+          '<p>' + esc(text).replace(/\b(Melissodes|M\. [a-z]+)/g, '<i>$1</i>').replace('<i>Melissodes</i>' + esc(name.slice(10)), '<a href="' + esc(url) + '"><b><i>' + esc(name) + '</i></b></a>') + '</p>' +
+          '<p><a class="link-btn" href="' + esc(url) + '">Read the full article</a></p>';
+        return;
+      } catch (e) { console.error('Featured article', url, e); }
+    }
+  })();
+})();
+</script>
+<script>
+// Featured image: the next photo from featured-images.js each day (at the visitor's local midnight).
+(async () => {
+  const loads = src => new Promise(done => { const i = new Image(); i.onload = () => done(true); i.onerror = () => done(false); i.src = src; });
+  const photos = (window.FEATURED_IMAGES || []).filter(p => p && p.image);
+  const n = photos.length;
+  const now = new Date();
+  const day = Math.floor(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 864e5);
+  for (let i = 0; i < n; i++) {
+    const p = photos[(day + i) % n];
+    if (!await loads(p.image)) { console.warn('Featured image: could not load ' + p.image); continue; }
+    const el = (tag, props) => Object.assign(document.createElement(tag), props);
+    const out = text => ({ target: '_blank', rel: 'noopener noreferrer', textContent: text });
+    const source = /^https?:/i.test(p.source || '') ? p.source : '';
+
+    const picture = el('img', { src: p.image, alt: p.description || '' });
+    const href = p.species ? 'gallery-img.html?img=' + encodeURIComponent(p.image.split('/').pop()) + '#' + encodeURIComponent(p.species) : source;
+    const frame = el(href ? 'a' : 'span', href ? { href } : {});
+    frame.className = 'frame';
+    frame.append(picture);
+    const parts = [frame];
+
+    if (p.description) {
+      const d = el('p', { textContent: p.description });
+      d.innerHTML = d.innerHTML.replace(/Melissodes( [a-z]+)?|M\. [a-z]+/g, '<i>$&</i>');
+      parts.push(d);
+    }
+    if (p.credit) {
+      // "(CC BY 4.0)" and similar become links to the licence
+      const credit = el('p', {});
+      p.credit.split(/(\(CC[-\sA-Z0]*?\s+[0-9.]+\))/i).forEach((part, k) => {
+        if (!(k % 2)) { credit.append(part); return; }
+        const [, code, version] = part.match(/\((CC.*?)\s+([0-9.]+)\)/i);
+        const slug = code.replace(/^CC[-\s]*/i, '').trim().replace(/\s+/g, '-').toLowerCase();
+        const url = 'https://creativecommons.org/' + (slug === '0' ? 'publicdomain/zero/' : 'licenses/' + slug + '/') + version + '/';
+        credit.append(el('a', Object.assign({ href: url }, out(part))));
+      });
+      credit.prepend('Photo credit: ');
+      parts.push(credit);
+    }
+    if (source) {
+      const link = el('p', {});
+      link.append(el('a', Object.assign({ href: source }, out('View original image'))));
+      parts.push(link);
+    }
+    document.getElementById('photo').replaceChildren(...parts);
+    return;
+  }
+})();
+</script>
+<script>
+// Latest papers: the 15 newest by publication year in the database's built catalog (see build.py)
+(async () => {
+  try {
+    const r = await fetch('paper-database/data/catalog.json');
+    if (!r.ok) throw new Error(r.status);
+    const list = (await r.json()).filter(x => x.title && x.year);
+    if (!list.length) return;
+    list.sort((a, b) => b.year - a.year || String(b.added_date || '').localeCompare(String(a.added_date || '')) || a.title.localeCompare(b.title));
+    document.getElementById('papers').replaceChildren(...list.slice(0, 15).map(x => {
+      const p = Object.assign(document.createElement('p'), { className: 'paper' });
+      const a = Object.assign(document.createElement('a'), { href: 'paper-database.html?paper=' + encodeURIComponent(x.id), textContent: x.title });
+      // authors are stored as "Last, First"
+      const who = (x.authors || []).map(n => n.split(',')[0]);
+      const names = who.length > 2 ? who[0] + ' et al.' : who.join(' & ');
+      p.append(a, Object.assign(document.createElement('small'), { textContent: [names, x.year].filter(Boolean).join(' · ') }));
+      return p;
+    }));
+  } catch (e) { console.warn('Latest papers: showing the placeholder list', e); }
+})();
+
+// Genus article: opening paragraph and picture read from melissodes.html
+(async () => {
+  try {
+    const r = await fetch('melissodes.html');
+    if (!r.ok) return;
+    const doc = new DOMParser().parseFromString(await r.text(), 'text/html');
+    const lead = [...doc.querySelectorAll('.body-text p, article p, main p')].find(p => !p.closest('.species-box') && p.textContent.trim().length > 150);
+    const box = document.getElementById('genus');
+    const text = box.querySelector(':scope > p');
+    if (lead) {
+      // add following paragraphs until there is enough text to fill the card and end in "..."
+      let full = '';
+      for (let el = lead; el && el.tagName === 'P' && full.length < 900; el = el.nextElementSibling) full += ' ' + el.textContent;
+      text.textContent = full.replace(/\s+/g, ' ').trim();
+      text.innerHTML = text.innerHTML.replace(/\bMelissodes\b/g, '<i>Melissodes</i>');
+    }
+    const img = doc.querySelector('.species-img img');
+    if (img) box.querySelector('img').src = img.getAttribute('src');
+    const credit = doc.querySelector('.species-box .photo-credit');
+    if (img && credit) box.querySelector('figcaption').textContent = credit.textContent.trim();
+  } catch (e) { console.error('Genus article', e); }
+})();
+</script>
+<script>
+// Cut the featured and genus text so the button ends level with the photo credit
+['feature', 'genus'].forEach(id => {
+  const box = document.getElementById(id);
+  function fit() {
+    const figure = box.querySelector('figure'), p = box.querySelectorAll(':scope > p');
+    if (p.length < 2) return;
+    if (!figure || matchMedia('(max-width: 450px)').matches) { p[0].style.webkitLineClamp = ''; return; }
+    const lines = Math.floor((figure.offsetHeight - p[1].offsetHeight) / parseFloat(getComputedStyle(p[0]).lineHeight));
+    p[0].style.webkitLineClamp = Math.max(1, lines);
+  }
+  new ResizeObserver(fit).observe(box);
+  new MutationObserver(fit).observe(box, { childList: true, subtree: true });
+  box.addEventListener('load', fit, true);
+  document.fonts.ready.then(fit);
+  fit();
+});
+</script>
+<script>
+// Common species: show 4 rows; grow only as far as needed to give the featured image enough height
+(() => {
+  const BASE_ROWS = 4;
+  const PHOTO_HEIGHT = 320;   // px the featured image should get (less if the picture is naturally shorter)
+  const list = document.getElementById('common'), more = document.getElementById('common-more');
+  const photo = document.getElementById('photo');
+  let seen = false;   // hides the arrow after reaching the bottom, until the reader is back at the top
+  const arrow = () => {
+    const above = list.scrollTop, below = list.scrollHeight - list.clientHeight - above;
+    if (above <= 4) seen = false; else if (below <= 4) seen = true;
+    more.hidden = seen || below <= 4;
+    list.style.setProperty('--fade-bottom', (below > 1 ? Math.min(48, below) : 0) + 'px');
+  };
+  function fit() {
+    const rows = list.children;
+    if (rows.length <= BASE_ROWS) { list.style.height = ''; arrow(); return; }
+    const top = list.offsetTop, end = r => r.offsetTop + r.offsetHeight - top;   // includes the space under the line
+    const base = end(rows[BASE_ROWS - 1]), full = end(rows[rows.length - 1]), at = list.scrollTop;
+    list.style.height = base + 'px';
+    const frame = photo.querySelector('.frame'), img = frame && frame.querySelector('img');
+    if (img && img.naturalWidth && matchMedia('(min-width: 701px)').matches) {
+      const want = Math.min(PHOTO_HEIGHT, frame.clientWidth * img.naturalHeight / img.naturalWidth);
+      const short = want - frame.clientHeight;
+      if (short > 0) list.style.height = Math.min(full, base + Math.ceil(short)) + 'px';
+    }
+    list.scrollTop = at;
+    arrow();
+  }
+  list.addEventListener('scroll', arrow, { passive: true });
+  const watch = new ResizeObserver(fit);
+  watch.observe(document.querySelector('.portal'));
+  watch.observe(document.getElementById('feature'));
+  new MutationObserver(fit).observe(list, { childList: true });
+  new MutationObserver(fit).observe(photo, { childList: true });
+  photo.addEventListener('load', fit, true);
+  window.addEventListener('load', fit);
+  document.fonts.ready.then(fit);
+  fit();
+})();
+</script>
+<script>
+// "Read an Article": a random accepted species that has an article in species.js
+(() => {
+  const link = document.getElementById('random-article'), d = window.SPECIES_DATA;
+  const pool = d ? d.names.filter(x => x.status === 'valid' && x.genus === d.genus.name && x.article) : [];
+  if (!pool.length) return;   // falls back to the Species Index
+  const pick = () => { link.href = pool[Math.floor(Math.random() * pool.length)].article; };
+  link.addEventListener('click', pick);
+  pick();
+})();
+</script>
+<dialog id="lightbox" aria-label="Featured image">
+  <button type="button" aria-label="Close" title="Close"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="3.2" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></button>
+  <img alt="">
+  <p class="lb-text"></p>
+  <p><a target="_blank" rel="noopener noreferrer">View original image</a></p>
+</dialog>
+<script>
+// Clicking the featured image opens it large, with its description and original link
+(() => {
+  const box = document.getElementById('lightbox'), photo = document.getElementById('photo');
+  const big = box.querySelector('img'), text = box.querySelector('.lb-text'), link = box.querySelector('a');
+  photo.addEventListener('click', e => {
+    const frame = e.target.closest('.frame');
+    if (!frame || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    const img = frame.querySelector('img');
+    big.src = img.currentSrc || img.src;
+    big.alt = img.alt;
+    if (img.naturalWidth) big.style.setProperty('--ratio', img.naturalWidth / img.naturalHeight);
+    const desc = [...photo.querySelectorAll(':scope > p')].find(p => !/^(Photo credit|View original)/.test(p.textContent.trim()));
+    text.innerHTML = desc ? desc.innerHTML : '';
+    const source = [...photo.querySelectorAll('p a')].find(a => a.textContent === 'View original image');
+    link.parentElement.hidden = !source;
+    if (source) link.href = source.href;
+    box.showModal();
+  });
+  // a click anywhere except the caption closes it (Esc also works)
+  box.addEventListener('click', e => { if (!e.target.closest('p, a')) box.close(); });
+})();
+</script>
+<script>
+// Latest papers: same scroll hints as Common species
+(() => {
+  const list = document.getElementById('papers'), down = document.getElementById('papers-more');
+  let seen = false;
+  function hints() {
+    const above = list.scrollTop, below = list.scrollHeight - list.clientHeight - above;
+    if (above <= 4) seen = false; else if (below <= 4) seen = true;
+    down.hidden = seen || below <= 4;
+    down.style.top = (list.offsetTop + list.clientHeight - 8) + 'px';
+    list.style.setProperty('--fade-bottom', (below > 1 ? Math.min(48, below) : 0) + 'px');
+  }
+  list.addEventListener('scroll', hints, { passive: true });
+  new ResizeObserver(hints).observe(list);
+  new MutationObserver(hints).observe(list, { childList: true });
+  document.fonts.ready.then(hints);
 })();
 </script>
 </body>

@@ -2257,8 +2257,8 @@ footer {
     const noPage = foreignAccepted(isValid ? t : (acc || t));
     modalActions.innerHTML = (noPage ? ''
       : isValid
-      ? '<a class="sf-m-btn" href="' + esc(linkFor(t)) + '">View species page</a>'
-      : acc ? '<a class="sf-m-btn" href="' + esc(linkFor(t)) + '">View valid species page</a>' : '');
+      ? '<a class="sf-m-btn" href="' + esc(linkFor(t)) + '">View species article</a>'
+      : acc ? '<a class="sf-m-btn" href="' + esc(linkFor(t)) + '">View valid species article</a>' : '');
 
     modalReturnFocus = trigger || null;
     if (!fromHistory && !(curModalId === id && !modal.hidden)) {
