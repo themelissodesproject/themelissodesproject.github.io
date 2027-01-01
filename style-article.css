@@ -1033,3 +1033,121 @@ footer {
   bottom: 100%;
   border-color: transparent transparent #333 transparent;
 }
+
+/* ===== INDENTED PARAGRAPHS (add class "indented" next to "body-text") ===== */
+.page .page-text .body-text.indented p:not(.figure-caption):not(.references) {
+  text-indent: 2em;
+  line-height: 1.5;
+}
+/* no gap between one paragraph and the next */
+.page .page-text .body-text.indented p:not(.figure-caption):not(.references) + p:not(.figure-caption):not(.references) {
+  padding-top: 0 !important;
+}
+/* the first paragraph of a section is not indented */
+.page .page-text .body-text.indented .species-box-parent + p:not(.figure-caption):not(.references),
+.page .page-text .body-text.indented h2 + p:not(.figure-caption):not(.references),
+.page .page-text .body-text.indented h2 + hr + p:not(.figure-caption):not(.references),
+.page .page-text .body-text.indented h3 + p:not(.figure-caption):not(.references) {
+  text-indent: 0;
+}
+
+/* numbered lists in the article text, lined up with the paragraphs */
+.page .page-text .body-text ol {
+  margin: 10px 20px 0;
+  padding-left: 2em;
+  line-height: 1.5;
+}
+.page .page-text .body-text li {
+  padding-left: 0.5em; /* space between the number and the text */
+}
+.page .page-text .body-text li + li {
+  margin-top: 4px;
+}
+.page .page-text .body-text li::marker {
+  font-weight: 700;
+}
+
+/* ===== CHARACTER LIST WITH PHOTOS ===== */
+/* blank line above the sentence that introduces the list */
+.page .page-text .body-text.indented p.trait-intro:not(.figure-caption):not(.references) {
+  margin-top: 1.5em;
+  margin-bottom: 1.5em;
+  text-align: center;
+  text-indent: 0;
+}
+.trait-row {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 20px;
+  align-items: center; /* text sits level with the middle of its photo */
+  margin-bottom: 12px;
+}
+.trait-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 6px; /* keeps one photo from touching the next */
+  cursor: pointer;
+}
+/* grey box that shows until a photo is added */
+.trait-photo:not(:has(img)) {
+  min-height: 130px;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #F3F4F5;
+  color: #777;
+  font-size: 0.8rem;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+/* phones: photo goes under its text */
+@media only screen and (max-width: 650px) {
+  .trait-row {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}
+
+/* photo credit line under an image */
+.img-credit {
+  margin-top: 4px;
+  font-size: 0.72rem;
+  color: #777;
+  text-align: center;
+}
+
+/* ===== IMAGE POP-UP (same look as the featured image on the home page) ===== */
+#lightbox { width: 100%; height: 100%; max-width: 100%; max-height: 100%; border: 0; padding: 48px 16px 20px; background: transparent; color: #fff; text-align: center; line-height: 1.6; overflow-y: auto; overscroll-behavior: contain; }
+#lightbox[open] { display: flex; flex-direction: column; align-items: center; justify-content: safe center; }
+#lightbox::backdrop { background: rgba(0,0,0,0.8); }
+#lightbox img { flex: none; width: min(92vw, calc(max(220px, 100vh - var(--below, 205px)) * var(--ratio, 1.5))); height: auto; border-radius: 12px; }
+#lightbox p { margin-top: 10px; max-width: 760px; }
+#lightbox a { color: #fff; text-underline-offset: 3px; }
+#lightbox button { position: fixed; top: 12px; right: 16px; display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; padding: 0; color: #fff; background: none; border: 0; outline: none; cursor: pointer; }
+#lightbox button:hover { opacity: 0.8; }
+
+/* zoom: click the enlarged picture to see it full size, click again to go back */
+#lightbox img { cursor: pointer; }
+#lightbox.zoomed[open] { display: grid; place-content: safe center; padding: 0; overflow: auto; background: transparent; scrollbar-width: none; }
+#lightbox.zoomed::-webkit-scrollbar { display: none; }
+#lightbox.zoomed img { width: var(--zoom-width); max-width: none; border-radius: 0; cursor: pointer; }
+#lightbox.zoomed p,
+#lightbox.zoomed button { display: none; }
+
+/* ===== figures, map and chart line up with the text (same 20px each side) ===== */
+.page .page-content .body-text .figure-1,
+.page .page-content .body-text .map-placeholder,
+.page .page-content .body-text #map {
+  width: calc(100% - 40px) !important;
+  max-width: calc(100% - 40px) !important;
+  margin-left: 20px !important;
+  margin-right: 20px !important;
+}
+.page .page-content .body-text .map-placeholder #map {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
