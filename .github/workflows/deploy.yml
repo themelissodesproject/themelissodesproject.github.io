@@ -50,7 +50,9 @@ jobs:
           import os
           import re
           import subprocess
+          import unicodedata
           from datetime import datetime
+          from html.parser import HTMLParser
           from zoneinfo import ZoneInfo
 
           DATA = "api/species.js"
@@ -64,17 +66,71 @@ jobs:
           }
 
 
+          VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link",
+                  "meta", "source", "track", "wbr"}
+          SKIP_TAGS = {"head", "script", "style", "svg", "nav", "footer", "dialog", "button"}
+          # site chrome and the parts this Action or a restyle may rewrite
+          SKIP_CLASSES = {"heading", "byline-box", "citation-line", "overlay"}
+
+
+          class ArticleText(HTMLParser):
+              """Collects the words of a page, separately for <main> and for the whole page."""
+
+              def __init__(self):
+                  super().__init__()
+                  self.stack = []  # (tag, skipped, inside main)
+                  self.main, self.page = [], []
+
+              def handle_starttag(self, tag, attrs):
+                  if tag in VOID:
+                      return
+                  classes = set((dict(attrs).get("class") or "").split())
+                  _, skipped, inside = self.stack[-1] if self.stack else ("", False, False)
+                  skipped = skipped or tag in SKIP_TAGS or bool(classes & SKIP_CLASSES)
+                  self.stack.append((tag, skipped, inside or tag == "main"))
+
+              def handle_endtag(self, tag):
+                  for i in range(len(self.stack) - 1, -1, -1):
+                      if self.stack[i][0] == tag:
+                          del self.stack[i:]
+                          return
+
+              def handle_data(self, data):
+                  _, skipped, inside = self.stack[-1] if self.stack else ("", False, False)
+                  if not skipped:
+                      self.page.append(data)
+                      if inside:
+                          self.main.append(data)
+
+
+          def article_text(html):
+              """The article's wording only. All spacing is ignored, so re-indenting is not a change."""
+              parser = ArticleText()
+              parser.feed(html)
+              parser.close()
+              words = "".join(parser.main or parser.page)
+              return "".join(unicodedata.normalize("NFC", words).split())
+
+
           def history(page):
-              """One timestamp per day the page was added or changed, oldest first."""
+              """One timestamp per day the article's wording changed, oldest first."""
               out = subprocess.run(
-                  ["git", "log", "--diff-filter=AM", "--format=%cI|%an", "--", page],
+                  ["git", "log", "--reverse", "--diff-filter=AM", "--format=%H|%cI|%an", "--", page],
                   check=True, capture_output=True, text=True).stdout
-              times = []
+              days, previous = {}, None
               for row in out.splitlines():
-                  raw, author = row.split("|", 1)
-                  if author != BOT:
-                      times.append(datetime.fromisoformat(raw.replace("Z", "+00:00")).astimezone(ZONE))
-              days = {t.date().isoformat(): t.isoformat(timespec="seconds") for t in sorted(times)}
+                  commit, raw, author = row.split("|", 2)
+                  if author == BOT:
+                      continue
+                  html = subprocess.run(
+                      ["git", "show", f"{commit}:{page}"],
+                      check=True, capture_output=True).stdout.decode("utf-8", errors="replace")
+                  text = article_text(html)
+                  if text == previous:
+                      continue  # only code or styling changed
+                  previous = text
+                  t = datetime.fromisoformat(raw.replace("Z", "+00:00")).astimezone(ZONE)
+                  days[t.date().isoformat()] = t.isoformat(timespec="seconds")
               return [days[d] for d in sorted(days)]
 
 
