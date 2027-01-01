@@ -23,6 +23,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main        # a queued run starts from the latest commit
+          fetch-depth: 0   # full history, needed for the article dates
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -33,6 +36,108 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "20"
+
+      - name: Rebuild article dates and years
+        run: |
+          python3 - <<'PY'
+          """Rebuild article_created / article_updated in api/species.js from git history,
+          then set the year in each article's byline and citation.
+
+          A top-level file named <species id>.html counts as that species' article.
+          Commits made by this Action are ignored, so its own edits never count as updates.
+          """
+          import json
+          import os
+          import re
+          import subprocess
+          from datetime import datetime
+          from zoneinfo import ZoneInfo
+
+          DATA = "api/species.js"
+          ZONE = ZoneInfo("America/Denver")  # Missoula time
+          BOT = "github-actions[bot]"
+
+          # only the four digits inside the parentheses are replaced
+          YEARS = {
+              "byline": re.compile(r'(<div class="[^"]*\bbyline-box\b[^"]*">[^<]*\()\d{4}(?=\))'),
+              "citation": re.compile(r'(id="citation-text"[^>]*>[^<(]*\()\d{4}(?=\))'),
+          }
+          PUBLISHED = re.compile(r'"datePublished"\s*:\s*"(\d{4}-\d{2}-\d{2})')
+
+
+          def history(page):
+              """One timestamp per day the page was added or changed, oldest first."""
+              out = subprocess.run(
+                  ["git", "log", "--diff-filter=AM", "--format=%cI|%an", "--", page],
+                  check=True, capture_output=True, text=True).stdout
+              times = []
+              for row in out.splitlines():
+                  raw, author = row.split("|", 1)
+                  if author != BOT:
+                      times.append(datetime.fromisoformat(raw.replace("Z", "+00:00")).astimezone(ZONE))
+              days = {t.date().isoformat(): t.isoformat(timespec="seconds") for t in sorted(times)}
+              return [days[d] for d in sorted(days)]
+
+
+          def main():
+              with open(DATA, encoding="utf-8", newline="") as fh:
+                  lines = fh.read().split("\n")
+
+              newest = ""
+              for n, line in enumerate(lines):
+                  found = re.match(r'\s*\{"id": "([^"]+)"', line)
+                  if not found or '"status": "valid"' not in line:
+                      continue
+                  species = found[1]
+                  page = species + ".html"
+                  if not os.path.isfile(page):
+                      continue
+                  dates = history(page)
+                  if not dates:
+                      continue
+
+                  with open(page, encoding="utf-8", newline="") as fh:
+                      old = fh.read()
+
+                  # a page may be older than the repo: trust an earlier datePublished
+                  created, updated = dates[0], dates[1:]
+                  published = PUBLISHED.search(old)
+                  if published and published[1] < created[:10]:
+                      created, updated = published[1], dates
+
+                  # matches any old value, including a hand-typed one without quotes
+                  line, a = re.subn(r'"article_created": *(?:"[^"]*"|[^,}]*)',
+                                    lambda m: '"article_created": ' + json.dumps(created), line, count=1)
+                  line, b = re.subn(r'"article_updated": *\[[^\]]*\]',
+                                    lambda m: '"article_updated": ' + json.dumps(updated), line, count=1)
+                  if not (a and b):
+                      print(f"Skipped {page}: {species} has no article date fields.")
+                      continue
+                  lines[n] = line.replace('"article": null', '"article": ' + json.dumps(page), 1)
+
+                  last = max([created] + updated)
+                  newest = max(newest, last[:10])
+
+                  new = old
+                  for name, pattern in YEARS.items():
+                      new, count = pattern.subn(lambda m: m[1] + last[:4], new, count=1)
+                      if not count:
+                          print(f"{page}: no {name} year found.")
+                  if new != old:
+                      with open(page, "w", encoding="utf-8", newline="") as fh:
+                          fh.write(new)
+                      print(f"{page}: year {last[:4]}")
+
+              text = "\n".join(lines)
+              text = re.sub(r'("last_updated": ")([^"]*)(")',
+                            lambda m: m[1] + max(m[2], newest) + m[3], text, count=1)
+              with open(DATA, "w", encoding="utf-8", newline="") as fh:
+                  fh.write(text)
+
+
+          if __name__ == "__main__":
+              main()
+          PY
 
       - name: Build metadata + hidden index fragments (in place)
         run: python3 paper-database/scripts/build.py
@@ -45,17 +150,22 @@ jobs:
             sleep 5
           done
 
-      - name: Commit generated files back to main
+      - name: Commit dates and search index back to main
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add paper-database/records paper-database/data/catalog.json \
                    paper-database/data/species.json paper-database/data/search-index.json \
                    paper-database/pagefind
+          git add -u -- api/species.js ':(glob)*.html'
           if git diff --cached --quiet; then
             echo "Nothing changed, skipping commit."
           else
-            git commit -m "Rebuild paper database search index [skip ci]"
-            git pull --rebase
-            git push
+            git commit -m "Update article dates and search index"
+            # retry in case you uploaded something while this was running
+            for i in 1 2 3; do
+              git pull --rebase --autostash && git push && exit 0
+              sleep 5
+            done
+            exit 1
           fi
