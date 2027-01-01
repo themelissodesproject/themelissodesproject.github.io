@@ -427,7 +427,7 @@
   const d = window.SPECIES_DATA;
   const esc = v => String(v || '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   // Latest articles: the three species whose article was most recently created or updated (dates in species.js)
-  const isDate = v => /^\d{4}-\d{2}-\d{2}$/.test(v);
+  const isDate = v => /^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}:\d{2}[+-]\d{2}:\d{2})?$/.test(v);   // date, or date and time
   document.getElementById('latest').innerHTML = ((d && d.names) || []).filter(t => t.status === 'valid' && t.article).map(t => {
     const created = isDate(t.article_created) ? t.article_created : '';
     const updated = [].concat(t.article_updated || []).filter(isDate).sort().pop() || '';
