@@ -62,7 +62,6 @@ jobs:
               "byline": re.compile(r'(<div class="[^"]*\bbyline-box\b[^"]*">[^<]*\()\d{4}(?=\))'),
               "citation": re.compile(r'(id="citation-text"[^>]*>[^<(]*\()\d{4}(?=\))'),
           }
-          PUBLISHED = re.compile(r'"datePublished"\s*:\s*"(\d{4}-\d{2}-\d{2})')
 
 
           def history(page):
@@ -99,13 +98,12 @@ jobs:
                   with open(page, encoding="utf-8", newline="") as fh:
                       old = fh.read()
 
-                  # a page may be older than the repo: trust an earlier datePublished
-                  created, updated = dates[0], dates[1:]
-                  published = PUBLISHED.search(old)
-                  if published and published[1] < created[:10]:
-                      created, updated = published[1], dates
+                      # a valid date already in species.js is kept; history only fills a blank one
+                  kept = re.search(r'"article_created": *"(\d{4}-\d{2}-\d{2}[^"]*)"', line)
+                  created = kept[1] if kept else dates[0]
+                  updated = [d for d in dates if d[:10] > created[:10]]
 
-                  # matches any old value, including a hand-typed one without quotes
+              # matches any old value, including a hand-typed one without quotes
                   line, a = re.subn(r'"article_created": *(?:"[^"]*"|[^,}]*)',
                                     lambda m: '"article_created": ' + json.dumps(created), line, count=1)
                   line, b = re.subn(r'"article_updated": *\[[^\]]*\]',
